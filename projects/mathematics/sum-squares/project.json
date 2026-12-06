@@ -1,0 +1,84 @@
+{
+  "id": "sum-squares",
+  "expected": "333283335000",
+  "implementations": [
+    {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
+    },
+    {
+      "language": "Rust",
+      "files": [
+        "rust/main.rs"
+      ],
+      "build": [
+        "rustc",
+        "-O",
+        "{project}/rust/main.rs",
+        "-o",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "rustc",
+        "--version"
+      ]
+    },
+    {
+      "language": "Python",
+      "files": [
+        "python/main.py"
+      ],
+      "run": [
+        "python3",
+        "{project}/python/main.py"
+      ],
+      "version": [
+        "python3",
+        "--version"
+      ]
+    },
+    {
+      "language": "Ruby",
+      "files": [
+        "ruby/main.rb"
+      ],
+      "run": [
+        "ruby",
+        "{project}/ruby/main.rb"
+      ],
+      "version": [
+        "ruby",
+        "--version"
+      ]
+    },
+    {
+      "language": "Common Lisp",
+      "files": [
+        "common-lisp/main.lisp"
+      ],
+      "run": [
+        "sbcl",
+        "--script",
+        "{project}/common-lisp/main.lisp"
+      ],
+      "version": [
+        "sbcl",
+        "--version"
+      ]
+    }
+  ]
+}

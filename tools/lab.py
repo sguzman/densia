@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Dependency-free orchestration; not part of project source measurements."""
+import argparse
+from decimal import Decimal, InvalidOperation
+import gzip
+import json
+from pathlib import Path
+import platform
+import statistics
+import subprocess
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def density(project, implementation):
+    rows = []
+    for name in implementation["files"]:
+        raw = (project / name).read_bytes()
+        s = raw.decode("utf-8")
+        rows.append(dict(file=name, lines=len(s.splitlines()),
+                         nonblank_lines=sum(bool(x.strip()) for x in s.splitlines()),
+                         codepoints=len(s), utf8_bytes=len(raw),
+                         gzip_bytes=len(gzip.compress(raw, mtime=0))))
+    return {"files": rows, **{k: sum(r[k] for r in rows)
+            for k in ("lines", "nonblank_lines", "codepoints", "utf8_bytes", "gzip_bytes")}}
+
+
+def expand(command, project, build):
+    return [x.replace("{project}", str(project)).replace("{build}", str(build))
+            for x in command]
+
+
+def timed(command, directory, project):
+    metric = directory / "time.txt"
+    start = time.perf_counter()
+    process = subprocess.run(["time", "-f", "%M", "-o", str(metric), "--", *command],
+                             cwd=project, capture_output=True, text=True, timeout=120)
+    elapsed = time.perf_counter() - start
+    if process.returncode:
+        raise RuntimeError(f"{command}: exit {process.returncode}: {process.stderr.strip()}")
+    return process.stdout, {"wall_seconds": elapsed, "peak_rss_kib": int(metric.read_text().strip())}
+
+
+def validate(stdout, expected):
+    try:
+        value = Decimal(stdout.strip())
+    except InvalidOperation as exc:
+        raise ValueError(f"non-numeric output: {stdout!r}") from exc
+    if not value.is_finite() or value != Decimal(expected):
+        raise ValueError(f"expected {expected}, got {stdout!r}")
+
+
+def summarize(samples):
+    return {"samples": samples,
+            "median_wall_seconds": statistics.median(s["wall_seconds"] for s in samples),
+            "max_peak_rss_kib": max(s["peak_rss_kib"] for s in samples)}
+
+
+def execute(project, spec, impl, mode, repeat):
+    row = {"language": impl["language"], "density": density(project, impl)}
+    if mode == "measure":
+        return {**row, "status": "source-only"}
+    try:
+        row["version"] = subprocess.check_output(impl["version"], text=True, timeout=30).strip()
+        with tempfile.TemporaryDirectory(prefix="densia-") as tmp:
+            build = Path(tmp)
+            row["build"] = None
+            if "build" in impl:
+                _, stats = timed(expand(impl["build"], project, build), build, project)
+                row["build"] = stats
+            command = expand(impl["run"], project, build)
+            output, _ = timed(command, build, project)
+            validate(output, spec["expected"])
+            row["status"] = "passed"
+            if mode == "benchmark":
+                samples = []
+                for _ in range(repeat):
+                    output, stats = timed(command, build, project)
+                    validate(output, spec["expected"])
+                    samples.append(stats)
+                row["runtime"] = summarize(samples)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+        row.update(status="failed", error=str(exc))
+    return row
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=["test", "measure", "benchmark"])
+    parser.add_argument("--project")
+    parser.add_argument("--repeat", type=int, default=7)
+    args = parser.parse_args()
+    if args.repeat < 1:
+        parser.error("--repeat must be positive")
+    manifests = [p for p in sorted((ROOT / "projects").rglob("project.json"))
+                 if args.project is None or json.loads(p.read_text())["id"] == args.project]
+    if not manifests:
+        parser.error("no matching project")
+    try:
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
+    except (OSError, subprocess.SubprocessError):
+        revision, dirty = None, None
+    report = {"mode": args.mode, "revision": revision, "dirty": dirty,
+              "host": {"platform": platform.platform(), "machine": platform.machine()},
+              "projects": []}
+    for manifest in manifests:
+        spec = json.loads(manifest.read_text())
+        rows = [execute(manifest.parent, spec, i, args.mode, args.repeat)
+                for i in spec["implementations"]]
+        report["projects"].append({"id": spec["id"], "implementations": rows})
+    print(json.dumps(report, indent=2))
+    return int(any(r["status"] == "failed" for p in report["projects"] for r in p["implementations"]))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

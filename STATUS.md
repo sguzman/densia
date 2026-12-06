@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C04.02 N-body: Rust/Ruby/SBCL/V pass all six fixtures in CI 47708265971; Python failed due to accidental undefined token, corrected to dy*k. Added Uiua vectorized pairwise force candidate, full six-language manifest restored. 118/120 verified. Uiua syntax, table displacement sign, row reductions and state shape pending CI. Next verify/fix and archive full results. Medium effort.
+C00–C03 and C04.01–02 complete. All 120 implementations across 20 projects verified in CI 47709002999, including six N-body fixtures per language. Full test and benchmark reports archived. Next C04.03 Lisp interpreter: bounded deterministic S-expression reader, evaluation, lexical environments and function application; compare full outputs across all six languages. No interpreter code yet. Medium effort. N-body is softened fixed-step 2D gravity with quantized final state; runtime includes startup and I/O.

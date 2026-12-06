@@ -16,6 +16,13 @@ jobs:
           nix flake metadata --no-update-lock-file
           git diff --exit-code -- flake.lock
           cat flake.lock
+      - name: Probe Uiua tokenizer (experimental)
+        continue-on-error: true
+        run: |
+          d=projects/applications/lisp-interpreter/uiua
+          cp "$d/tokenize.ua" "$RUNNER_TEMP/tokenize.ua"
+          nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/tokenize.ua" < "$d/tokenize.input" > "$RUNNER_TEMP/tokenize.actual"
+          diff -u "$d/tokenize.expected" "$RUNNER_TEMP/tokenize.actual"
       - name: Validate all six languages
         run: nix develop --no-update-lock-file -c python3 tools/lab.py test > "$RUNNER_TEMP/calibration-test.json"
       - name: Collect metrics

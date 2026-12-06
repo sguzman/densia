@@ -1,0 +1,112 @@
+{
+  "id": "gcd",
+  "cases": [
+    {
+      "id": "ordinary",
+      "stdin": "48\n18\n",
+      "expected": "6"
+    },
+    {
+      "id": "zero-left",
+      "stdin": "0\n17\n",
+      "expected": "17",
+      "benchmark": false
+    },
+    {
+      "id": "both-zero",
+      "stdin": "0\n0\n",
+      "expected": "0",
+      "benchmark": false
+    },
+    {
+      "id": "coprime",
+      "stdin": "832040\n514229\n",
+      "expected": "1"
+    },
+    {
+      "id": "large",
+      "stdin": "1234567890\n987654321\n",
+      "expected": "9"
+    }
+  ],
+  "implementations": [
+    {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
+    },
+    {
+      "language": "Rust",
+      "files": [
+        "rust/main.rs"
+      ],
+      "build": [
+        "rustc",
+        "-O",
+        "{project}/rust/main.rs",
+        "-o",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "rustc",
+        "--version"
+      ]
+    },
+    {
+      "language": "Python",
+      "files": [
+        "python/main.py"
+      ],
+      "run": [
+        "python3",
+        "{project}/python/main.py"
+      ],
+      "version": [
+        "python3",
+        "--version"
+      ]
+    },
+    {
+      "language": "Ruby",
+      "files": [
+        "ruby/main.rb"
+      ],
+      "run": [
+        "ruby",
+        "{project}/ruby/main.rb"
+      ],
+      "version": [
+        "ruby",
+        "--version"
+      ]
+    },
+    {
+      "language": "Common Lisp",
+      "files": [
+        "common-lisp/main.lisp"
+      ],
+      "run": [
+        "sbcl",
+        "--script",
+        "{project}/common-lisp/main.lisp"
+      ],
+      "version": [
+        "sbcl",
+        "--version"
+      ]
+    }
+  ]
+}

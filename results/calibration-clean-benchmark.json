@@ -1,0 +1,304 @@
+{
+  "mode": "benchmark",
+  "revision": "204e0b1ac824bb31dfe5e8057d4f5725cd6fcb6a",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "sum-squares",
+      "implementations": [
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 16,
+                "utf8_bytes": 19,
+                "gzip_bytes": 38
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 16,
+            "utf8_bytes": 19,
+            "gzip_bytes": 38
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.02084457900000558,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.06641765799999888,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.060666393000005314,
+                "peak_rss_kib": 51052
+              },
+              {
+                "wall_seconds": 0.06079023600000255,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.05608809099999945,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.05615838199999956,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.060758626000001925,
+                "peak_rss_kib": 51052
+              }
+            ],
+            "median_wall_seconds": 0.060666393000005314,
+            "max_peak_rss_kib": 51180
+          }
+        },
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 3,
+                "nonblank_lines": 3,
+                "codepoints": 79,
+                "utf8_bytes": 79,
+                "gzip_bytes": 96
+              }
+            ],
+            "lines": 3,
+            "nonblank_lines": 3,
+            "codepoints": 79,
+            "utf8_bytes": 79,
+            "gzip_bytes": 96
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.13560113999999857,
+            "peak_rss_kib": 153092
+          },
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.0427300360000018,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.050764338000000464,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.03930549099999325,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.05301102900000387,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.0531425499999969,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.042691189000002794,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.051882421000001955,
+                "peak_rss_kib": 2220
+              }
+            ],
+            "median_wall_seconds": 0.050764338000000464,
+            "max_peak_rss_kib": 2220
+          }
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 41,
+                "utf8_bytes": 41,
+                "gzip_bytes": 59
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 41,
+            "utf8_bytes": 41,
+            "gzip_bytes": 59
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.017414924999997083,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.05501914300000266,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.056284542000000215,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.05595180800000321,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.05344231200000138,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.05471220900000162,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.05383619599999889,
+                "peak_rss_kib": 11428
+              }
+            ],
+            "median_wall_seconds": 0.05471220900000162,
+            "max_peak_rss_kib": 11428
+          }
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 36,
+                "utf8_bytes": 36,
+                "gzip_bytes": 54
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 36,
+            "utf8_bytes": 36,
+            "gzip_bytes": 54
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.04273135700000097,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.07656900699999625,
+                "peak_rss_kib": 14564
+              },
+              {
+                "wall_seconds": 0.08348781399999439,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.0831085279999968,
+                "peak_rss_kib": 14564
+              },
+              {
+                "wall_seconds": 0.07955582600000355,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.07949583599999954,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.079518917999998,
+                "peak_rss_kib": 14692
+              }
+            ],
+            "median_wall_seconds": 0.079518917999998,
+            "max_peak_rss_kib": 14692
+          }
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 55,
+                "utf8_bytes": 55,
+                "gzip_bytes": 71
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 55,
+            "utf8_bytes": 55,
+            "gzip_bytes": 71
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.020993507000000022,
+                "peak_rss_kib": 40320
+              },
+              {
+                "wall_seconds": 0.05133949999999743,
+                "peak_rss_kib": 40016
+              },
+              {
+                "wall_seconds": 0.05749887900000061,
+                "peak_rss_kib": 40336
+              },
+              {
+                "wall_seconds": 0.051002963999998485,
+                "peak_rss_kib": 40200
+              },
+              {
+                "wall_seconds": 0.047885892000003594,
+                "peak_rss_kib": 40080
+              },
+              {
+                "wall_seconds": 0.06308039700000023,
+                "peak_rss_kib": 40208
+              },
+              {
+                "wall_seconds": 0.0345932330000025,
+                "peak_rss_kib": 40200
+              }
+            ],
+            "median_wall_seconds": 0.051002963999998485,
+            "max_peak_rss_kib": 40336
+          }
+        }
+      ]
+    }
+  ]
+}

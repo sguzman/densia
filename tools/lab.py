@@ -32,11 +32,11 @@ def expand(command, project, build):
             for x in command]
 
 
-def timed(command, directory, project):
+def timed(command, directory, project, stdin=None):
     metric = directory / "time.txt"
     start = time.perf_counter()
     process = subprocess.run(["time", "-f", "%M", "-o", str(metric), "--", *command],
-                             cwd=project, capture_output=True, text=True, timeout=120)
+                             cwd=project, input=stdin, capture_output=True, text=True, timeout=120)
     elapsed = time.perf_counter() - start
     if process.returncode:
         raise RuntimeError(f"{command}: exit {process.returncode}: {process.stderr.strip()}")
@@ -71,16 +71,26 @@ def execute(project, spec, impl, mode, repeat):
                 _, stats = timed(expand(impl["build"], project, build), build, project)
                 row["build"] = stats
             command = expand(impl["run"], project, build)
-            output, _ = timed(command, build, project)
-            validate(output, spec["expected"])
+            cases = spec.get("cases", [{"id": "default", "expected": spec["expected"]}] if "expected" in spec else [])
+            if not cases:
+                raise ValueError("no test cases")
+            row["cases"] = []
+            for case in cases:
+                result = {"id": case["id"], "status": "pending"}
+                row["cases"].append(result)
+                output, _ = timed(command, build, project, case.get("stdin"))
+                validate(output, case["expected"])
+                result["status"] = "passed"
+                if mode == "benchmark" and case.get("benchmark", True):
+                    samples = []
+                    for _ in range(repeat):
+                        output, stats = timed(command, build, project, case.get("stdin"))
+                        validate(output, case["expected"])
+                        samples.append(stats)
+                    result["runtime"] = summarize(samples)
             row["status"] = "passed"
-            if mode == "benchmark":
-                samples = []
-                for _ in range(repeat):
-                    output, stats = timed(command, build, project)
-                    validate(output, spec["expected"])
-                    samples.append(stats)
-                row["runtime"] = summarize(samples)
+            if len(row["cases"]) == 1 and "runtime" in row["cases"][0]:
+                row["runtime"] = row["cases"][0]["runtime"]
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         row.update(status="failed", error=str(exc))
     return row

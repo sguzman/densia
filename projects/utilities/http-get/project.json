@@ -28,6 +28,21 @@
   ],
   "implementations": [
     {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
+    },
+    {
       "language": "Rust",
       "files": [
         "rust/main.rs"
@@ -72,6 +87,21 @@
       ],
       "version": [
         "ruby",
+        "--version"
+      ]
+    },
+    {
+      "language": "Common Lisp",
+      "files": [
+        "common-lisp/main.lisp"
+      ],
+      "run": [
+        "sbcl",
+        "--script",
+        "{project}/common-lisp/main.lisp"
+      ],
+      "version": [
+        "sbcl",
         "--version"
       ]
     },

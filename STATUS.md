@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C04.03 lexical Lisp interpreter: Rust/Python/Ruby/SBCL verified in CI 47710633885; initial reports archived. V candidate added with recursive parser, value arena and captured lexical maps. V pending CI (mutable parser cursor syntax unverified). Uiua not yet authored; next implement explicit AST/value/environment representation, verify all six. 124/125 verified. Medium effort.
+C04.03 lexical Lisp interpreter: 124/125 authored implementations verified. V CI 47714991160 queued at last check. Uiua design persisted in projects/applications/lisp-interpreter/uiua/DESIGN.md; native explicit boxed AST, tagged values and lexical environment. Next implement and verify tokenizer/parser probes, then evaluator and full six-language manifest. No verified Uiua code yet. Medium effort.

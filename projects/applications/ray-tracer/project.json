@@ -17635,6 +17635,21 @@
   ],
   "implementations": [
     {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
+    },
+    {
       "language": "Rust",
       "files": [
         "rust/main.rs"

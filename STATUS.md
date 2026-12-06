@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C02.04 Mandelbrot: five languages verified all fixtures; Uiua CI 47693567758 still failed n=1 (32 instead of 1). Switched scan recurrence to square its first rather than second argument; candidate correction for accumulator order, not yet verified. 71/72 implementations verified. Next inspect CI and correct remaining scan/coordinate issues before archiving and Game of Life.
+C00/C01 complete. C02.04 Mandelbrot verified across all six languages in CI 47693956135; 72 implementations verified. Raw reports archived. C02.05 Game of Life single valid-interior step authored across six languages, seven fixtures; CI pending, particularly Uiua crop and logical combination. Next verify/fix, archive, conclude C02 and begin C03 utilities. Medium effort. Text I/O included in timings.

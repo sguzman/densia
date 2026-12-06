@@ -1,0 +1,3 @@
+# Conway's Game of Life — one valid-interior step
+
+Read square side n >=3 then n*n binary cells in row-major order. Compute one synchronous Conway B3/S23 generation on the interior only, outputting (n-2)^2 cells in row-major order. The outer input ring is supplied context; no boundary wrapping, padding, or invented cells. Use inclusive 3×3 sum s: alive iff s=3 or s=4 and center alive. Exact vector validation. Seven fixtures including dead, overcrowded, birth, blinker, asymmetric, and 32×32/128×128 timed cases. No external dependencies. This is a single-generation kernel, not an interactive simulation.

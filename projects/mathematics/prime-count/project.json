@@ -1,0 +1,149 @@
+{
+  "id": "prime-count",
+  "cases": [
+    {
+      "id": "n-0",
+      "stdin": "0\n",
+      "expected": "0",
+      "benchmark": false
+    },
+    {
+      "id": "n-1",
+      "stdin": "1\n",
+      "expected": "0",
+      "benchmark": false
+    },
+    {
+      "id": "n-2",
+      "stdin": "2\n",
+      "expected": "1",
+      "benchmark": false
+    },
+    {
+      "id": "n-10",
+      "stdin": "10\n",
+      "expected": "4",
+      "benchmark": false
+    },
+    {
+      "id": "n-100",
+      "stdin": "100\n",
+      "expected": "25",
+      "benchmark": false
+    },
+    {
+      "id": "n-1000",
+      "stdin": "1000\n",
+      "expected": "168",
+      "benchmark": true
+    },
+    {
+      "id": "n-5000",
+      "stdin": "5000\n",
+      "expected": "669",
+      "benchmark": true
+    }
+  ],
+  "implementations": [
+    {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
+    },
+    {
+      "language": "Rust",
+      "files": [
+        "rust/main.rs"
+      ],
+      "build": [
+        "rustc",
+        "-O",
+        "{project}/rust/main.rs",
+        "-o",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "rustc",
+        "--version"
+      ]
+    },
+    {
+      "language": "Python",
+      "files": [
+        "python/main.py"
+      ],
+      "run": [
+        "python3",
+        "{project}/python/main.py"
+      ],
+      "version": [
+        "python3",
+        "--version"
+      ]
+    },
+    {
+      "language": "Ruby",
+      "files": [
+        "ruby/main.rb"
+      ],
+      "run": [
+        "ruby",
+        "{project}/ruby/main.rb"
+      ],
+      "version": [
+        "ruby",
+        "--version"
+      ]
+    },
+    {
+      "language": "Common Lisp",
+      "files": [
+        "common-lisp/main.lisp"
+      ],
+      "run": [
+        "sbcl",
+        "--script",
+        "{project}/common-lisp/main.lisp"
+      ],
+      "version": [
+        "sbcl",
+        "--version"
+      ]
+    },
+    {
+      "language": "V",
+      "files": [
+        "v/main.v"
+      ],
+      "build": [
+        "v",
+        "-prod",
+        "-cc",
+        "gcc",
+        "-o",
+        "{build}/main",
+        "{project}/v/main.v"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "v",
+        "version"
+      ]
+    }
+  ]
+}

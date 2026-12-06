@@ -1,0 +1,33 @@
+name: Calibration
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Resolve lock
+        run: nix flake lock
+      - name: Validate all five languages
+        run: nix develop -c python3 tools/lab.py test > calibration-test.json
+      - name: Collect metrics
+        run: nix develop -c python3 tools/lab.py benchmark --repeat 7 > calibration-benchmark.json
+      - name: Print results
+        if: always()
+        run: |
+          for file in calibration-test.json calibration-benchmark.json; do
+            if [ -f "$file" ]; then cat "$file"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calibration
+          path: |
+            flake.lock
+            calibration-test.json
+            calibration-benchmark.json

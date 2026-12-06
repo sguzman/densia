@@ -1,0 +1,44 @@
+{
+  "project": "sum-squares",
+  "source_commit": "0d1ca727390b10f1ee6b0621c11c09c64f3dfd91",
+  "measurement": "physical lines, Unicode code points, UTF-8 bytes; trailing newline included",
+  "rows": [
+    {
+      "language": "Uiua",
+      "lines": 1,
+      "codepoints": 16,
+      "bytes": 19,
+      "local_smoke": "not run"
+    },
+    {
+      "language": "Rust",
+      "lines": 3,
+      "codepoints": 79,
+      "bytes": 79,
+      "local_smoke": "not run"
+    },
+    {
+      "language": "Python",
+      "lines": 1,
+      "codepoints": 41,
+      "bytes": 41,
+      "local_smoke": "passed (source reproduced from GitHub readback, non-Nix)"
+    },
+    {
+      "language": "Ruby",
+      "lines": 1,
+      "codepoints": 36,
+      "bytes": 36,
+      "local_smoke": "passed (source reproduced from GitHub readback, non-Nix)"
+    },
+    {
+      "language": "Common Lisp",
+      "lines": 1,
+      "codepoints": 55,
+      "bytes": 55,
+      "local_smoke": "not run"
+    }
+  ],
+  "expected": "333283335000",
+  "benchmark_status": "pending"
+}

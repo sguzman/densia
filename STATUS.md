@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00/C01/C02 complete: 78 implementations across 13 projects verified in CI 47694659008. Game of Life raw reports archived. C03.01 word count authored across six languages, six fixtures; CI pending, including Uiua empty input behavior. Next verify/fix, archive, then CSV, deduplication, RLE and HTTP client as roadmap permits. Medium effort. Text I/O and startup included in timing.
+C00/C01/C02 complete. C03.01 word count verified across six languages in CI 47696658108; 84 implementations verified. Raw reports archived. C03.02 numeric CSV column sums authored across six languages, six fixtures; CI pending. Uiua repeat accumulator and per-record parsing need verification. Next verify/fix, archive, then deduplication, RLE and HTTP utility. Medium effort. Text I/O included; CSV subset excludes quoting/headers.

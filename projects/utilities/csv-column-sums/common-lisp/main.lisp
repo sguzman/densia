@@ -1,0 +1,8 @@
+(let ((s (make-array 3 :initial-element 0)))
+  (dotimes (i (parse-integer (read-line)))
+    (let ((row (read-line)) (start 0))
+      (dotimes (j 3)
+        (let ((end (position #\, row :start start)))
+          (incf (aref s j) (parse-integer row :start start :end end))
+          (setf start (if end (1+ end) (length row)))))))
+  (loop for x across s do (format t "~d " x)))

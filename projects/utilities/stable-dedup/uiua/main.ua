@@ -1,2 +1,2 @@
 Read ← ≡(⋕°□) ⊜□ ≠@ .
-≡&p ◰ Read &sc
+≡&p ◴ Read &sc

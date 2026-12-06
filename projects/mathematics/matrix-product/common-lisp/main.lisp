@@ -1,0 +1,6 @@
+(let ((a (make-array 4)) (b (make-array 4)) (total 0))
+  (dotimes (i 4) (setf (aref a i) (read)))
+  (dotimes (i 4) (setf (aref b i) (read)))
+  (dotimes (i 2) (dotimes (j 2) (dotimes (k 2)
+    (incf total (* (+ 1 (* 2 i) j) (aref a (+ (* 2 i) k)) (aref b (+ (* 2 k) j)))))))
+  (format t "~d~%" total))

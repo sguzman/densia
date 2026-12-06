@@ -1,0 +1,137 @@
+{
+  "id": "matrix-product",
+  "cases": [
+    {
+      "id": "identity",
+      "stdin": "1 0 0 1\n1 2 3 4\n",
+      "expected": "30",
+      "benchmark": false
+    },
+    {
+      "id": "general",
+      "stdin": "1 2 3 4\n5 6 7 8\n",
+      "expected": "392",
+      "benchmark": true
+    },
+    {
+      "id": "signed",
+      "stdin": "-2 3 0 4\n5 -1 2 3\n",
+      "expected": "90",
+      "benchmark": false
+    },
+    {
+      "id": "zero",
+      "stdin": "0 0 0 0\n7 8 9 10\n",
+      "expected": "0",
+      "benchmark": false
+    },
+    {
+      "id": "noncommuting",
+      "stdin": "0 1 0 0\n0 0 1 0\n",
+      "expected": "1",
+      "benchmark": false
+    }
+  ],
+  "implementations": [
+    {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
+    },
+    {
+      "language": "Rust",
+      "files": [
+        "rust/main.rs"
+      ],
+      "build": [
+        "rustc",
+        "-O",
+        "{project}/rust/main.rs",
+        "-o",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "rustc",
+        "--version"
+      ]
+    },
+    {
+      "language": "Python",
+      "files": [
+        "python/main.py"
+      ],
+      "run": [
+        "python3",
+        "{project}/python/main.py"
+      ],
+      "version": [
+        "python3",
+        "--version"
+      ]
+    },
+    {
+      "language": "Ruby",
+      "files": [
+        "ruby/main.rb"
+      ],
+      "run": [
+        "ruby",
+        "{project}/ruby/main.rb"
+      ],
+      "version": [
+        "ruby",
+        "--version"
+      ]
+    },
+    {
+      "language": "Common Lisp",
+      "files": [
+        "common-lisp/main.lisp"
+      ],
+      "run": [
+        "sbcl",
+        "--script",
+        "{project}/common-lisp/main.lisp"
+      ],
+      "version": [
+        "sbcl",
+        "--version"
+      ]
+    },
+    {
+      "language": "V",
+      "files": [
+        "v/main.v"
+      ],
+      "build": [
+        "v",
+        "-prod",
+        "-cc",
+        "gcc",
+        "-o",
+        "{build}/main",
+        "{project}/v/main.v"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "v",
+        "version"
+      ]
+    }
+  ]
+}

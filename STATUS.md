@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00 complete. C01 dot product verified in CI 47667119840. Variance CI 47671746628 passed Rust, Python, Ruby, Common Lisp and V on all five fixtures; Uiua passed singleton and constant but returned -56 instead of 56 on signed fixture. Swapped fork branches to correct subtraction operand order; fix pending CI. Next verify all six, archive matched results, then matrix/prime workloads. Medium effort. Startup-inclusive timings are noisy.
+C00 complete. C01 variance verified all six languages in CI 47676094278; 30 implementations verified, raw reports archived in results/c01-variance-*.json. Added 2x2 matrix product weighted checksum workload (six implementations, five fixtures); CI pending. Scalar checksum is a limited output contract, not full matrix verification. Next verify/fix, archive results, then prime generation and larger array workloads. Medium effort. Startup-inclusive timings are noisy.

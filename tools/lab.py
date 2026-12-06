@@ -6,6 +6,7 @@ import gzip
 import json
 from pathlib import Path
 import platform
+import shutil
 import statistics
 import subprocess
 import tempfile
@@ -66,6 +67,10 @@ def execute(project, spec, impl, mode, repeat):
         row["version"] = subprocess.check_output(impl["version"], text=True, timeout=30).strip()
         with tempfile.TemporaryDirectory(prefix="densia-") as tmp:
             build = Path(tmp)
+            if impl["language"] == "Uiua":
+                staged = build / "source"
+                shutil.copytree(project, staged)
+                project = staged
             row["build"] = None
             if "build" in impl:
                 _, stats = timed(expand(impl["build"], project, build), build, project)

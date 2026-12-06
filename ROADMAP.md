@@ -2,8 +2,8 @@
 
 C00: bootstrap Nix, manifest-driven test runner, source and performance measurements, one calibration project, lock and verify the original five toolchains. Complete; V added during C01.
 
-C01: small math (primes, statistics, numeric routines).
-C02: graphics and arrays (Mandelbrot, raster filters, Game of Life).
+C01: small math (primes, statistics, numeric routines). Complete: seven experiments × six languages.
+C02: graphics and arrays (Mandelbrot, raster filters, Game of Life). Current: extend harness for exact structured output, then implement workloads.
 C03: general utilities (word count, CSV, deduplication, RLE, HTTP client).
 C04: medium applications (ray tracer, N-body, Lisp interpreter, Tetris, key-value store, audio synthesizer, neural network).
 C05: larger applications (algebra system, software renderer, query engine, fluid simulator, compiler, roguelike, database server, transformer inference).

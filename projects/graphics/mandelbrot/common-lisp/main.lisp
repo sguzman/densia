@@ -1,0 +1,5 @@
+(let ((n (read)))
+  (dotimes (y n) (dotimes (x n)
+    (let ((c (complex (- (/ (* 3d0 x) n) 2d0) (- (/ (* 3d0 y) n) 1.5d0))) (z #C(0d0 0d0)) (k 0))
+      (loop while (and (< k 32) (<= (+ (expt (realpart z) 2) (expt (imagpart z) 2)) 4)) do (setf z (+ (* z z) c)) (incf k))
+      (format t "~d~%" k)))))

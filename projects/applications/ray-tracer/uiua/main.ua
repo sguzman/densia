@@ -2,7 +2,7 @@ Read ← ≡(⋕°□) ⊜□ ≠@ .
 H ← Read &sc
 N ← ⊢ H
 M ← ⊡1 H
-S ← ⍉ ↯ [M 5] ⍥(⊂ Read &sc) M []
+S ← ⍉ ↯ [M 5] ⍥(⊂ : Read &sc) M []
 CX ← ⊡0 S
 CY ← ⊡1 S
 CZ ← ⊡2 S

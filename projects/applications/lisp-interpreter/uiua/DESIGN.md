@@ -7,3 +7,5 @@ Target Uiua 0.18.1. Do not use &eval or execute translated host code. Implement 
 3. Read lines until EOF, tokenize, parse, evaluate from empty environment and print one integer each. Run all existing six fixtures unchanged.
 
 Uiua 0.18 supports scoped local bindings and recursive functions; see https://github.com/uiua-lang/uiua/blob/main/changelog.md. Verify recursion, boxed heterogeneous nodes, and loop signatures in small probes before integrating. This is a design, not an implementation or benchmark entry.
+
+Tokenizer candidate in tokenize.ua, with input and expected output. Run `uiua run tokenize.ua < tokenize.input` and compare against tokenize.expected. The probe is not registered as a completed interpreter. Parenthesis expansion uses a boxed character-to-string mapping followed by concatenation and whitespace partitioning.

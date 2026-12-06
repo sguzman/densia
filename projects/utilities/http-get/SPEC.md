@@ -1,0 +1,3 @@
+# HTTP GET body length
+
+Read an HTTP URL pointing to the harness loopback server on an ephemeral port. GET the resource and print the number of bytes in its response body. Fixtures serve deterministic ASCII bodies, HTTP 200, Content-Length and connection close; no redirects, TLS, chunked encoding, public internet or credentials. Empty, small and 64 KiB responses tested. A fresh server per case lives outside the timed client process; startup, request and output are timed. Rust uses standard-library TCP and minimal HTTP parsing; Ruby, Python and V use standard HTTP libraries. Uiua and SBCL implementations pending investigation of native networking support; not counted as passing or omitted from the final comparison without explanation.

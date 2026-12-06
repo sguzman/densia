@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00/C01/C02 complete. C03.04 RLE verified across all six languages in CI 47698963868; 102 implementations verified. Raw reports archived. Next C03.05 HTTP client: introduce deterministic loopback HTTP fixture in harness, no external network dependency; design and validate before benchmarking. Medium effort. Text I/O and startup included.
+102 implementations verified through C03.04. C03.05 HTTP GET: added deterministic loopback fixture infrastructure and four initial clients (Rust/Python/Ruby/V), three fixtures. CI pending. Uiua and SBCL clients not yet authored; investigate native HTTP or socket support before completing campaign. No external network dependency; restricted HTTP 200/connection-close fixture. Next verify regression and HTTP clients, add remaining two or document limitations. Medium effort.

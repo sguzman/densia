@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Dependency-free orchestration; not part of project source measurements."""
 import argparse
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import threading
 from decimal import Decimal, InvalidOperation
 import gzip
 import json
@@ -71,6 +74,39 @@ def summarize(samples):
             "max_peak_rss_kib": max(s["peak_rss_kib"] for s in samples)}
 
 
+@contextmanager
+def case_input(case):
+    fixture = case.get("http_fixture")
+    if fixture is None:
+        yield case.get("stdin")
+        return
+    body = fixture["body"].encode("ascii")
+    path = fixture.get("path", "/data")
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path != path:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *_):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        worker = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}{path}\n"
+        finally:
+            server.shutdown()
+            worker.join()
+
+
 def execute(project, spec, impl, mode, repeat):
     row = {"language": impl["language"], "density": density(project, impl)}
     if mode == "measure":
@@ -95,16 +131,17 @@ def execute(project, spec, impl, mode, repeat):
             for case in cases:
                 result = {"id": case["id"], "status": "pending"}
                 row["cases"].append(result)
-                output, _ = timed(command, build, project, case.get("stdin"))
-                validate(output, case["expected"], spec.get("output_format", "integer"))
-                result["status"] = "passed"
-                if mode == "benchmark" and case.get("benchmark", True):
-                    samples = []
-                    for _ in range(repeat):
-                        output, stats = timed(command, build, project, case.get("stdin"))
-                        validate(output, case["expected"], spec.get("output_format", "integer"))
-                        samples.append(stats)
-                    result["runtime"] = summarize(samples)
+                with case_input(case) as stdin:
+                    output, _ = timed(command, build, project, stdin)
+                    validate(output, case["expected"], spec.get("output_format", "integer"))
+                    result["status"] = "passed"
+                    if mode == "benchmark" and case.get("benchmark", True):
+                        samples = []
+                        for _ in range(repeat):
+                            output, stats = timed(command, build, project, stdin)
+                            validate(output, case["expected"], spec.get("output_format", "integer"))
+                            samples.append(stats)
+                        result["runtime"] = summarize(samples)
             row["status"] = "passed"
             if len(row["cases"]) == 1 and "runtime" in row["cases"][0]:
                 row["runtime"] = row["cases"][0]["runtime"]

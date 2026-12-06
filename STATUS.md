@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00 complete. All 18 earlier implementations verified. Dot product CI 47666769273 passed Rust, Python, Ruby, Common Lisp and V on all five fixtures, but Uiua returned 14 instead of 32 for the first fixture (consistent with reading one vector once and squaring it). Changed zero-argument Read binding to a one-argument Parse function and placed independent stdin reads at the call site. Fix is pending CI. Next: verify all six, archive matched measurements, then continue C01 statistics/matrix/prime workloads. Medium effort.
+C00 complete. C01 dot product verified all six languages in CI 47667119840; 24 implementations verified, raw reports archived in results/c01-dot-product-*.json. Added exact variance numerator statistics workload with six implementations and five fixtures; pending CI, particularly Uiua composition. Next verify/fix, archive results, then matrix/prime workloads. Medium effort. Startup-inclusive timings are noisy.

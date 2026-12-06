@@ -1,3 +1,3 @@
 Read ← ≡(⋕°□) ⊜□ ≠@ .
-Variance ← - ⊃(× ⊃⧻(/+ ×.))(×. /+)
+Variance ← - ⊃(×. /+)(× ⊃⧻(/+ ×.))
 &p Variance Read &sc

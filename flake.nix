@@ -9,7 +9,7 @@
       devShells = eachSystem (system:
         let pkgs = import nixpkgs { inherit system; }; in {
           default = pkgs.mkShell {
-            packages = with pkgs; [ uiua rustc cargo python3 ruby sbcl time git ];
+            packages = with pkgs; [ uiua rustc cargo python3 ruby sbcl vlang time git ];
           };
         });
     };

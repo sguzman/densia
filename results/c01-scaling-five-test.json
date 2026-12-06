@@ -1,0 +1,650 @@
+{
+  "mode": "test",
+  "revision": "c26ba221119229ad8f93358c6799479446b84e82",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "gcd",
+      "implementations": [
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 2,
+                "nonblank_lines": 2,
+                "codepoints": 33,
+                "utf8_bytes": 39,
+                "gzip_bytes": 53
+              }
+            ],
+            "lines": 2,
+            "nonblank_lines": 2,
+            "codepoints": 33,
+            "utf8_bytes": 39,
+            "gzip_bytes": 53
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed"
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed"
+            },
+            {
+              "id": "large",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 9,
+                "nonblank_lines": 9,
+                "codepoints": 343,
+                "utf8_bytes": 343,
+                "gzip_bytes": 230
+              }
+            ],
+            "lines": 9,
+            "nonblank_lines": 9,
+            "codepoints": 343,
+            "utf8_bytes": 343,
+            "gzip_bytes": 230
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.1675207700000101,
+            "peak_rss_kib": 167756
+          },
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed"
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed"
+            },
+            {
+              "id": "large",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 2,
+                "nonblank_lines": 2,
+                "codepoints": 60,
+                "utf8_bytes": 60,
+                "gzip_bytes": 66
+              }
+            ],
+            "lines": 2,
+            "nonblank_lines": 2,
+            "codepoints": 60,
+            "utf8_bytes": 60,
+            "gzip_bytes": 66
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed"
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed"
+            },
+            {
+              "id": "large",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 2,
+                "nonblank_lines": 2,
+                "codepoints": 50,
+                "utf8_bytes": 50,
+                "gzip_bytes": 70
+              }
+            ],
+            "lines": 2,
+            "nonblank_lines": 2,
+            "codepoints": 50,
+            "utf8_bytes": 50,
+            "gzip_bytes": 70
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed"
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed"
+            },
+            {
+              "id": "large",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 38,
+                "utf8_bytes": 38,
+                "gzip_bytes": 52
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 38,
+            "utf8_bytes": 38,
+            "gzip_bytes": 52
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed"
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed"
+            },
+            {
+              "id": "large",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "sum-squares",
+      "implementations": [
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 16,
+                "utf8_bytes": 19,
+                "gzip_bytes": 38
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 16,
+            "utf8_bytes": 19,
+            "gzip_bytes": 38
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 3,
+                "nonblank_lines": 3,
+                "codepoints": 79,
+                "utf8_bytes": 79,
+                "gzip_bytes": 96
+              }
+            ],
+            "lines": 3,
+            "nonblank_lines": 3,
+            "codepoints": 79,
+            "utf8_bytes": 79,
+            "gzip_bytes": 96
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.1023159650000025,
+            "peak_rss_kib": 150932
+          },
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 41,
+                "utf8_bytes": 41,
+                "gzip_bytes": 59
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 41,
+            "utf8_bytes": 41,
+            "gzip_bytes": 59
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 36,
+                "utf8_bytes": 36,
+                "gzip_bytes": 54
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 36,
+            "utf8_bytes": 36,
+            "gzip_bytes": 54
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 55,
+                "utf8_bytes": 55,
+                "gzip_bytes": 71
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 55,
+            "utf8_bytes": 55,
+            "gzip_bytes": 71
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "sum-squares-input",
+      "implementations": [
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 17,
+                "utf8_bytes": 22,
+                "gzip_bytes": 42
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 17,
+            "utf8_bytes": 22,
+            "gzip_bytes": 42
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed"
+            },
+            {
+              "id": "n-100000",
+              "status": "passed"
+            },
+            {
+              "id": "n-200000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 7,
+                "nonblank_lines": 7,
+                "codepoints": 209,
+                "utf8_bytes": 209,
+                "gzip_bytes": 168
+              }
+            ],
+            "lines": 7,
+            "nonblank_lines": 7,
+            "codepoints": 209,
+            "utf8_bytes": 209,
+            "gzip_bytes": 168
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.17464606800001548,
+            "peak_rss_kib": 168216
+          },
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed"
+            },
+            {
+              "id": "n-100000",
+              "status": "passed"
+            },
+            {
+              "id": "n-200000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 45,
+                "utf8_bytes": 45,
+                "gzip_bytes": 60
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 45,
+            "utf8_bytes": 45,
+            "gzip_bytes": 60
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed"
+            },
+            {
+              "id": "n-100000",
+              "status": "passed"
+            },
+            {
+              "id": "n-200000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 37,
+                "utf8_bytes": 37,
+                "gzip_bytes": 57
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 37,
+            "utf8_bytes": 37,
+            "gzip_bytes": 57
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed"
+            },
+            {
+              "id": "n-100000",
+              "status": "passed"
+            },
+            {
+              "id": "n-200000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 56,
+                "utf8_bytes": 56,
+                "gzip_bytes": 73
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 56,
+            "utf8_bytes": 56,
+            "gzip_bytes": 73
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed"
+            },
+            {
+              "id": "n-100000",
+              "status": "passed"
+            },
+            {
+              "id": "n-200000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

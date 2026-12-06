@@ -1,0 +1,2010 @@
+{
+  "mode": "benchmark",
+  "revision": "c26ba221119229ad8f93358c6799479446b84e82",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "gcd",
+      "implementations": [
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 2,
+                "nonblank_lines": 2,
+                "codepoints": 33,
+                "utf8_bytes": 39,
+                "gzip_bytes": 53
+              }
+            ],
+            "lines": 2,
+            "nonblank_lines": 2,
+            "codepoints": 33,
+            "utf8_bytes": 39,
+            "gzip_bytes": 53
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0226540019999959,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.024636359999988144,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.08652803900000094,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.0742021050000119,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.07491998300000091,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06538979300000847,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06773158100000387,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.06773158100000387,
+                "max_peak_rss_kib": 51180
+              }
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.04574506399998768,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.07143724300001963,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06262271800000008,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06865308599998343,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06710409799998729,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06545202699999209,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06726432600001431,
+                    "peak_rss_kib": 51052
+                  }
+                ],
+                "median_wall_seconds": 0.06710409799998729,
+                "max_peak_rss_kib": 51180
+              }
+            },
+            {
+              "id": "large",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.06594732299998896,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.060747808000002124,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.02333063300000049,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06543473799999333,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.02341921899997601,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06533038400002056,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06329517800000417,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.06329517800000417,
+                "max_peak_rss_kib": 51180
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 9,
+                "nonblank_lines": 9,
+                "codepoints": 343,
+                "utf8_bytes": 343,
+                "gzip_bytes": 230
+              }
+            ],
+            "lines": 9,
+            "nonblank_lines": 9,
+            "codepoints": 343,
+            "utf8_bytes": 343,
+            "gzip_bytes": 230
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.172579810000002,
+            "peak_rss_kib": 167748
+          },
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.04260677499999588,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.04668317700000557,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.04676691599999572,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.046704635999986976,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.04670210700001576,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.046717926000013676,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.04679960900000424,
+                    "peak_rss_kib": 2172
+                  }
+                ],
+                "median_wall_seconds": 0.046704635999986976,
+                "max_peak_rss_kib": 2300
+              }
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.04562015499999461,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.036318512999997665,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.055529192999983934,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.04845187300000475,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.031749993999994786,
+                    "peak_rss_kib": 2172
+                  },
+                  {
+                    "wall_seconds": 0.061732158000012305,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.038617845000004536,
+                    "peak_rss_kib": 2300
+                  }
+                ],
+                "median_wall_seconds": 0.04562015499999461,
+                "max_peak_rss_kib": 2300
+              }
+            },
+            {
+              "id": "large",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.04657893600000307,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.038187072999988914,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.055358729999994694,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.03679846599999337,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.04848042000000419,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.045543242999997346,
+                    "peak_rss_kib": 2172
+                  },
+                  {
+                    "wall_seconds": 0.04929799800001433,
+                    "peak_rss_kib": 2300
+                  }
+                ],
+                "median_wall_seconds": 0.04657893600000307,
+                "max_peak_rss_kib": 2300
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 2,
+                "nonblank_lines": 2,
+                "codepoints": 60,
+                "utf8_bytes": 60,
+                "gzip_bytes": 66
+              }
+            ],
+            "lines": 2,
+            "nonblank_lines": 2,
+            "codepoints": 60,
+            "utf8_bytes": 60,
+            "gzip_bytes": 66
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.01510509099998103,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.05840161199998306,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.04856332100001737,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.05786114299999667,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.057230992000000924,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.06424164599999926,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.048474729000020034,
+                    "peak_rss_kib": 11724
+                  }
+                ],
+                "median_wall_seconds": 0.057230992000000924,
+                "max_peak_rss_kib": 11848
+              }
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0619508919999987,
+                    "peak_rss_kib": 11720
+                  },
+                  {
+                    "wall_seconds": 0.05730891999999699,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.056208306999991464,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.05291654299998072,
+                    "peak_rss_kib": 11720
+                  },
+                  {
+                    "wall_seconds": 0.04630358000000001,
+                    "peak_rss_kib": 11720
+                  },
+                  {
+                    "wall_seconds": 0.060241112999989355,
+                    "peak_rss_kib": 11720
+                  },
+                  {
+                    "wall_seconds": 0.06076470799999356,
+                    "peak_rss_kib": 11848
+                  }
+                ],
+                "median_wall_seconds": 0.05730891999999699,
+                "max_peak_rss_kib": 11848
+              }
+            },
+            {
+              "id": "large",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.042502869999992754,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.013328981000000795,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.012898852999995825,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.012914878000003682,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.012829928000002155,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.01278321600000254,
+                    "peak_rss_kib": 11848
+                  },
+                  {
+                    "wall_seconds": 0.012768037000000731,
+                    "peak_rss_kib": 11848
+                  }
+                ],
+                "median_wall_seconds": 0.012898852999995825,
+                "max_peak_rss_kib": 11848
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 2,
+                "nonblank_lines": 2,
+                "codepoints": 50,
+                "utf8_bytes": 50,
+                "gzip_bytes": 70
+              }
+            ],
+            "lines": 2,
+            "nonblank_lines": 2,
+            "codepoints": 50,
+            "utf8_bytes": 50,
+            "gzip_bytes": 70
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.03598594600001093,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.0364206280000019,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035665695000005826,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03569809100000043,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035568821999987676,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03546647099997813,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03556652699998608,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.035665695000005826,
+                "max_peak_rss_kib": 14692
+              }
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.03512183600000185,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03558019300001547,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035228518999986136,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03539906500000711,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03526252899999349,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035090706999994836,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035178363999989415,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.035228518999986136,
+                "max_peak_rss_kib": 14692
+              }
+            },
+            {
+              "id": "large",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.03561695400000531,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03638754099998209,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03540702399999418,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035597448000004306,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03559323599998265,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035219479999994974,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.036265599999978804,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.035597448000004306,
+                "max_peak_rss_kib": 14692
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 38,
+                "utf8_bytes": 38,
+                "gzip_bytes": 52
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 38,
+            "utf8_bytes": 38,
+            "gzip_bytes": 52
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "ordinary",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.009122579999996105,
+                    "peak_rss_kib": 31792
+                  },
+                  {
+                    "wall_seconds": 0.009138250000006565,
+                    "peak_rss_kib": 34928
+                  },
+                  {
+                    "wall_seconds": 0.01012470000000576,
+                    "peak_rss_kib": 31856
+                  },
+                  {
+                    "wall_seconds": 0.008582016000019621,
+                    "peak_rss_kib": 34928
+                  },
+                  {
+                    "wall_seconds": 0.009597632999998496,
+                    "peak_rss_kib": 31936
+                  },
+                  {
+                    "wall_seconds": 0.007305363999989822,
+                    "peak_rss_kib": 35000
+                  },
+                  {
+                    "wall_seconds": 0.00858314100000257,
+                    "peak_rss_kib": 31664
+                  }
+                ],
+                "median_wall_seconds": 0.009122579999996105,
+                "max_peak_rss_kib": 35000
+              }
+            },
+            {
+              "id": "zero-left",
+              "status": "passed"
+            },
+            {
+              "id": "both-zero",
+              "status": "passed"
+            },
+            {
+              "id": "coprime",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.007350174999999126,
+                    "peak_rss_kib": 31856
+                  },
+                  {
+                    "wall_seconds": 0.009167805999993561,
+                    "peak_rss_kib": 34936
+                  },
+                  {
+                    "wall_seconds": 0.008638746000002584,
+                    "peak_rss_kib": 31932
+                  },
+                  {
+                    "wall_seconds": 0.008306709999999384,
+                    "peak_rss_kib": 34864
+                  },
+                  {
+                    "wall_seconds": 0.007051963999998634,
+                    "peak_rss_kib": 31792
+                  },
+                  {
+                    "wall_seconds": 0.007334182999983341,
+                    "peak_rss_kib": 33656
+                  },
+                  {
+                    "wall_seconds": 0.007233397000021569,
+                    "peak_rss_kib": 31800
+                  }
+                ],
+                "median_wall_seconds": 0.007350174999999126,
+                "max_peak_rss_kib": 34936
+              }
+            },
+            {
+              "id": "large",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.006652719999976853,
+                    "peak_rss_kib": 31856
+                  },
+                  {
+                    "wall_seconds": 0.008444673000013836,
+                    "peak_rss_kib": 31800
+                  },
+                  {
+                    "wall_seconds": 0.00929838600001176,
+                    "peak_rss_kib": 31664
+                  },
+                  {
+                    "wall_seconds": 0.008412845000009384,
+                    "peak_rss_kib": 34872
+                  },
+                  {
+                    "wall_seconds": 0.008137725000011642,
+                    "peak_rss_kib": 31856
+                  },
+                  {
+                    "wall_seconds": 0.007449288999993087,
+                    "peak_rss_kib": 32824
+                  },
+                  {
+                    "wall_seconds": 0.007880533999980344,
+                    "peak_rss_kib": 31736
+                  }
+                ],
+                "median_wall_seconds": 0.008137725000011642,
+                "max_peak_rss_kib": 34872
+              }
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "sum-squares",
+      "implementations": [
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 16,
+                "utf8_bytes": 19,
+                "gzip_bytes": 38
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 16,
+            "utf8_bytes": 19,
+            "gzip_bytes": 38
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.020550649000000476,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.020202743999988115,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.020027365000004238,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019959665000016003,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019770222999994758,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019608511000001272,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019501549000011664,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.019959665000016003,
+                "max_peak_rss_kib": 51180
+              }
+            }
+          ],
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.020550649000000476,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.020202743999988115,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.020027365000004238,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.019959665000016003,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.019770222999994758,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.019608511000001272,
+                "peak_rss_kib": 51180
+              },
+              {
+                "wall_seconds": 0.019501549000011664,
+                "peak_rss_kib": 51180
+              }
+            ],
+            "median_wall_seconds": 0.019959665000016003,
+            "max_peak_rss_kib": 51180
+          }
+        },
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 3,
+                "nonblank_lines": 3,
+                "codepoints": 79,
+                "utf8_bytes": 79,
+                "gzip_bytes": 96
+              }
+            ],
+            "lines": 3,
+            "nonblank_lines": 3,
+            "codepoints": 79,
+            "utf8_bytes": 79,
+            "gzip_bytes": 96
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.09554866499999548,
+            "peak_rss_kib": 150916
+          },
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0011729409999929885,
+                    "peak_rss_kib": 2220
+                  },
+                  {
+                    "wall_seconds": 0.0011200510000151098,
+                    "peak_rss_kib": 2220
+                  },
+                  {
+                    "wall_seconds": 0.001129601000002367,
+                    "peak_rss_kib": 2220
+                  },
+                  {
+                    "wall_seconds": 0.001113946000003807,
+                    "peak_rss_kib": 2220
+                  },
+                  {
+                    "wall_seconds": 0.0010943149999889101,
+                    "peak_rss_kib": 2220
+                  },
+                  {
+                    "wall_seconds": 0.0010929560000079164,
+                    "peak_rss_kib": 2220
+                  },
+                  {
+                    "wall_seconds": 0.001141052000008358,
+                    "peak_rss_kib": 2220
+                  }
+                ],
+                "median_wall_seconds": 0.0011200510000151098,
+                "max_peak_rss_kib": 2220
+              }
+            }
+          ],
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.0011729409999929885,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.0011200510000151098,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.001129601000002367,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.001113946000003807,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.0010943149999889101,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.0010929560000079164,
+                "peak_rss_kib": 2220
+              },
+              {
+                "wall_seconds": 0.001141052000008358,
+                "peak_rss_kib": 2220
+              }
+            ],
+            "median_wall_seconds": 0.0011200510000151098,
+            "max_peak_rss_kib": 2220
+          }
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 41,
+                "utf8_bytes": 41,
+                "gzip_bytes": 59
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 41,
+            "utf8_bytes": 41,
+            "gzip_bytes": 59
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.01355747100001281,
+                    "peak_rss_kib": 11428
+                  },
+                  {
+                    "wall_seconds": 0.013134140000005345,
+                    "peak_rss_kib": 11428
+                  },
+                  {
+                    "wall_seconds": 0.01324994899999865,
+                    "peak_rss_kib": 11428
+                  },
+                  {
+                    "wall_seconds": 0.013111320000007254,
+                    "peak_rss_kib": 11428
+                  },
+                  {
+                    "wall_seconds": 0.013133735000025126,
+                    "peak_rss_kib": 11428
+                  },
+                  {
+                    "wall_seconds": 0.01320242400001348,
+                    "peak_rss_kib": 11428
+                  },
+                  {
+                    "wall_seconds": 0.013116340000010496,
+                    "peak_rss_kib": 11428
+                  }
+                ],
+                "median_wall_seconds": 0.013134140000005345,
+                "max_peak_rss_kib": 11428
+              }
+            }
+          ],
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.01355747100001281,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.013134140000005345,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.01324994899999865,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.013111320000007254,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.013133735000025126,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.01320242400001348,
+                "peak_rss_kib": 11428
+              },
+              {
+                "wall_seconds": 0.013116340000010496,
+                "peak_rss_kib": 11428
+              }
+            ],
+            "median_wall_seconds": 0.013134140000005345,
+            "max_peak_rss_kib": 11428
+          }
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 36,
+                "utf8_bytes": 36,
+                "gzip_bytes": 54
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 36,
+            "utf8_bytes": 36,
+            "gzip_bytes": 54
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.036620639000005895,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03591341599999964,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035830717999999706,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03592461800002411,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03596390699999574,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03595040400000471,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03563928500000202,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.03592461800002411,
+                "max_peak_rss_kib": 14692
+              }
+            }
+          ],
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.036620639000005895,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.03591341599999964,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.035830717999999706,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.03592461800002411,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.03596390699999574,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.03595040400000471,
+                "peak_rss_kib": 14692
+              },
+              {
+                "wall_seconds": 0.03563928500000202,
+                "peak_rss_kib": 14692
+              }
+            ],
+            "median_wall_seconds": 0.03592461800002411,
+            "max_peak_rss_kib": 14692
+          }
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 55,
+                "utf8_bytes": 55,
+                "gzip_bytes": 71
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 55,
+            "utf8_bytes": 55,
+            "gzip_bytes": 71
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "default",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.010864952999980915,
+                    "peak_rss_kib": 39624
+                  },
+                  {
+                    "wall_seconds": 0.011080843000002005,
+                    "peak_rss_kib": 39176
+                  },
+                  {
+                    "wall_seconds": 0.01370959900000912,
+                    "peak_rss_kib": 40200
+                  },
+                  {
+                    "wall_seconds": 0.010857604000023002,
+                    "peak_rss_kib": 39248
+                  },
+                  {
+                    "wall_seconds": 0.010212732000013602,
+                    "peak_rss_kib": 39840
+                  },
+                  {
+                    "wall_seconds": 0.009356606999972428,
+                    "peak_rss_kib": 39108
+                  },
+                  {
+                    "wall_seconds": 0.00900470999999925,
+                    "peak_rss_kib": 40080
+                  }
+                ],
+                "median_wall_seconds": 0.010857604000023002,
+                "max_peak_rss_kib": 40200
+              }
+            }
+          ],
+          "status": "passed",
+          "runtime": {
+            "samples": [
+              {
+                "wall_seconds": 0.010864952999980915,
+                "peak_rss_kib": 39624
+              },
+              {
+                "wall_seconds": 0.011080843000002005,
+                "peak_rss_kib": 39176
+              },
+              {
+                "wall_seconds": 0.01370959900000912,
+                "peak_rss_kib": 40200
+              },
+              {
+                "wall_seconds": 0.010857604000023002,
+                "peak_rss_kib": 39248
+              },
+              {
+                "wall_seconds": 0.010212732000013602,
+                "peak_rss_kib": 39840
+              },
+              {
+                "wall_seconds": 0.009356606999972428,
+                "peak_rss_kib": 39108
+              },
+              {
+                "wall_seconds": 0.00900470999999925,
+                "peak_rss_kib": 40080
+              }
+            ],
+            "median_wall_seconds": 0.010857604000023002,
+            "max_peak_rss_kib": 40200
+          }
+        }
+      ]
+    },
+    {
+      "id": "sum-squares-input",
+      "implementations": [
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 17,
+                "utf8_bytes": 22,
+                "gzip_bytes": 42
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 17,
+            "utf8_bytes": 22,
+            "gzip_bytes": 42
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.019171540000002096,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019512939000009055,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019023131000011517,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019312300999985155,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.01884251100000256,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019222888000001603,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.01883668700000385,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.019171540000002096,
+                "max_peak_rss_kib": 51180
+              }
+            },
+            {
+              "id": "n-100000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.019011862999974483,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019491461999990634,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019172945000008212,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019359905000015942,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.018957878999998456,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.019838297000006833,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.01906042599998159,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.019172945000008212,
+                "max_peak_rss_kib": 51180
+              }
+            },
+            {
+              "id": "n-200000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.019441830999994636,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.021021679000000404,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.020408852000002753,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.021031903999983115,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.02104142499999284,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.020718567999978177,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.01996872799998073,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.020718567999978177,
+                "max_peak_rss_kib": 51180
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 7,
+                "nonblank_lines": 7,
+                "codepoints": 209,
+                "utf8_bytes": 209,
+                "gzip_bytes": 168
+              }
+            ],
+            "lines": 7,
+            "nonblank_lines": 7,
+            "codepoints": 209,
+            "utf8_bytes": 209,
+            "gzip_bytes": 168
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.16475278499999035,
+            "peak_rss_kib": 168112
+          },
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0011326370000119823,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011184070000069823,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011400839999851087,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011333010000100785,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011273279999954866,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.001128883999996333,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011289710000141895,
+                    "peak_rss_kib": 2352
+                  }
+                ],
+                "median_wall_seconds": 0.0011289710000141895,
+                "max_peak_rss_kib": 2352
+              }
+            },
+            {
+              "id": "n-100000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0011487159999887808,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.001127680999985614,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011462029999904644,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011161049999941497,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.001092051000000538,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011381919999848833,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.001106803999988415,
+                    "peak_rss_kib": 2352
+                  }
+                ],
+                "median_wall_seconds": 0.001127680999985614,
+                "max_peak_rss_kib": 2352
+              }
+            },
+            {
+              "id": "n-200000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0011232679999864104,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011254789999952663,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011322850000112794,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011738550000188752,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0011340389999929812,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.00117698299999347,
+                    "peak_rss_kib": 2352
+                  },
+                  {
+                    "wall_seconds": 0.0010906349999970644,
+                    "peak_rss_kib": 2352
+                  }
+                ],
+                "median_wall_seconds": 0.0011322850000112794,
+                "max_peak_rss_kib": 2352
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 45,
+                "utf8_bytes": 45,
+                "gzip_bytes": 60
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 45,
+            "utf8_bytes": 45,
+            "gzip_bytes": 60
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.013111444999992727,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.013114968999985877,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.01302902399999084,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.013122691000006625,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.013062712000021293,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.013063718000012159,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.01305177099999355,
+                    "peak_rss_kib": 11684
+                  }
+                ],
+                "median_wall_seconds": 0.013063718000012159,
+                "max_peak_rss_kib": 11684
+              }
+            },
+            {
+              "id": "n-100000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.017667802000005395,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.017712759000005462,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.01754069899999422,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.017473096000003352,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.01756544400001303,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.01768577300001084,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.017536570999993728,
+                    "peak_rss_kib": 11684
+                  }
+                ],
+                "median_wall_seconds": 0.01756544400001303,
+                "max_peak_rss_kib": 11684
+              }
+            },
+            {
+              "id": "n-200000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.02261400300000105,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.022380397999995694,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.022748393999989958,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.022067318000011937,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.02230660500001136,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.022778948999985005,
+                    "peak_rss_kib": 11684
+                  },
+                  {
+                    "wall_seconds": 0.022705498999982865,
+                    "peak_rss_kib": 11684
+                  }
+                ],
+                "median_wall_seconds": 0.02261400300000105,
+                "max_peak_rss_kib": 11684
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 37,
+                "utf8_bytes": 37,
+                "gzip_bytes": 57
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 37,
+            "utf8_bytes": 37,
+            "gzip_bytes": 57
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.03601038400000789,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03575717900000086,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.035901236000000836,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03569914700000254,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03554351200000383,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03568175399999518,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.0361458950000042,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.03575717900000086,
+                "max_peak_rss_kib": 14692
+              }
+            },
+            {
+              "id": "n-100000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.040029026000013346,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04026886799999829,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.041123092999981736,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04101973500002032,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04019664599999828,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04064313399999264,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.040537929000009854,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.040537929000009854,
+                "max_peak_rss_kib": 14692
+              }
+            },
+            {
+              "id": "n-200000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.04565362299999265,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04560061300000484,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04528053399999976,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04660849999999073,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04633425000000102,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04573425500001349,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.04587872199999765,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.04573425500001349,
+                "max_peak_rss_kib": 14692
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 1,
+                "nonblank_lines": 1,
+                "codepoints": 56,
+                "utf8_bytes": 56,
+                "gzip_bytes": 73
+              }
+            ],
+            "lines": 1,
+            "nonblank_lines": 1,
+            "codepoints": 56,
+            "utf8_bytes": 56,
+            "gzip_bytes": 73
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "n-0",
+              "status": "passed"
+            },
+            {
+              "id": "n-1",
+              "status": "passed"
+            },
+            {
+              "id": "n-10",
+              "status": "passed"
+            },
+            {
+              "id": "n-10000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.009734778999984428,
+                    "peak_rss_kib": 39488
+                  },
+                  {
+                    "wall_seconds": 0.012069580000002134,
+                    "peak_rss_kib": 40512
+                  },
+                  {
+                    "wall_seconds": 0.010270573000013883,
+                    "peak_rss_kib": 39552
+                  },
+                  {
+                    "wall_seconds": 0.01135612000001629,
+                    "peak_rss_kib": 40312
+                  },
+                  {
+                    "wall_seconds": 0.01058467100000371,
+                    "peak_rss_kib": 39424
+                  },
+                  {
+                    "wall_seconds": 0.010002552000003107,
+                    "peak_rss_kib": 40512
+                  },
+                  {
+                    "wall_seconds": 0.011915512999991051,
+                    "peak_rss_kib": 39544
+                  }
+                ],
+                "median_wall_seconds": 0.01058467100000371,
+                "max_peak_rss_kib": 40512
+              }
+            },
+            {
+              "id": "n-100000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.010549784000005502,
+                    "peak_rss_kib": 39480
+                  },
+                  {
+                    "wall_seconds": 0.010072661000009475,
+                    "peak_rss_kib": 39736
+                  },
+                  {
+                    "wall_seconds": 0.009875695999994605,
+                    "peak_rss_kib": 39424
+                  },
+                  {
+                    "wall_seconds": 0.011530458000009958,
+                    "peak_rss_kib": 39864
+                  },
+                  {
+                    "wall_seconds": 0.010631707999976925,
+                    "peak_rss_kib": 39480
+                  },
+                  {
+                    "wall_seconds": 0.010732402999991564,
+                    "peak_rss_kib": 40440
+                  },
+                  {
+                    "wall_seconds": 0.01085657999999512,
+                    "peak_rss_kib": 39544
+                  }
+                ],
+                "median_wall_seconds": 0.010631707999976925,
+                "max_peak_rss_kib": 40440
+              }
+            },
+            {
+              "id": "n-200000",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.009912475999982462,
+                    "peak_rss_kib": 39864
+                  },
+                  {
+                    "wall_seconds": 0.01167703199999437,
+                    "peak_rss_kib": 39612
+                  },
+                  {
+                    "wall_seconds": 0.013957516999994368,
+                    "peak_rss_kib": 40440
+                  },
+                  {
+                    "wall_seconds": 0.01247784099999194,
+                    "peak_rss_kib": 39480
+                  },
+                  {
+                    "wall_seconds": 0.009855886999986296,
+                    "peak_rss_kib": 40384
+                  },
+                  {
+                    "wall_seconds": 0.011171277999977747,
+                    "peak_rss_kib": 39868
+                  },
+                  {
+                    "wall_seconds": 0.012262526999990087,
+                    "peak_rss_kib": 39552
+                  }
+                ],
+                "median_wall_seconds": 0.01167703199999437,
+                "max_peak_rss_kib": 40440
+              }
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

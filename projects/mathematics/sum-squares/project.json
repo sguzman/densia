@@ -79,6 +79,28 @@
         "sbcl",
         "--version"
       ]
+    },
+    {
+      "language": "V",
+      "files": [
+        "v/main.v"
+      ],
+      "build": [
+        "v",
+        "-prod",
+        "-cc",
+        "gcc",
+        "-o",
+        "{build}/main",
+        "{project}/v/main.v"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "v",
+        "version"
+      ]
     }
   ]
 }

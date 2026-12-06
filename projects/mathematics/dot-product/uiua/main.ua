@@ -1,2 +1,2 @@
-Read ← ≡(⋕°□) ⊜□ ≠@ . &sc
-&p /+ × Read Read
+Parse ← ≡(⋕°□) ⊜□ ≠@ .
+&p /+ × Parse &sc Parse &sc

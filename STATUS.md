@@ -1,5 +1,5 @@
 # State — 2026-12-06
 
-C00: all five implementations passed Nix CI run 47663196687 (source commit 56e49e4aaf1e7e0399b1d3a7c6618ac56ed3accd). Raw test and seven-sample benchmark reports recovered from job logs and committed in results/. CI generated flake.lock; exact lock contents still need recovery. Reports have dirty=true because lock and report files were generated in checkout. Timing is noisy, startup-inclusive, and not kernel throughput. Rust may optimize the constant workload. No broad language conclusions.
+C00: all five implementations passed Nix CI run 47663196687. Raw test and seven-sample benchmark reports recovered from job logs and committed in results/. Second CI run 47663881295 also succeeded. Lockfile reconstructed from the exact revision, GitHub commit timestamp and Nix-reported NAR hash; not yet validated by CI. Workflow now rejects lock updates and writes reports outside checkout. First reports had dirty=true due to generated lock/report files. Timing is noisy, startup-inclusive, and Rust may optimize the constant workload.
 
-Next: recover lock from CI artifact or print it in CI, move report output outside checkout, rerun clean verification, then C01 variable-input math workloads. Medium effort is appropriate.
+Next: verify new CI run, persist clean reports, then C01 variable-input math workloads with shared fixtures. Medium effort.

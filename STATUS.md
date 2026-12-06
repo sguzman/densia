@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00 and C01 complete. C02 threshold CI 47688451208 passed Rust, Python, Ruby, Common Lisp and V on all five vector fixtures; Uiua failed the first pixel (0 mapped to 255). Reversed comparison glyph to account for Uiua operand order. Fix pending CI; 53/54 implementations previously verified. Next verify all six, archive clean benchmarks, then raster filters, Mandelbrot and Game of Life. Medium effort.
+C00/C01 complete. C02.01 raster threshold verified across all six languages in CI 47689563378; 54 implementations verified. Raw reports archived. C02.02 horizontal three-tap valid convolution authored across six languages, six fixtures; CI pending, especially Uiua window primitive. Next verify/fix, archive, then 2D filters, Mandelbrot and Game of Life. Medium effort. Text I/O included in timings.

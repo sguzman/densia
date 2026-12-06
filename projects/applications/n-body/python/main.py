@@ -8,7 +8,7 @@ for _ in range(t):
     dx,dy=a-x,b-y
     k=w/(1+dx*dx+dy*dy)**1.5*.01
     s[i][2]+=dx*k
-    s[i][3]+=undefined
+    s[i][3]+=dy*k
  for q in s:
   q[0]+=q[2]*.01
   q[1]+=q[3]*.01

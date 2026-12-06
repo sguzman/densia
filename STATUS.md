@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00–C03 and C04.01 complete; 114 implementations verified. C04.02 N-body simulator authored in Rust/Python/Ruby/SBCL/V; six full-state fixtures including 16/64 bodies x 100 steps. Initial five pending CI. Uiua not yet authored; next implement pairwise array force and fixed-step state updates, verify all six. 114/119 verified. Medium effort.
+C04.02 N-body: Rust/Ruby/SBCL/V pass all six fixtures in CI 47708265971; Python failed due to accidental undefined token, corrected to dy*k. Added Uiua vectorized pairwise force candidate, full six-language manifest restored. 118/120 verified. Uiua syntax, table displacement sign, row reductions and state shape pending CI. Next verify/fix and archive full results. Medium effort.

@@ -1,0 +1,121 @@
+{
+  "id": "sum-squares-input",
+  "cases": [
+    {
+      "id": "n-0",
+      "stdin": "0\n",
+      "expected": "0",
+      "benchmark": false
+    },
+    {
+      "id": "n-1",
+      "stdin": "1\n",
+      "expected": "0",
+      "benchmark": false
+    },
+    {
+      "id": "n-10",
+      "stdin": "10\n",
+      "expected": "285",
+      "benchmark": false
+    },
+    {
+      "id": "n-10000",
+      "stdin": "10000\n",
+      "expected": "333283335000",
+      "benchmark": true
+    },
+    {
+      "id": "n-100000",
+      "stdin": "100000\n",
+      "expected": "333328333350000",
+      "benchmark": true
+    },
+    {
+      "id": "n-200000",
+      "stdin": "200000\n",
+      "expected": "2666646666700000",
+      "benchmark": true
+    }
+  ],
+  "implementations": [
+    {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
+    },
+    {
+      "language": "Rust",
+      "files": [
+        "rust/main.rs"
+      ],
+      "build": [
+        "rustc",
+        "-O",
+        "{project}/rust/main.rs",
+        "-o",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "rustc",
+        "--version"
+      ]
+    },
+    {
+      "language": "Python",
+      "files": [
+        "python/main.py"
+      ],
+      "run": [
+        "python3",
+        "{project}/python/main.py"
+      ],
+      "version": [
+        "python3",
+        "--version"
+      ]
+    },
+    {
+      "language": "Ruby",
+      "files": [
+        "ruby/main.rb"
+      ],
+      "run": [
+        "ruby",
+        "{project}/ruby/main.rb"
+      ],
+      "version": [
+        "ruby",
+        "--version"
+      ]
+    },
+    {
+      "language": "Common Lisp",
+      "files": [
+        "common-lisp/main.lisp"
+      ],
+      "run": [
+        "sbcl",
+        "--script",
+        "{project}/common-lisp/main.lisp"
+      ],
+      "version": [
+        "sbcl",
+        "--version"
+      ]
+    }
+  ]
+}

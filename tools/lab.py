@@ -44,7 +44,19 @@ def timed(command, directory, project, stdin=None):
     return process.stdout, {"wall_seconds": elapsed, "peak_rss_kib": int(metric.read_text().strip())}
 
 
-def validate(stdout, expected):
+def validate(stdout, expected, output_format="integer"):
+    if output_format == "integer-vector":
+        actual = stdout.split()
+        if len(actual) != len(expected):
+            raise ValueError(f"expected {len(expected)} elements, got {len(actual)}")
+        for i, (token, value) in enumerate(zip(actual, expected)):
+            try:
+                validate(token, value)
+            except ValueError as exc:
+                raise ValueError(f"element {i}: {exc}") from exc
+        return
+    if output_format != "integer":
+        raise ValueError(f"unknown output format: {output_format}")
     try:
         value = Decimal(stdout.strip())
     except InvalidOperation as exc:
@@ -84,13 +96,13 @@ def execute(project, spec, impl, mode, repeat):
                 result = {"id": case["id"], "status": "pending"}
                 row["cases"].append(result)
                 output, _ = timed(command, build, project, case.get("stdin"))
-                validate(output, case["expected"])
+                validate(output, case["expected"], spec.get("output_format", "integer"))
                 result["status"] = "passed"
                 if mode == "benchmark" and case.get("benchmark", True):
                     samples = []
                     for _ in range(repeat):
                         output, stats = timed(command, build, project, case.get("stdin"))
-                        validate(output, case["expected"])
+                        validate(output, case["expected"], spec.get("output_format", "integer"))
                         samples.append(stats)
                     result["runtime"] = summarize(samples)
             row["status"] = "passed"

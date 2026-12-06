@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00 and C01 complete. CI 47684691906 passed all 48 implementations after isolating Uiua source copies. Added integer-vector output validation and first C02 raster threshold project (six implementations, five fixtures); awaiting CI. Next verify/fix, archive measurements, then raster filters, Mandelbrot and Game of Life. Timing includes process startup and I/O. Medium effort.
+C00 and C01 complete. C02 threshold CI 47688451208 passed Rust, Python, Ruby, Common Lisp and V on all five vector fixtures; Uiua failed the first pixel (0 mapped to 255). Reversed comparison glyph to account for Uiua operand order. Fix pending CI; 53/54 implementations previously verified. Next verify all six, archive clean benchmarks, then raster filters, Mandelbrot and Game of Life. Medium effort.

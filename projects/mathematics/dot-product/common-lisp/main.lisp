@@ -1,0 +1,5 @@
+(defun numbers (line)
+  (with-input-from-string (s line)
+    (loop for x = (read s nil nil) while x collect x)))
+(let* ((a (numbers (read-line))) (b (numbers (read-line))))
+  (format t "~d~%" (reduce #'+ (mapcar #'* a b))))

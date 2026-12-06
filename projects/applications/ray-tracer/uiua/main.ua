@@ -10,8 +10,8 @@ RR ← ×. ⊡3 S
 C ← ⊡4 S
 Sq ← ×.
 Disc ← - ⊃(+ ⊃(Sq - CX ⊡0)(Sq - CY ⊡1)) (RR)
-Depth ← + ⊃(×¯1 √ ↥0)(×1000000 >0)
+Depth ← + ⊃(×¯1 √ ↥0)(×1000000 <0)
 Pick ← ⊢ ⍏ + CZ Depth
-Color ← × ⊃(≤0)(⌊ ÷ ×2 RR × C + RR)
+Color ← × ⊃(≥0)(⌊ ÷ ×2 RR × C + RR)
 Pixel ← ⊡ ⊃Pick Color Disc
 ≡&p ♭ ⊞(Pixel ⊟) ⇡ N ⇡ N

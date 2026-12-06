@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00 complete: committed lock validated in CI run 47664098711; clean reports persisted. C01 started with GCD and a multi-case stdin-aware harness. GCD implementations authored but awaiting CI, including Uiua syntax verification. Next: verify all five, fix failures, preserve results, then introduce larger workloads (primes/statistics/matrices). No broad language conclusions from microbenchmarks.
+C00 complete. C01 GCD first CI run 47664935168 passed Rust, Python, Ruby and Common Lisp on all five fixtures, but Uiua failed on unknown identifier gcd. Replaced it with documented experimental OR/GCD primitive and canonical glyph syntax; verification pending. Next: confirm GCD, archive benchmark and proceed to array workloads. Medium effort.

@@ -1,1 +1,2 @@
-&p gcd ⊃(parse &sc)(parse &sc)
+# Experimental!
+&p ∨ ⋕ &sc ⋕ &sc

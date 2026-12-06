@@ -1,0 +1,12 @@
+(let* ((n (read)) (m (read)) (s (loop repeat m collect (loop repeat 5 collect (read)))))
+  (dotimes (y n)
+    (dotimes (x n)
+      (let ((best most-positive-double-float) (pixel 0))
+        (dolist (q s)
+          (destructuring-bind (a b z r c) q
+            (let ((d (- (* r r) (expt (- x a) 2) (expt (- y b) 2))))
+              (when (>= d 0)
+                (let ((depth (- z (sqrt (float d 1d0)))))
+                  (when (< depth best)
+                    (setf best depth pixel (floor (* c (+ (* r r) d)) (* 2 r r)))))))))
+        (format t "~d~%" pixel)))))

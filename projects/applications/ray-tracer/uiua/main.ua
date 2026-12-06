@@ -14,4 +14,4 @@ Depth ← + ⊃(×¯1 √ ↥0)(×1000000 <0)
 Pick ← ⊢ ⍏ + CZ Depth
 Color ← × ⊃(≥0)(⌊ ÷ ×2 RR × C + RR)
 Pixel ← ⊡ ⊃Pick Color Disc
-≡&p ♭ ⊞(Pixel ⊟) ⇡ N ⇡ N
+≡&p ♭ ⊞(Pixel ⇌⊟) ⇡ N ⇡ N

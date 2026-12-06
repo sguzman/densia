@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C00/C01/C02 complete. C03.03 stable deduplication verified across six languages in CI 47698538467; 96 implementations verified. Raw reports archived. C03.04 run-length encoding authored across six languages, six fixtures; CI pending, especially Uiua cumulative run grouping. Next verify/fix, archive, then HTTP utility. Medium effort. Text I/O included.
+C00/C01/C02 complete. C03.04 RLE verified across all six languages in CI 47698963868; 102 implementations verified. Raw reports archived. Next C03.05 HTTP client: introduce deterministic loopback HTTP fixture in harness, no external network dependency; design and validate before benchmarking. Medium effort. Text I/O and startup included.

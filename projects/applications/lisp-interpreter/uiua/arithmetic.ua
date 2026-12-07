@@ -12,8 +12,5 @@ Op ← + ⊃(+ ⊃(≍"-")(×2 ≍"*"))(+ ⊃(×3 ≍"<")(×4 ≍"="))
 Apply ← switch(+|-|×|<|=)
 # Each child is a boxed token array. Put the operator index above right and left operands.
 # Select a child before evaluating it, so the other branch is never evaluated.
-Binary ← |1.1 Apply ⊃(Op °□ first °□ first)(⊃(Eval °□ pick 2)(Eval °□ pick 1))
-Conditional ← |1.1 Eval °□ pick +2 =0 Eval °□ pick 1 .
-Compound ← |1.1 switch(Binary|Conditional) ≍"if" °□ first °□ first .
-Eval ← |1.1 switch(Atom|Compound Children Inner) >1 ⧻ .
+Eval ← |1.1 switch(Atom|switch(Apply ⊃(Op °□ first °□ first)(⊃(Eval °□ pick 2)(Eval °□ pick 1))|Eval °□ pick +2 =0 Eval °□ pick 1 .) ≍"if" °□ first °□ first . Children Inner) >1 ⧻ .
 ⍥(&p Eval Tokens &sc) 19

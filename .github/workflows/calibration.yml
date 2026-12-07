@@ -37,6 +37,13 @@ jobs:
           cp "$d/split.ua" "$RUNNER_TEMP/split.ua"
           nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/split.ua" < "$d/tokenize.input" > "$RUNNER_TEMP/split.actual"
           diff -u "$d/split.expected" "$RUNNER_TEMP/split.actual"
+      - name: Probe Uiua recursive arithmetic (experimental)
+        continue-on-error: true
+        run: |
+          d=projects/applications/lisp-interpreter/uiua
+          cp "$d/arithmetic.ua" "$RUNNER_TEMP/arithmetic.ua"
+          nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/arithmetic.ua" < "$d/arithmetic.input" > "$RUNNER_TEMP/arithmetic.actual"
+          diff -u "$d/arithmetic.expected" "$RUNNER_TEMP/arithmetic.actual"
       - name: Validate all six languages
         run: nix develop --no-update-lock-file -c python3 tools/lab.py test > "$RUNNER_TEMP/calibration-test.json"
       - name: Collect metrics

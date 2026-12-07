@@ -1,0 +1,15 @@
+# Split a parenthesized expression into its immediate child token arrays.
+Tokens ← ♭ regex "[^\\s()]+|[()]"
+Change ← - ⊃(≍")" °□)(≍"(" °□)
+Depth ← \+ ≡Change
+Inner ← ↘1 ↘¯1
+# Start a new child whenever the preceding token depth is zero.
+Groups ← -1 \+ =0 ↘¯1 ⊂0 Depth
+Children ← ⊕□ ⊃Groups∘
+# A recursive evaluator over token slices, without host eval.
+Atom ← parse °□ ⊡0
+Op ← + ⊃(≍"-")(×2 ≍"*")
+Apply ← ⟨+|-|×⟩
+# Each child is a boxed token array. Put the operator index above right and left operands.
+Eval ← |1.1 ⟨Atom|Apply ⊃(Op °□ ⊡0 °□ ⊡0)(Eval °□ ⊡2)(Eval °□ ⊡1) Children Inner⟩ >1 ⧻ .
+⍥(&p Eval Tokens &sc) 7

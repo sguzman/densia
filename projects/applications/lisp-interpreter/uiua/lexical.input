@@ -1,0 +1,7 @@
+42
+(+ 2 3)
+(let x 7 x)
+(let x 7 (+ x 2))
+(let x 7 (let x 3 x))
+(let x 7 (let y (+ x 2) (* x y)))
+(let x 7 (if 0 3 x))

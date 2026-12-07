@@ -51,6 +51,13 @@ jobs:
           cp "$d/environment.ua" "$RUNNER_TEMP/environment.ua"
           nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/environment.ua" > "$RUNNER_TEMP/environment.actual"
           diff -u "$d/environment.expected" "$RUNNER_TEMP/environment.actual"
+      - name: Probe Uiua lexical evaluator (experimental)
+        continue-on-error: true
+        run: |
+          d=projects/applications/lisp-interpreter/uiua
+          cp "$d/lexical.ua" "$RUNNER_TEMP/lexical.ua"
+          nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/lexical.ua" < "$d/lexical.input" > "$RUNNER_TEMP/lexical.actual"
+          diff -u "$d/lexical.expected" "$RUNNER_TEMP/lexical.actual"
       - name: Validate all six languages
         run: nix develop --no-update-lock-file -c python3 tools/lab.py test > "$RUNNER_TEMP/calibration-test.json"
       - name: Collect metrics

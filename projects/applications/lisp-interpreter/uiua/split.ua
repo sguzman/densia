@@ -4,6 +4,6 @@ Change ← - ⊃(≍")" °□)(≍"(" °□)
 Depth ← \+ ≡Change
 Inner ← ↘1 ↘¯1
 # Start a new child whenever the preceding token depth is zero.
-Groups ← \+ =0 ↘¯1 ⊂0 Depth
+Groups ← -1 \+ =0 ↘¯1 ⊂0 Depth
 Children ← ⊕□ ⊃Groups∘
 ≡(&p ⧻ °□) Children Inner Tokens &sc

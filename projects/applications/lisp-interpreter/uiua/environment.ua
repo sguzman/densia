@@ -9,8 +9,8 @@ Value ← °□ pick 1 °□
 Lookup ← Value pick ⊃(first where ≡(≍□"x") Names)∘
 &p Lookup Env
 &p Value pick ⊃(first where ≡(≍□"y") Names)∘ Env
-# Dynamic lookup: name above environment, broadcast boxed name over the names vector.
-Index ← first indexof ⊃([∘])(Names)
+# Dynamic lookup: name above environment; explicitly reshape the scalar name to the names vector shape before row comparison.
+Index ← first where ≡(≍) ⊃(reshape ⊃(⋅shape Names)∘)(⋅Names)
 # Preserve environment while finding the matching index.
 Dynamic ← Value pick ⊃Index(⋅∘)
 &p Dynamic □"x" Env

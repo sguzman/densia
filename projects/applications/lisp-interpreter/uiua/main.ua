@@ -42,4 +42,4 @@ Eval ← |1.1 switch(AtomState|switch(
 ) Kind .) >1 ⧻ Expr .
 # Read all stdin, partition into nonempty lines, evaluate each independently.
 RunLine ← &p °□ Eval Pack Tokens °□ []
-≡RunLine ⊜□ ≠@\n . &rs ∞ &stdin
+≡RunLine ⊜□ ≠@\n . &rs ∞ 0

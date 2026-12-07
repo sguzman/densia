@@ -7,9 +7,9 @@ Inner ← ↘1 ↘¯1
 Groups ← -1 \+ =0 ↘¯1 ⊂0 Depth
 Children ← ⊕□ ⊃Groups∘
 # A recursive evaluator over token slices, without host eval.
-Atom ← parse °□ ⊡0
+Atom ← parse °□ first
 Op ← + ⊃(≍"-")(×2 ≍"*")
 Apply ← switch(+|-|×)
 # Each child is a boxed token array. Put the operator index above right and left operands.
-Eval ← |1.1 switch(Atom|Apply ⊃(Op °□ ⊡0 °□ ⊡0)(Eval °□ ⊡2)(Eval °□ ⊡1) Children Inner) >1 ⧻ .
+Eval ← |1.1 switch(Atom|Apply ⊃(Op °□ first °□ first)(Eval °□ pick 2)(Eval °□ pick 1) Children Inner) >1 ⧻ ˙
 ⍥(&p Eval Tokens &sc) 7

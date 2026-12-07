@@ -14,13 +14,17 @@ struct Machine {
 mut:
  values []Value
 }
-fn parse(tokens []string, mut pos &int) Expr {
- x := tokens[*pos]
- *pos += 1
+struct Cursor {
+mut:
+ pos int
+}
+fn parse(tokens []string, mut c Cursor) Expr {
+ x := tokens[c.pos]
+ c.pos += 1
  if x != '(' { return Expr{atom:x} }
  mut a := []Expr{}
- for tokens[*pos] != ')' { a << parse(tokens, mut pos) }
- *pos += 1
+ for tokens[c.pos] != ')' { a << parse(tokens, mut c) }
+ c.pos += 1
  return Expr{args:a}
 }
 fn (mut m Machine) put(v Value) int {
@@ -74,8 +78,8 @@ fn (mut m Machine) ev(x Expr, e map[string]int) int {
 fn main(){
  for line in os.get_lines(){
   tokens:=line.replace('(',' ( ').replace(')',' ) ').fields()
-  mut pos:=0
-  x:=parse(tokens,mut &pos)
+  mut c:=Cursor{}
+  x:=parse(tokens,mut c)
   mut m:=Machine{}
   i:=m.ev(x,map[string]int{})
   println(m.values[i].n)

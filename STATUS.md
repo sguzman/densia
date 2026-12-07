@@ -1,3 +1,3 @@
 # State — 2026-12-06
 
-C04.03: 124/125 authored implementations verified; V CI and subsequent design/probe runs queued. Uiua tokenizer probe now connected to calibration workflow as experimental nonblocking step, running on temporary source copy and comparing exact output. No interpreter implementation yet. Next inspect probe and V results, fix as needed, implement parser/evaluator. Medium effort.
+C04.03: 124/125 implementations verified. CI 47716401589 executed: V compiler rejects mutable pointer dereference outside unsafe, tokenizer probe fails Missing argument 2. Replaced V pointer with mutable Cursor struct; changed tokenizer to boxed concatenation reduction with explicit two-input Join. Both corrections pending CI. Uiua parser/evaluator still pending; no full Uiua entry yet. Medium effort.

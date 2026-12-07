@@ -1,4 +1,5 @@
-# Tokenization probe: expand parentheses before splitting on spaces.
-Expand ← □ ⨬(∘|⊂@  ⊂:@ ) + =@( . =@)
-Tokens ← ⊜□ ≠@ . /◇⊂ ≡Expand
+# Pad parentheses, then split the resulting string on spaces.
+Expand ← ⨬(□⊂@  ⊂:@ |□↯1) + =@( . =@)
+Join ← □ ⊂ °□ : °□
+Tokens ← ⊜□ ≠@ . °□ /Join ≡Expand
 ≡&p ≡°□ Tokens &sc

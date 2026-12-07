@@ -23,6 +23,13 @@ jobs:
           cp "$d/tokenize.ua" "$RUNNER_TEMP/tokenize.ua"
           nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/tokenize.ua" < "$d/tokenize.input" > "$RUNNER_TEMP/tokenize.actual"
           diff -u "$d/tokenize.expected" "$RUNNER_TEMP/tokenize.actual"
+      - name: Probe Uiua nesting depth (experimental)
+        continue-on-error: true
+        run: |
+          d=projects/applications/lisp-interpreter/uiua
+          cp "$d/depth.ua" "$RUNNER_TEMP/depth.ua"
+          nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/depth.ua" < "$d/tokenize.input" > "$RUNNER_TEMP/depth.actual"
+          diff -u "$d/depth.expected" "$RUNNER_TEMP/depth.actual"
       - name: Validate all six languages
         run: nix develop --no-update-lock-file -c python3 tools/lab.py test > "$RUNNER_TEMP/calibration-test.json"
       - name: Collect metrics

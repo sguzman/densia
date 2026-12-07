@@ -1,5 +1,5 @@
 # State — 2026-12-07
 
-C04.03 Lisp interpreter: five implementations verified; existing regression suite passes. Uiua tokenizer, depth, grouping, recursive arithmetic and comparison predicates verified (13 fixtures, revision 3b0a483, CI 47846361690 job 146723071301, actual diff passed). Added lazy conditional candidate with six fixtures (including unreachable invalid expressions as probe-only sentinels; shared valid-input spec unchanged). Pending actual CI output comparison. Experimental steps use continue-on-error. Not registered as complete.
+C04.03: five interpreters verified; existing regression suite passes. Uiua tokenizer, depth, grouping, arithmetic, comparisons and lazy if verified: 19 fixtures at 3411e72, CI 47849391527 job 146733739971, actual diff passed. Added isolated boxed environment representation probe, pending CI. Existing evaluator preserved. Experimental steps use continue-on-error; inspect detailed logs. Not registered as complete.
 
-Next: verify lazy if, then lexical let and fn/call captured environments, stdin loop, shared fixtures, registration and benchmarks. No host eval, no spec reductions. No human action.
+Next: verify heterogeneous binding rows, implement newest-first lookup and environment extension, thread environment through recursive evaluator for let, then fn/call captured environments, stdin loop, shared fixtures and benchmarks. No host eval or spec reductions. No human action.

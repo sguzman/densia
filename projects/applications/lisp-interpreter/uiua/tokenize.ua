@@ -1,2 +1,3 @@
-# Extract parentheses or maximal non-whitespace, non-parenthesis atoms.
-≡&p ≡°□ regex "[^\\s()]+|[()]" &sc
+# Regex returns one boxed match per row, including a singleton group axis.
+Tokens ← ≡⊢ regex "[^\\s()]+|[()]"
+≡&p ≡°□ Tokens &sc

@@ -41,5 +41,5 @@ Eval ← |1.1 switch(AtomState|switch(
 | Eval CallState [⊓∘∘] ⊃(Eval WithChild 1)(Eval WithChild 2)
 ) Kind .) >1 ⧻ Expr .
 # Read all stdin, partition into nonempty lines, evaluate each independently.
-RunLine ← &p °□ Eval Pack Tokens °□ []
+RunLine ← &p °□ Eval Pack (Tokens °□) []
 ≡RunLine ⊜□ ≠@\n . &rs ∞ 0

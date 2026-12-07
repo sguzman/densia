@@ -30,6 +30,13 @@ jobs:
           cp "$d/depth.ua" "$RUNNER_TEMP/depth.ua"
           nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/depth.ua" < "$d/tokenize.input" > "$RUNNER_TEMP/depth.actual"
           diff -u "$d/depth.expected" "$RUNNER_TEMP/depth.actual"
+      - name: Probe Uiua expression splitting (experimental)
+        continue-on-error: true
+        run: |
+          d=projects/applications/lisp-interpreter/uiua
+          cp "$d/split.ua" "$RUNNER_TEMP/split.ua"
+          nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/split.ua" < "$d/tokenize.input" > "$RUNNER_TEMP/split.actual"
+          diff -u "$d/split.expected" "$RUNNER_TEMP/split.actual"
       - name: Validate all six languages
         run: nix develop --no-update-lock-file -c python3 tools/lab.py test > "$RUNNER_TEMP/calibration-test.json"
       - name: Collect metrics

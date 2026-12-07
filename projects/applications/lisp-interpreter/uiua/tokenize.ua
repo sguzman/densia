@@ -1,5 +1,2 @@
-# Pad parentheses, then split the resulting string on spaces.
-Expand ← ⨬(□⊂@  ⊂:@ |□↯1) + =@( . =@)
-Join ← □ ⊂ °□ : °□
-Tokens ← ⊜□ ≠@ . °□ /Join ≡Expand
-≡&p ≡°□ Tokens &sc
+# Extract parentheses or maximal non-whitespace, non-parenthesis atoms.
+≡&p ≡°□ regex "[^\\s()]+|[()]" &sc

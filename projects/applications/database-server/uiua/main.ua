@@ -26,13 +26,13 @@ Rollback ← |1.1 switch(B|RollbackState) Active .
 StateUpdate ← |1.1 switch(Insert|Update|Delete|B|B|B|Begin|Commit|Rollback) Op .
 
 Range ← |1.1 × ⊃(≥ ⊃Key (⇡64 ⋅))(≤ ⊃Val (⇡64 ⋅))
-InsertResult ← |1.1 ⊂ (×2 ≠0 Lookup) 0
-ModifyResult ← |1.1 ⊂ (=0 Lookup) 0
+InsertResult ← |1.1 ⊂ ⊃(×2 ≠0 Lookup)(0 ⋅)
+ModifyResult ← |1.1 ⊂ ⊃(=0 Lookup)(0 ⋅)
 GetResult ← |1.1 ⊂ ⊃(=0)(× ⊃(≠0)(-1000001)) Lookup
-CountResult ← |1.1 ⊂ 0 /+ × ⊃(≠0 Live B) Range .
+CountResult ← |1.1 ⊂ 0 /+ × ⊃(≠0 Live B) Range
 SumResult ← |1.1 ⊂ 0 /+ × ⊃(× ⊃(≠0 Live B)(-1000001 Live B)) Range .
-BeginResult ← |1.1 ⊂ (×3 Active) 0
-EndResult ← |1.1 ⊂ (×3 =0 Active) 0
+BeginResult ← |1.1 ⊂ ⊃(×3 Active)(0 ⋅)
+EndResult ← |1.1 ⊂ ⊃(×3 =0 Active)(0 ⋅)
 Result ← |1.1 switch(InsertResult|ModifyResult|ModifyResult|GetResult|CountResult|SumResult|BeginResult|EndResult|EndResult) Op .
 
 Apply ← |1.1 Pair ⊃A StateUpdate

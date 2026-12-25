@@ -328,6 +328,21 @@
         "v",
         "version"
       ]
+    },
+    {
+      "language": "Uiua",
+      "files": [
+        "uiua/main.ua"
+      ],
+      "run": [
+        "uiua",
+        "run",
+        "{project}/uiua/main.ua"
+      ],
+      "version": [
+        "uiua",
+        "--version"
+      ]
     }
   ]
 }

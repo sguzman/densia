@@ -1,0 +1,22 @@
+name: Query engine check
+on:
+  push:
+    paths:
+      - 'projects/applications/query-engine/**'
+      - '.github/workflows/query-engine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Check pinned implementations
+        run: nix develop --no-update-lock-file -c python3 tools/lab.py test --project query-engine
+      - name: Benchmark query engine
+        run: |
+          nix develop --no-update-lock-file -c python3 tools/lab.py benchmark --project query-engine --repeat 7 > "$RUNNER_TEMP/query-benchmark.json"
+          cat "$RUNNER_TEMP/query-benchmark.json"

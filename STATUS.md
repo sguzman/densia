@@ -8,4 +8,6 @@ C04.04 Tetris, C04.05 bounded key-value store and C04.06 fixed-point noise synth
 
 Project-only test and benchmark reports are retained in results/ with the CI revision and host. The synthesizer produces numeric samples only.
 
-Next prepare C04.07 neural network, verify all six implementations with the pinned toolchains, retain its reports and update the roadmap. No human action is needed.
+C04.07 neural network is prepared with a fixed 4–3–2 network and eight fixture groups. Python, Ruby, Uiua, V and Common Lisp passed all eight locally using provisional toolchains. Rust and pinned CI verification remain pending.
+
+Next verify C04.07 in CI, retain the test and benchmark reports, and mark C04 complete if all six pass. No human action is needed.

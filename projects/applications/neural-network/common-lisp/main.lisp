@@ -1,0 +1,13 @@
+(defun layer (x weights bias)
+  (map 'vector (lambda (row b)
+                 (+ (floor (reduce #'+ (map 'vector #'* row x)) 16) b))
+       weights bias))
+
+(let* ((*read-eval* nil) (n (read))
+       (w1 #(#(8 -4 12 0) #(-8 16 4 -12) #(0 8 -16 4)))
+       (w2 #(#(12 -8 4) #(-4 8 16))))
+  (dotimes (i n)
+    (let* ((x (vector (read) (read) (read) (read)))
+           (hidden (map 'vector (lambda (v) (max 0 v)) (layer x w1 #(2 -3 1))))
+           (out (layer hidden w2 #(1 -2))))
+      (format t "~d ~d~%" (aref out 0) (aref out 1)))))

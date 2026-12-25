@@ -1,0 +1,388 @@
+{
+  "mode": "test",
+  "revision": "16ab9e06d115b31b202b70e8f063ce17025e2688",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "expression-compiler",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 37,
+                "nonblank_lines": 36,
+                "codepoints": 1365,
+                "utf8_bytes": 1365,
+                "gzip_bytes": 485
+              }
+            ],
+            "lines": 37,
+            "nonblank_lines": 36,
+            "codepoints": 1365,
+            "utf8_bytes": 1365,
+            "gzip_bytes": 485
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.295702912000003,
+            "peak_rss_kib": 179768
+          },
+          "cases": [
+            {
+              "id": "literal",
+              "status": "passed"
+            },
+            {
+              "id": "variable",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "multiply",
+              "status": "passed"
+            },
+            {
+              "id": "negation",
+              "status": "passed"
+            },
+            {
+              "id": "nested",
+              "status": "passed"
+            },
+            {
+              "id": "deep",
+              "status": "passed"
+            },
+            {
+              "id": "tree-64",
+              "status": "passed"
+            },
+            {
+              "id": "tree-256",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 29,
+                "nonblank_lines": 28,
+                "codepoints": 780,
+                "utf8_bytes": 780,
+                "gzip_bytes": 321
+              }
+            ],
+            "lines": 29,
+            "nonblank_lines": 28,
+            "codepoints": 780,
+            "utf8_bytes": 780,
+            "gzip_bytes": 321
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "literal",
+              "status": "passed"
+            },
+            {
+              "id": "variable",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "multiply",
+              "status": "passed"
+            },
+            {
+              "id": "negation",
+              "status": "passed"
+            },
+            {
+              "id": "nested",
+              "status": "passed"
+            },
+            {
+              "id": "deep",
+              "status": "passed"
+            },
+            {
+              "id": "tree-64",
+              "status": "passed"
+            },
+            {
+              "id": "tree-256",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 26,
+                "nonblank_lines": 26,
+                "codepoints": 637,
+                "utf8_bytes": 637,
+                "gzip_bytes": 319
+              }
+            ],
+            "lines": 26,
+            "nonblank_lines": 26,
+            "codepoints": 637,
+            "utf8_bytes": 637,
+            "gzip_bytes": 319
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "literal",
+              "status": "passed"
+            },
+            {
+              "id": "variable",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "multiply",
+              "status": "passed"
+            },
+            {
+              "id": "negation",
+              "status": "passed"
+            },
+            {
+              "id": "nested",
+              "status": "passed"
+            },
+            {
+              "id": "deep",
+              "status": "passed"
+            },
+            {
+              "id": "tree-64",
+              "status": "passed"
+            },
+            {
+              "id": "tree-256",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 21,
+                "nonblank_lines": 21,
+                "codepoints": 847,
+                "utf8_bytes": 847,
+                "gzip_bytes": 344
+              }
+            ],
+            "lines": 21,
+            "nonblank_lines": 21,
+            "codepoints": 847,
+            "utf8_bytes": 847,
+            "gzip_bytes": 344
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "literal",
+              "status": "passed"
+            },
+            {
+              "id": "variable",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "multiply",
+              "status": "passed"
+            },
+            {
+              "id": "negation",
+              "status": "passed"
+            },
+            {
+              "id": "nested",
+              "status": "passed"
+            },
+            {
+              "id": "deep",
+              "status": "passed"
+            },
+            {
+              "id": "tree-64",
+              "status": "passed"
+            },
+            {
+              "id": "tree-256",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 43,
+                "nonblank_lines": 42,
+                "codepoints": 836,
+                "utf8_bytes": 836,
+                "gzip_bytes": 355
+              }
+            ],
+            "lines": 43,
+            "nonblank_lines": 42,
+            "codepoints": 836,
+            "utf8_bytes": 836,
+            "gzip_bytes": 355
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 5.0537461680000035,
+            "peak_rss_kib": 93268
+          },
+          "cases": [
+            {
+              "id": "literal",
+              "status": "passed"
+            },
+            {
+              "id": "variable",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "multiply",
+              "status": "passed"
+            },
+            {
+              "id": "negation",
+              "status": "passed"
+            },
+            {
+              "id": "nested",
+              "status": "passed"
+            },
+            {
+              "id": "deep",
+              "status": "passed"
+            },
+            {
+              "id": "tree-64",
+              "status": "passed"
+            },
+            {
+              "id": "tree-256",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 35,
+                "nonblank_lines": 35,
+                "codepoints": 1127,
+                "utf8_bytes": 1368,
+                "gzip_bytes": 556
+              }
+            ],
+            "lines": 35,
+            "nonblank_lines": 35,
+            "codepoints": 1127,
+            "utf8_bytes": 1368,
+            "gzip_bytes": 556
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "literal",
+              "status": "passed"
+            },
+            {
+              "id": "variable",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "multiply",
+              "status": "passed"
+            },
+            {
+              "id": "negation",
+              "status": "passed"
+            },
+            {
+              "id": "nested",
+              "status": "passed"
+            },
+            {
+              "id": "deep",
+              "status": "passed"
+            },
+            {
+              "id": "tree-64",
+              "status": "passed"
+            },
+            {
+              "id": "tree-256",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

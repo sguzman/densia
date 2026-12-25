@@ -1,0 +1,12 @@
+(let* ((*read-eval* nil)
+       (n (read))
+       (slots (make-hash-table)))
+  (dotimes (i n)
+    (let ((op (read)) (key (read)) (value (read)))
+      (case op
+        (0 (setf (gethash key slots) value))
+        (2 (remhash key slots)))
+      (if (= op 3)
+          (format t "1 ~d~%" (hash-table-count slots))
+          (multiple-value-bind (value present) (gethash key slots)
+            (if present (format t "1 ~d~%" value) (format t "0 0~%")))))))

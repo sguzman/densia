@@ -5,7 +5,7 @@ C00: bootstrap Nix, manifest-driven test runner, source and performance measurem
 C01: small math (primes, statistics, numeric routines). Complete: seven experiments × six languages.
 C02: graphics and arrays (Mandelbrot, raster filters, Game of Life). Complete: five experiments × six languages.
 C03: general utilities (word count, CSV, deduplication, RLE, HTTP client). Complete: five experiments × six languages.
-C04: medium applications (ray tracer, N-body, Lisp interpreter, Tetris, key-value store, audio synthesizer, neural network). Ray tracer, N-body and Lisp interpreter complete. Current: Tetris.
+C04: medium applications (ray tracer, N-body, Lisp interpreter, Tetris, key-value store, audio synthesizer, neural network). Ray tracer, N-body, Lisp interpreter and Tetris complete. Current: key-value store.
 C05: larger applications (algebra system, software renderer, query engine, fluid simulator, compiler, roguelike, database server, transformer inference).
 C06: results browser and cross-domain analysis.
 

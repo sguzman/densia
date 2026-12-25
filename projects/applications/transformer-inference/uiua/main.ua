@@ -16,7 +16,7 @@ All ← |1.1 ⊂ ⊃B KV
 Keys ← |1.1 ⍉ ↙2 ⍉ All
 Vals ← |1.1 ⍉ ↘2 ⍉ All
 Scores ← |1.1 ⌊ ÷2 Mat ⊃Keys Q
-Weights ← |1.1 ⊡ ⊃(+4 ↧4 ↥¯4 Scores) Pow
+Weights ← |1.1 ⊏ ⊃(+4 ↧4 ↥¯4 Scores) Pow
 Context ← |1.1 ⌊ ÷ ⊃(/+ Weights)(Mat ⊃(⍉ Vals) Weights)
 H ← |1.1 + ⊃X (Mat [[1 1] [¯1 1]] Context)
 F ← |1.1 ↥0 + [0 1] Mat [[1 ¯1] [¯1 2]] H

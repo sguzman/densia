@@ -1,3 +1,7 @@
-# State — 2026-12-07
+# State — 2026-12-24
 
-C04.03: native Uiua closure evaluator verified for all 13 fixtures at b6ac3d9 (CI 47866487461 job 146794068614, actual diff passed), including captured environments and escaping closures. Existing 125 implementations pass. Added production entry point with stdin line iteration and registered Uiua in shared manifest as candidate; full shared correctness and benchmarks pending. Existing probes preserved. Inspect actual CI results; do not claim 126 verified until all shared fixtures pass. No host eval or spec reductions. Next: fix stdin integration if needed; retain full verified results and update documentation, then advance C04.04. No human action.
+C04.03 is complete. All 126 implementations across 21 projects passed shared validation at [52e6f08](https://github.com/sguzman/densia/commit/52e6f083fd5de42f6d0c900215e0965c04071e20). [Calibration run 51712437560](https://github.com/sguzman/densia/actions/runs/51712437560) also completed benchmark collection successfully. The Uiua interpreter passes all six Lisp fixture groups, including lexical shadowing and escaping closures. Earlier experimental probes are retained.
+
+The Lisp-only test and seven-repeat benchmark reports are in [results](results/README.md), with source revision, host, tool versions, raw samples and peak RSS. These reports describe the measured revision above.
+
+Next is C04.04, Tetris. Define the deterministic simulation contract and fixtures, implement the six languages, then verify and measure through the shared runner. No human action is needed.

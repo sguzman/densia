@@ -1,0 +1,412 @@
+{
+  "mode": "test",
+  "revision": "aca916aa2da769d80544e5e4841b04cdd1111aad",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "database-server",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 37,
+                "nonblank_lines": 36,
+                "codepoints": 1532,
+                "utf8_bytes": 1532,
+                "gzip_bytes": 582
+              }
+            ],
+            "lines": 37,
+            "nonblank_lines": 36,
+            "codepoints": 1532,
+            "utf8_bytes": 1532,
+            "gzip_bytes": 582
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.34106409900000045,
+            "peak_rss_kib": 172756
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ranges",
+              "status": "passed"
+            },
+            {
+              "id": "rollback",
+              "status": "passed"
+            },
+            {
+              "id": "commit",
+              "status": "passed"
+            },
+            {
+              "id": "nested-errors",
+              "status": "passed"
+            },
+            {
+              "id": "replacement",
+              "status": "passed"
+            },
+            {
+              "id": "random-200",
+              "status": "passed"
+            },
+            {
+              "id": "random-1000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 47,
+                "nonblank_lines": 46,
+                "codepoints": 1179,
+                "utf8_bytes": 1179,
+                "gzip_bytes": 399
+              }
+            ],
+            "lines": 47,
+            "nonblank_lines": 46,
+            "codepoints": 1179,
+            "utf8_bytes": 1179,
+            "gzip_bytes": 399
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ranges",
+              "status": "passed"
+            },
+            {
+              "id": "rollback",
+              "status": "passed"
+            },
+            {
+              "id": "commit",
+              "status": "passed"
+            },
+            {
+              "id": "nested-errors",
+              "status": "passed"
+            },
+            {
+              "id": "replacement",
+              "status": "passed"
+            },
+            {
+              "id": "random-200",
+              "status": "passed"
+            },
+            {
+              "id": "random-1000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 51,
+                "nonblank_lines": 51,
+                "codepoints": 904,
+                "utf8_bytes": 904,
+                "gzip_bytes": 357
+              }
+            ],
+            "lines": 51,
+            "nonblank_lines": 51,
+            "codepoints": 904,
+            "utf8_bytes": 904,
+            "gzip_bytes": 357
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ranges",
+              "status": "passed"
+            },
+            {
+              "id": "rollback",
+              "status": "passed"
+            },
+            {
+              "id": "commit",
+              "status": "passed"
+            },
+            {
+              "id": "nested-errors",
+              "status": "passed"
+            },
+            {
+              "id": "replacement",
+              "status": "passed"
+            },
+            {
+              "id": "random-200",
+              "status": "passed"
+            },
+            {
+              "id": "random-1000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 26,
+                "nonblank_lines": 26,
+                "codepoints": 1047,
+                "utf8_bytes": 1047,
+                "gzip_bytes": 359
+              }
+            ],
+            "lines": 26,
+            "nonblank_lines": 26,
+            "codepoints": 1047,
+            "utf8_bytes": 1047,
+            "gzip_bytes": 359
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ranges",
+              "status": "passed"
+            },
+            {
+              "id": "rollback",
+              "status": "passed"
+            },
+            {
+              "id": "commit",
+              "status": "passed"
+            },
+            {
+              "id": "nested-errors",
+              "status": "passed"
+            },
+            {
+              "id": "replacement",
+              "status": "passed"
+            },
+            {
+              "id": "random-200",
+              "status": "passed"
+            },
+            {
+              "id": "random-1000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 51,
+                "nonblank_lines": 50,
+                "codepoints": 1493,
+                "utf8_bytes": 1493,
+                "gzip_bytes": 421
+              }
+            ],
+            "lines": 51,
+            "nonblank_lines": 50,
+            "codepoints": 1493,
+            "utf8_bytes": 1493,
+            "gzip_bytes": 421
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 4.961108183999997,
+            "peak_rss_kib": 92904
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ranges",
+              "status": "passed"
+            },
+            {
+              "id": "rollback",
+              "status": "passed"
+            },
+            {
+              "id": "commit",
+              "status": "passed"
+            },
+            {
+              "id": "nested-errors",
+              "status": "passed"
+            },
+            {
+              "id": "replacement",
+              "status": "passed"
+            },
+            {
+              "id": "random-200",
+              "status": "passed"
+            },
+            {
+              "id": "random-1000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 41,
+                "nonblank_lines": 37,
+                "codepoints": 1465,
+                "utf8_bytes": 1698,
+                "gzip_bytes": 631
+              }
+            ],
+            "lines": 41,
+            "nonblank_lines": 37,
+            "codepoints": 1465,
+            "utf8_bytes": 1698,
+            "gzip_bytes": 631
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ranges",
+              "status": "passed"
+            },
+            {
+              "id": "rollback",
+              "status": "passed"
+            },
+            {
+              "id": "commit",
+              "status": "passed"
+            },
+            {
+              "id": "nested-errors",
+              "status": "passed"
+            },
+            {
+              "id": "replacement",
+              "status": "passed"
+            },
+            {
+              "id": "random-200",
+              "status": "passed"
+            },
+            {
+              "id": "random-1000",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

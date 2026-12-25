@@ -1,0 +1,25 @@
+name: Database session check
+on:
+  push:
+    paths:
+      - 'projects/applications/database-server/**'
+      - '.github/workflows/database-session.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Check database session in pinned toolchains
+        run: nix develop --no-update-lock-file -c python3 tools/lab.py test --project database-server
+      - name: Inspect Uiua sample on failure
+        if: failure()
+        run: |
+          nix develop --no-update-lock-file -c bash -c '
+            cp projects/applications/database-server/uiua/main.ua "$RUNNER_TEMP/main.ua"
+            printf "4\n0\n2\n0\n0\n2\n9\n3\n2\n0\n3\n2\n0\n" | uiua run "$RUNNER_TEMP/main.ua"
+          '

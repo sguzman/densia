@@ -30,7 +30,7 @@ InsertResult ← |1.1 ⊂ ⊃(×2 ≠0 Lookup)(0 ⋅)
 ModifyResult ← |1.1 ⊂ ⊃(=0 Lookup)(0 ⋅)
 GetResult ← |1.1 ⊂ ⊃(=0)(× ⊃(≠0)(-1000001)) Lookup
 CountResult ← |1.1 ⊂ 0 /+ × ⊃(≠0 Live B) Range
-SumResult ← |1.1 ⊂ 0 /+ × ⊃(× ⊃(≠0 Live B)(-1000001 Live B)) Range .
+SumResult ← |1.1 ⊂ 0 /+ × ⊃(× ⊃(≠0 Live B)(-1000001 Live B)) Range
 BeginResult ← |1.1 ⊂ ⊃(×3 Active)(0 ⋅)
 EndResult ← |1.1 ⊂ ⊃(×3 =0 Active)(0 ⋅)
 Result ← |1.1 switch(InsertResult|ModifyResult|ModifyResult|GetResult|CountResult|SumResult|BeginResult|EndResult|EndResult) Op .

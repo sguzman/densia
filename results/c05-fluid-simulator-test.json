@@ -1,0 +1,388 @@
+{
+  "mode": "test",
+  "revision": "bb9ba01891c6d5fbde59cdec516083c15b7e9498",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "fluid-simulator",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 34,
+                "nonblank_lines": 33,
+                "codepoints": 1250,
+                "utf8_bytes": 1250,
+                "gzip_bytes": 465
+              }
+            ],
+            "lines": 34,
+            "nonblank_lines": 33,
+            "codepoints": 1250,
+            "utf8_bytes": 1250,
+            "gzip_bytes": 465
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.36614824100000476,
+            "peak_rss_kib": 186800
+          },
+          "cases": [
+            {
+              "id": "border-only",
+              "status": "passed"
+            },
+            {
+              "id": "zero-ticks",
+              "status": "passed"
+            },
+            {
+              "id": "drop",
+              "status": "passed"
+            },
+            {
+              "id": "pool",
+              "status": "passed"
+            },
+            {
+              "id": "obstacles",
+              "status": "passed"
+            },
+            {
+              "id": "random",
+              "status": "passed"
+            },
+            {
+              "id": "odd-mass",
+              "status": "passed"
+            },
+            {
+              "id": "basin-32",
+              "status": "passed"
+            },
+            {
+              "id": "basin-64",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 24,
+                "nonblank_lines": 23,
+                "codepoints": 777,
+                "utf8_bytes": 777,
+                "gzip_bytes": 298
+              }
+            ],
+            "lines": 24,
+            "nonblank_lines": 23,
+            "codepoints": 777,
+            "utf8_bytes": 777,
+            "gzip_bytes": 298
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "border-only",
+              "status": "passed"
+            },
+            {
+              "id": "zero-ticks",
+              "status": "passed"
+            },
+            {
+              "id": "drop",
+              "status": "passed"
+            },
+            {
+              "id": "pool",
+              "status": "passed"
+            },
+            {
+              "id": "obstacles",
+              "status": "passed"
+            },
+            {
+              "id": "random",
+              "status": "passed"
+            },
+            {
+              "id": "odd-mass",
+              "status": "passed"
+            },
+            {
+              "id": "basin-32",
+              "status": "passed"
+            },
+            {
+              "id": "basin-64",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 27,
+                "nonblank_lines": 27,
+                "codepoints": 704,
+                "utf8_bytes": 704,
+                "gzip_bytes": 319
+              }
+            ],
+            "lines": 27,
+            "nonblank_lines": 27,
+            "codepoints": 704,
+            "utf8_bytes": 704,
+            "gzip_bytes": 319
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "border-only",
+              "status": "passed"
+            },
+            {
+              "id": "zero-ticks",
+              "status": "passed"
+            },
+            {
+              "id": "drop",
+              "status": "passed"
+            },
+            {
+              "id": "pool",
+              "status": "passed"
+            },
+            {
+              "id": "obstacles",
+              "status": "passed"
+            },
+            {
+              "id": "random",
+              "status": "passed"
+            },
+            {
+              "id": "odd-mass",
+              "status": "passed"
+            },
+            {
+              "id": "basin-32",
+              "status": "passed"
+            },
+            {
+              "id": "basin-64",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 23,
+                "nonblank_lines": 23,
+                "codepoints": 1025,
+                "utf8_bytes": 1025,
+                "gzip_bytes": 385
+              }
+            ],
+            "lines": 23,
+            "nonblank_lines": 23,
+            "codepoints": 1025,
+            "utf8_bytes": 1025,
+            "gzip_bytes": 385
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "border-only",
+              "status": "passed"
+            },
+            {
+              "id": "zero-ticks",
+              "status": "passed"
+            },
+            {
+              "id": "drop",
+              "status": "passed"
+            },
+            {
+              "id": "pool",
+              "status": "passed"
+            },
+            {
+              "id": "obstacles",
+              "status": "passed"
+            },
+            {
+              "id": "random",
+              "status": "passed"
+            },
+            {
+              "id": "odd-mass",
+              "status": "passed"
+            },
+            {
+              "id": "basin-32",
+              "status": "passed"
+            },
+            {
+              "id": "basin-64",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 32,
+                "nonblank_lines": 31,
+                "codepoints": 762,
+                "utf8_bytes": 762,
+                "gzip_bytes": 366
+              }
+            ],
+            "lines": 32,
+            "nonblank_lines": 31,
+            "codepoints": 762,
+            "utf8_bytes": 762,
+            "gzip_bytes": 366
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 4.881918586000012,
+            "peak_rss_kib": 92860
+          },
+          "cases": [
+            {
+              "id": "border-only",
+              "status": "passed"
+            },
+            {
+              "id": "zero-ticks",
+              "status": "passed"
+            },
+            {
+              "id": "drop",
+              "status": "passed"
+            },
+            {
+              "id": "pool",
+              "status": "passed"
+            },
+            {
+              "id": "obstacles",
+              "status": "passed"
+            },
+            {
+              "id": "random",
+              "status": "passed"
+            },
+            {
+              "id": "odd-mass",
+              "status": "passed"
+            },
+            {
+              "id": "basin-32",
+              "status": "passed"
+            },
+            {
+              "id": "basin-64",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 20,
+                "nonblank_lines": 20,
+                "codepoints": 707,
+                "utf8_bytes": 858,
+                "gzip_bytes": 387
+              }
+            ],
+            "lines": 20,
+            "nonblank_lines": 20,
+            "codepoints": 707,
+            "utf8_bytes": 858,
+            "gzip_bytes": 387
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "border-only",
+              "status": "passed"
+            },
+            {
+              "id": "zero-ticks",
+              "status": "passed"
+            },
+            {
+              "id": "drop",
+              "status": "passed"
+            },
+            {
+              "id": "pool",
+              "status": "passed"
+            },
+            {
+              "id": "obstacles",
+              "status": "passed"
+            },
+            {
+              "id": "random",
+              "status": "passed"
+            },
+            {
+              "id": "odd-mass",
+              "status": "passed"
+            },
+            {
+              "id": "basin-32",
+              "status": "passed"
+            },
+            {
+              "id": "basin-64",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

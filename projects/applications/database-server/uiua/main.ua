@@ -37,5 +37,5 @@ Result ← |1.1 switch(InsertResult|ModifyResult|ModifyResult|GetResult|CountRes
 
 Apply ← |1.1 Pair ⊃A StateUpdate
 Emit ← |1.0 ≡&p Result
-Run ← |1.1 ⊃Emit B Apply Pair ReadOp .
+Run ← |1.1 B Apply Emit . Pair ReadOp .
 ◌ ⍥Run (parse &sc) ⊂ 0 ↯128 0

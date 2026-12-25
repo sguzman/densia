@@ -10,11 +10,10 @@ Weight ← |1.1 ⊡ ⊃(+1 Group) B
 WM ← |1.1 = ⊃(+1 Group) (⇡25 ⋅)
 CM ← |1.1 = ⊃(+9 Group) (⇡25 ⋅)
 SM ← |1.1 = ⊃(+17 Group) (⇡25 ⋅)
-Put ← |1.1 + ⊃(× ⊃B (¬ WM))(× ⊃Val WM)
 Accept ← |1.1 × ⊃(≥ ⊃Threshold Val)(≠0 Weight)
-Add ← |1.1 + ⊃B (+ ⊃CM (× ⊃(× ⊃Val Weight) SM))
-Fact ← |1.1 switch(B|Add) Accept .
-Update ← |1.1 switch(Put|Fact) Kind .
+BuildDelta ← |1.1 × ⊃Val WM
+FactDelta ← |1.1 × ⊃Accept (+ ⊃CM (× ⊃(× ⊃Val Weight) SM))
+Update ← |1.1 + ⊃B (+ ⊃(× ⊃(=0 Kind) BuildDelta)(× ⊃(=1 Kind) FactDelta))
 Step ← |1.1 Update Pair ReadOp ∘
 Counts ← |1.1 ↙8 ↘9
 Sums ← |1.1 ↙8 ↘17

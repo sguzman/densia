@@ -123,6 +123,36 @@
       "benchmark": false
     },
     {
+      "id": "four-line-clear",
+      "stdin": "10\nO LLL\nO L\nO R\nO RRR\nO LLL\nO L\nO R\nO RRR\nI CRRRRR\nI CRRRRRR\n",
+      "expected": [
+        "10",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "benchmark": false
+    },
+    {
       "id": "rotations",
       "stdin": "7\nI C\nO CC\nT CCC\nS CCCC\nZ LLC\nJ RCC\nL LCRC\n",
       "expected": [

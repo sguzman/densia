@@ -15,4 +15,14 @@ python3 tools/lab.py benchmark --repeat 7
 
 The benchmark prints JSON; redirect to a named results file to retain it. The Nix input is an exact revision with a committed lockfile. Toolchain installation is excluded from performance measurements.
 
+## Browse retained results
+
+Open [results/browser.html](results/browser.html) locally for the offline, searchable results browser. The [cross-domain analysis](results/c06-cross-domain.md) summarizes paired measurements and coverage.
+
+```sh
+python3 tools/results_browser.py
+python3 tools/results_browser.py --check
+python3 -m unittest discover -s tests -v
+```
+
 See [methodology](docs/methodology.md), [roadmap](ROADMAP.md), [status](STATUS.md) and [calibration project](projects/mathematics/sum-squares/SPEC.md).

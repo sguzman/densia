@@ -1,0 +1,23 @@
+name: Results browser
+on:
+  push:
+    paths:
+      - 'tools/results_browser.py'
+      - 'tests/**'
+      - 'results/**'
+      - 'projects/**/project.json'
+      - '.github/workflows/results-browser.yml'
+  pull_request:
+    paths:
+      - 'tools/results_browser.py'
+      - 'tests/**'
+      - 'results/**'
+      - 'projects/**/project.json'
+      - '.github/workflows/results-browser.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 tools/results_browser.py --check

@@ -9,3 +9,5 @@ Performance: run on the same host, with identical inputs, toolchain versions and
 Keep source-only results distinct from verified execution results. Report failing implementations, missing tools and timeouts explicitly. Store machine metadata, exact source revision, toolchain versions and samples with published measurements. Nix environment provisioning is not counted.
 
 Uiua runs from an isolated temporary copy of the project to keep automatic formatting out of the checkout. Source density is measured before copying or executing. Historical reports with dirty=true are retained unchanged; use clean reports for committed-source comparisons.
+
+The results browser selects a clean report per project by passing-language coverage, timed-case coverage and single-project preference, with path ordering as the final tie breaker. It pairs each language with Rust in the same report and case. Cross-domain summaries give each project equal weight and retain coverage counts. They are descriptive across runs, not controlled cross-host comparisons.

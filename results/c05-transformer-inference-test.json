@@ -1,0 +1,412 @@
+{
+  "mode": "test",
+  "revision": "f4f82d71000d8455ad215d955dd0334af85b42ac",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "transformer-inference",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 47,
+                "nonblank_lines": 44,
+                "codepoints": 1818,
+                "utf8_bytes": 1818,
+                "gzip_bytes": 773
+              }
+            ],
+            "lines": 47,
+            "nonblank_lines": 44,
+            "codepoints": 1818,
+            "utf8_bytes": 1818,
+            "gzip_bytes": 773
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.32966720999999666,
+            "peak_rss_kib": 182768
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed"
+            },
+            {
+              "id": "random-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 44,
+                "nonblank_lines": 33,
+                "codepoints": 1184,
+                "utf8_bytes": 1184,
+                "gzip_bytes": 532
+              }
+            ],
+            "lines": 44,
+            "nonblank_lines": 33,
+            "codepoints": 1184,
+            "utf8_bytes": 1184,
+            "gzip_bytes": 532
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed"
+            },
+            {
+              "id": "random-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 35,
+                "nonblank_lines": 33,
+                "codepoints": 932,
+                "utf8_bytes": 932,
+                "gzip_bytes": 481
+              }
+            ],
+            "lines": 35,
+            "nonblank_lines": 33,
+            "codepoints": 932,
+            "utf8_bytes": 932,
+            "gzip_bytes": 481
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed"
+            },
+            {
+              "id": "random-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 30,
+                "nonblank_lines": 28,
+                "codepoints": 1362,
+                "utf8_bytes": 1362,
+                "gzip_bytes": 510
+              }
+            ],
+            "lines": 30,
+            "nonblank_lines": 28,
+            "codepoints": 1362,
+            "utf8_bytes": 1362,
+            "gzip_bytes": 510
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed"
+            },
+            {
+              "id": "random-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 51,
+                "nonblank_lines": 50,
+                "codepoints": 1581,
+                "utf8_bytes": 1581,
+                "gzip_bytes": 644
+              }
+            ],
+            "lines": 51,
+            "nonblank_lines": 50,
+            "codepoints": 1581,
+            "utf8_bytes": 1581,
+            "gzip_bytes": 644
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 4.90184665999999,
+            "peak_rss_kib": 93116
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed"
+            },
+            {
+              "id": "random-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 26,
+                "nonblank_lines": 26,
+                "codepoints": 842,
+                "utf8_bytes": 988,
+                "gzip_bytes": 515
+              }
+            ],
+            "lines": 26,
+            "nonblank_lines": 26,
+            "codepoints": 842,
+            "utf8_bytes": 988,
+            "gzip_bytes": 515
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed"
+            },
+            {
+              "id": "random-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

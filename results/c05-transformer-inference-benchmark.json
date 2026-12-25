@@ -1,0 +1,820 @@
+{
+  "mode": "benchmark",
+  "revision": "f4f82d71000d8455ad215d955dd0334af85b42ac",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "transformer-inference",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 47,
+                "nonblank_lines": 44,
+                "codepoints": 1818,
+                "utf8_bytes": 1818,
+                "gzip_bytes": 773
+              }
+            ],
+            "lines": 47,
+            "nonblank_lines": 44,
+            "codepoints": 1818,
+            "utf8_bytes": 1818,
+            "gzip_bytes": 773
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.32806225100000574,
+            "peak_rss_kib": 182768
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0019300889999982473,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.001849289000006138,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.00187695500000018,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.0018862329999933536,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.0018760640000010653,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.0019465550000035137,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.002301387000002819,
+                    "peak_rss_kib": 2272
+                  }
+                ],
+                "median_wall_seconds": 0.0018862329999933536,
+                "max_peak_rss_kib": 2272
+              }
+            },
+            {
+              "id": "random-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0019160340000041742,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.001907176000003119,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.001923171000001389,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.0018926949999951148,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.0019480989999891563,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.0019255560000033256,
+                    "peak_rss_kib": 2272
+                  },
+                  {
+                    "wall_seconds": 0.0018842789999951037,
+                    "peak_rss_kib": 2272
+                  }
+                ],
+                "median_wall_seconds": 0.0019160340000041742,
+                "max_peak_rss_kib": 2272
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 44,
+                "nonblank_lines": 33,
+                "codepoints": 1184,
+                "utf8_bytes": 1184,
+                "gzip_bytes": 532
+              }
+            ],
+            "lines": 44,
+            "nonblank_lines": 33,
+            "codepoints": 1184,
+            "utf8_bytes": 1184,
+            "gzip_bytes": 532
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.021227412999991202,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.021552529999993908,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.02154412400000183,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.02139019700000233,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.021117396999997595,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.021216713000001164,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.021108742000009784,
+                    "peak_rss_kib": 12068
+                  }
+                ],
+                "median_wall_seconds": 0.021227412999991202,
+                "max_peak_rss_kib": 12068
+              }
+            },
+            {
+              "id": "random-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.028317725000007954,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.028142326999997636,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.02843988300000433,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.028516792000004898,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.028577280000007477,
+                    "peak_rss_kib": 11944
+                  },
+                  {
+                    "wall_seconds": 0.028370537000000695,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.030092659999993998,
+                    "peak_rss_kib": 12068
+                  }
+                ],
+                "median_wall_seconds": 0.02843988300000433,
+                "max_peak_rss_kib": 12068
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 35,
+                "nonblank_lines": 33,
+                "codepoints": 932,
+                "utf8_bytes": 932,
+                "gzip_bytes": 481
+              }
+            ],
+            "lines": 35,
+            "nonblank_lines": 33,
+            "codepoints": 932,
+            "utf8_bytes": 932,
+            "gzip_bytes": 481
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.05534865699999614,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.05514709099999493,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.05563782800000183,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.055697870000003036,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.05569843000000674,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.055726773000003504,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.05537481599999694,
+                    "peak_rss_kib": 14820
+                  }
+                ],
+                "median_wall_seconds": 0.05563782800000183,
+                "max_peak_rss_kib": 14820
+              }
+            },
+            {
+              "id": "random-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.059523604000006,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.058268471000005206,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.05833521600000324,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.0581936909999996,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.05820287800000301,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.058357868000001645,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.05896171599999889,
+                    "peak_rss_kib": 14820
+                  }
+                ],
+                "median_wall_seconds": 0.05833521600000324,
+                "max_peak_rss_kib": 14820
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 30,
+                "nonblank_lines": 28,
+                "codepoints": 1362,
+                "utf8_bytes": 1362,
+                "gzip_bytes": 510
+              }
+            ],
+            "lines": 30,
+            "nonblank_lines": 28,
+            "codepoints": 1362,
+            "utf8_bytes": 1362,
+            "gzip_bytes": 510
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.028363585999997554,
+                    "peak_rss_kib": 44636
+                  },
+                  {
+                    "wall_seconds": 0.030748028999994403,
+                    "peak_rss_kib": 45148
+                  },
+                  {
+                    "wall_seconds": 0.034316725000010706,
+                    "peak_rss_kib": 45212
+                  },
+                  {
+                    "wall_seconds": 0.02992582299999924,
+                    "peak_rss_kib": 45160
+                  },
+                  {
+                    "wall_seconds": 0.03383064999999874,
+                    "peak_rss_kib": 45212
+                  },
+                  {
+                    "wall_seconds": 0.03168260500000031,
+                    "peak_rss_kib": 45212
+                  },
+                  {
+                    "wall_seconds": 0.029484842999991656,
+                    "peak_rss_kib": 44764
+                  }
+                ],
+                "median_wall_seconds": 0.030748028999994403,
+                "max_peak_rss_kib": 45212
+              }
+            },
+            {
+              "id": "random-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0289907469999946,
+                    "peak_rss_kib": 45724
+                  },
+                  {
+                    "wall_seconds": 0.031178270000012276,
+                    "peak_rss_kib": 45596
+                  },
+                  {
+                    "wall_seconds": 0.02953729600000088,
+                    "peak_rss_kib": 45084
+                  },
+                  {
+                    "wall_seconds": 0.030671408999992877,
+                    "peak_rss_kib": 45340
+                  },
+                  {
+                    "wall_seconds": 0.03140216399999929,
+                    "peak_rss_kib": 45084
+                  },
+                  {
+                    "wall_seconds": 0.02940955999999062,
+                    "peak_rss_kib": 45604
+                  },
+                  {
+                    "wall_seconds": 0.028523311000000717,
+                    "peak_rss_kib": 45724
+                  }
+                ],
+                "median_wall_seconds": 0.02953729600000088,
+                "max_peak_rss_kib": 45724
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 51,
+                "nonblank_lines": 50,
+                "codepoints": 1581,
+                "utf8_bytes": 1581,
+                "gzip_bytes": 644
+              }
+            ],
+            "lines": 51,
+            "nonblank_lines": 50,
+            "codepoints": 1581,
+            "utf8_bytes": 1581,
+            "gzip_bytes": 644
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 4.17137108499999,
+            "peak_rss_kib": 93116
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0021219129999963116,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0021388650000062626,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0020891420000168637,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.002095724000014343,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.00209760300000994,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0022204519999888817,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.002129602999985991,
+                    "peak_rss_kib": 2284
+                  }
+                ],
+                "median_wall_seconds": 0.0021219129999963116,
+                "max_peak_rss_kib": 2284
+              }
+            },
+            {
+              "id": "random-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0022251259999848116,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0022836560000030204,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.005680302999991227,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0022380759999975908,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.002219519999982822,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.002218880000015133,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0022101730000088082,
+                    "peak_rss_kib": 2412
+                  }
+                ],
+                "median_wall_seconds": 0.0022251259999848116,
+                "max_peak_rss_kib": 2412
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 26,
+                "nonblank_lines": 26,
+                "codepoints": 842,
+                "utf8_bytes": 988,
+                "gzip_bytes": 515
+              }
+            ],
+            "lines": 26,
+            "nonblank_lines": 26,
+            "codepoints": 842,
+            "utf8_bytes": 988,
+            "gzip_bytes": 515
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "single",
+              "status": "passed"
+            },
+            {
+              "id": "repeat",
+              "status": "passed"
+            },
+            {
+              "id": "alternating",
+              "status": "passed"
+            },
+            {
+              "id": "vocabulary",
+              "status": "passed"
+            },
+            {
+              "id": "causal-prefix",
+              "status": "passed"
+            },
+            {
+              "id": "random-8",
+              "status": "passed"
+            },
+            {
+              "id": "random-16",
+              "status": "passed"
+            },
+            {
+              "id": "random-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.06653296399997544,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.0673273639999934,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06766477800002235,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06674490500000729,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06604358999999249,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.0665813999999898,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.06685370299999249,
+                    "peak_rss_kib": 51052
+                  }
+                ],
+                "median_wall_seconds": 0.06674490500000729,
+                "max_peak_rss_kib": 51052
+              }
+            },
+            {
+              "id": "random-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.07799191699999142,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.07911320699997759,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.07891324700000268,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.07895185399999605,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.07782444299999725,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.0748173970000039,
+                    "peak_rss_kib": 51052
+                  },
+                  {
+                    "wall_seconds": 0.07915753899999345,
+                    "peak_rss_kib": 51052
+                  }
+                ],
+                "median_wall_seconds": 0.07891324700000268,
+                "max_peak_rss_kib": 51052
+              }
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

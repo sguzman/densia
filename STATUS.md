@@ -6,4 +6,4 @@ C05.05 turn-based roguelike encounter passed all nine fixtures in all six pinned
 
 C05.06 transactional database session passed all ten fixtures in all six pinned toolchains in [focused CI](https://github.com/sguzman/densia/actions/runs/51812562622). The [test](results/c05-database-server-test.json) and [benchmark](results/c05-database-server-benchmark.json) reports are retained. This experiment models one session over standard I/O; network transport and persistence are outside its scope.
 
-C05.07 fixed-point causal transformer inference has six source variants and ten fixture groups. Python passed locally. Pinned CI and benchmark verification remain pending. No human action is needed.
+C05.07 fixed-point causal transformer inference passed all ten fixtures in six pinned toolchains in [CI](https://github.com/sguzman/densia/actions/runs/51818055801). The [test](results/c05-transformer-inference-test.json) and [benchmark](results/c05-transformer-inference-benchmark.json) reports are retained. C05.07 is complete. No human action is needed.

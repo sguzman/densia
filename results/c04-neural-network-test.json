@@ -1,0 +1,364 @@
+{
+  "mode": "test",
+  "revision": "920c6ac4af0ed13c40ce5cb1de34315c760eb537",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "neural-network",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 24,
+                "nonblank_lines": 22,
+                "codepoints": 831,
+                "utf8_bytes": 831,
+                "gzip_bytes": 462
+              }
+            ],
+            "lines": 24,
+            "nonblank_lines": 22,
+            "codepoints": 831,
+            "utf8_bytes": 831,
+            "gzip_bytes": 462
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.24254628799999978,
+            "peak_rss_kib": 178696
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "zero",
+              "status": "passed"
+            },
+            {
+              "id": "basis",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "bounds",
+              "status": "passed"
+            },
+            {
+              "id": "mixed",
+              "status": "passed"
+            },
+            {
+              "id": "batch-512",
+              "status": "passed"
+            },
+            {
+              "id": "batch-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 16,
+                "nonblank_lines": 11,
+                "codepoints": 452,
+                "utf8_bytes": 452,
+                "gzip_bytes": 285
+              }
+            ],
+            "lines": 16,
+            "nonblank_lines": 11,
+            "codepoints": 452,
+            "utf8_bytes": 452,
+            "gzip_bytes": 285
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "zero",
+              "status": "passed"
+            },
+            {
+              "id": "basis",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "bounds",
+              "status": "passed"
+            },
+            {
+              "id": "mixed",
+              "status": "passed"
+            },
+            {
+              "id": "batch-512",
+              "status": "passed"
+            },
+            {
+              "id": "batch-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 15,
+                "nonblank_lines": 13,
+                "codepoints": 428,
+                "utf8_bytes": 428,
+                "gzip_bytes": 308
+              }
+            ],
+            "lines": 15,
+            "nonblank_lines": 13,
+            "codepoints": 428,
+            "utf8_bytes": 428,
+            "gzip_bytes": 308
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "zero",
+              "status": "passed"
+            },
+            {
+              "id": "basis",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "bounds",
+              "status": "passed"
+            },
+            {
+              "id": "mixed",
+              "status": "passed"
+            },
+            {
+              "id": "batch-512",
+              "status": "passed"
+            },
+            {
+              "id": "batch-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 13,
+                "nonblank_lines": 12,
+                "codepoints": 535,
+                "utf8_bytes": 535,
+                "gzip_bytes": 283
+              }
+            ],
+            "lines": 13,
+            "nonblank_lines": 12,
+            "codepoints": 535,
+            "utf8_bytes": 535,
+            "gzip_bytes": 283
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "zero",
+              "status": "passed"
+            },
+            {
+              "id": "basis",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "bounds",
+              "status": "passed"
+            },
+            {
+              "id": "mixed",
+              "status": "passed"
+            },
+            {
+              "id": "batch-512",
+              "status": "passed"
+            },
+            {
+              "id": "batch-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 27,
+                "nonblank_lines": 26,
+                "codepoints": 706,
+                "utf8_bytes": 706,
+                "gzip_bytes": 420
+              }
+            ],
+            "lines": 27,
+            "nonblank_lines": 26,
+            "codepoints": 706,
+            "utf8_bytes": 706,
+            "gzip_bytes": 420
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 3.333408019999979,
+            "peak_rss_kib": 93116
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "zero",
+              "status": "passed"
+            },
+            {
+              "id": "basis",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "bounds",
+              "status": "passed"
+            },
+            {
+              "id": "mixed",
+              "status": "passed"
+            },
+            {
+              "id": "batch-512",
+              "status": "passed"
+            },
+            {
+              "id": "batch-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 7,
+                "nonblank_lines": 7,
+                "codepoints": 340,
+                "utf8_bytes": 383,
+                "gzip_bytes": 268
+              }
+            ],
+            "lines": 7,
+            "nonblank_lines": 7,
+            "codepoints": 340,
+            "utf8_bytes": 383,
+            "gzip_bytes": 268
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "zero",
+              "status": "passed"
+            },
+            {
+              "id": "basis",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "bounds",
+              "status": "passed"
+            },
+            {
+              "id": "mixed",
+              "status": "passed"
+            },
+            {
+              "id": "batch-512",
+              "status": "passed"
+            },
+            {
+              "id": "batch-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

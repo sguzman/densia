@@ -1,0 +1,333 @@
+{
+  "id": "tetris",
+  "output_format": "integer-vector",
+  "cases": [
+    {
+      "id": "empty",
+      "stdin": "0\n",
+      "expected": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "benchmark": false
+    },
+    {
+      "id": "single",
+      "stdin": "1\nT -\n",
+      "expected": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "56",
+        "16"
+      ],
+      "benchmark": false
+    },
+    {
+      "id": "walls",
+      "stdin": "4\nI LLLLLLC\nJ RRRRR\nS LLCC\nZ RRCC\n",
+      "expected": [
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "97",
+        "193",
+        "141",
+        "903"
+      ],
+      "benchmark": false
+    },
+    {
+      "id": "double-clear",
+      "stdin": "5\nO LLL\nO L\nO R\nO RRR\nO RRRRR\n",
+      "expected": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "benchmark": false
+    },
+    {
+      "id": "rotations",
+      "stdin": "7\nI C\nO CC\nT CCC\nS CCCC\nZ LLC\nJ RCC\nL LCRC\n",
+      "expected": [
+        "7",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "56",
+        "120",
+        "112",
+        "24",
+        "8",
+        "24",
+        "8",
+        "24",
+        "24",
+        "8",
+        "12",
+        "14",
+        "10"
+      ],
+      "benchmark": false
+    },
+    {
+      "id": "top-out",
+      "stdin": "20\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\nO -\n",
+      "expected": [
+        "10",
+        "0",
+        "1",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24",
+        "24"
+      ],
+      "benchmark": false
+    },
+    {
+      "id": "n-100",
+      "stdin": "100\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\n",
+      "expected": [
+        "100",
+        "40",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "benchmark": true
+    },
+    {
+      "id": "n-2000",
+      "stdin": "2000\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\nO LLL\nO L\nO R\nO RRR\nO RRRRR\n",
+      "expected": [
+        "2000",
+        "800",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "benchmark": true
+    }
+  ],
+  "implementations": [
+    {
+      "language": "Rust",
+      "files": [
+        "rust/main.rs"
+      ],
+      "build": [
+        "rustc",
+        "-O",
+        "{project}/rust/main.rs",
+        "-o",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "rustc",
+        "--version"
+      ]
+    },
+    {
+      "language": "Python",
+      "files": [
+        "python/main.py"
+      ],
+      "run": [
+        "python3",
+        "{project}/python/main.py"
+      ],
+      "version": [
+        "python3",
+        "--version"
+      ]
+    },
+    {
+      "language": "Ruby",
+      "files": [
+        "ruby/main.rb"
+      ],
+      "run": [
+        "ruby",
+        "{project}/ruby/main.rb"
+      ],
+      "version": [
+        "ruby",
+        "--version"
+      ]
+    },
+    {
+      "language": "Common Lisp",
+      "files": [
+        "common-lisp/main.lisp"
+      ],
+      "run": [
+        "sbcl",
+        "--script",
+        "{project}/common-lisp/main.lisp"
+      ],
+      "version": [
+        "sbcl",
+        "--version"
+      ]
+    },
+    {
+      "language": "V",
+      "files": [
+        "v/main.v"
+      ],
+      "build": [
+        "v",
+        "-prod",
+        "-cc",
+        "gcc",
+        "-o",
+        "{build}/main",
+        "{project}/v/main.v"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "v",
+        "version"
+      ]
+    }
+  ]
+}

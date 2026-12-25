@@ -1,0 +1,796 @@
+{
+  "mode": "benchmark",
+  "revision": "926cf01b3e9f3d9aec35058d8b7dc9059e8884b3",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "software-renderer",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 31,
+                "nonblank_lines": 30,
+                "codepoints": 1272,
+                "utf8_bytes": 1272,
+                "gzip_bytes": 586
+              }
+            ],
+            "lines": 31,
+            "nonblank_lines": 30,
+            "codepoints": 1272,
+            "utf8_bytes": 1272,
+            "gzip_bytes": 586
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.24891445899999098,
+            "peak_rss_kib": 187956
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "center-on-edge",
+              "status": "passed"
+            },
+            {
+              "id": "winding",
+              "status": "passed"
+            },
+            {
+              "id": "depth-ties",
+              "status": "passed"
+            },
+            {
+              "id": "degenerate",
+              "status": "passed"
+            },
+            {
+              "id": "clipping",
+              "status": "passed"
+            },
+            {
+              "id": "random-small",
+              "status": "passed"
+            },
+            {
+              "id": "scene-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0015566520000334094,
+                    "peak_rss_kib": 2428
+                  },
+                  {
+                    "wall_seconds": 0.001566457000024002,
+                    "peak_rss_kib": 2428
+                  },
+                  {
+                    "wall_seconds": 0.0015435319999710373,
+                    "peak_rss_kib": 2428
+                  },
+                  {
+                    "wall_seconds": 0.001534832999993796,
+                    "peak_rss_kib": 2428
+                  },
+                  {
+                    "wall_seconds": 0.0015391630000181067,
+                    "peak_rss_kib": 2428
+                  },
+                  {
+                    "wall_seconds": 0.0015269430000444117,
+                    "peak_rss_kib": 2428
+                  },
+                  {
+                    "wall_seconds": 0.0015292909999971016,
+                    "peak_rss_kib": 2428
+                  }
+                ],
+                "median_wall_seconds": 0.0015391630000181067,
+                "max_peak_rss_kib": 2428
+              }
+            },
+            {
+              "id": "scene-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.002044273000024077,
+                    "peak_rss_kib": 2684
+                  },
+                  {
+                    "wall_seconds": 0.0020218110000200795,
+                    "peak_rss_kib": 2684
+                  },
+                  {
+                    "wall_seconds": 0.002007778999995935,
+                    "peak_rss_kib": 2684
+                  },
+                  {
+                    "wall_seconds": 0.001998352000043724,
+                    "peak_rss_kib": 2684
+                  },
+                  {
+                    "wall_seconds": 0.0020250229999874136,
+                    "peak_rss_kib": 2684
+                  },
+                  {
+                    "wall_seconds": 0.0020324600000094506,
+                    "peak_rss_kib": 2684
+                  },
+                  {
+                    "wall_seconds": 0.002036852000003364,
+                    "peak_rss_kib": 2684
+                  }
+                ],
+                "median_wall_seconds": 0.0020250229999874136,
+                "max_peak_rss_kib": 2684
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 27,
+                "nonblank_lines": 23,
+                "codepoints": 866,
+                "utf8_bytes": 866,
+                "gzip_bytes": 383
+              }
+            ],
+            "lines": 27,
+            "nonblank_lines": 23,
+            "codepoints": 866,
+            "utf8_bytes": 866,
+            "gzip_bytes": 383
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "center-on-edge",
+              "status": "passed"
+            },
+            {
+              "id": "winding",
+              "status": "passed"
+            },
+            {
+              "id": "depth-ties",
+              "status": "passed"
+            },
+            {
+              "id": "degenerate",
+              "status": "passed"
+            },
+            {
+              "id": "clipping",
+              "status": "passed"
+            },
+            {
+              "id": "random-small",
+              "status": "passed"
+            },
+            {
+              "id": "scene-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.08663778199996841,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.08632600400000001,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.08622447199996941,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.08691592899998568,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.08638367800000424,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.08630522300001076,
+                    "peak_rss_kib": 12068
+                  },
+                  {
+                    "wall_seconds": 0.08668830999999955,
+                    "peak_rss_kib": 12068
+                  }
+                ],
+                "median_wall_seconds": 0.08638367800000424,
+                "max_peak_rss_kib": 12068
+              }
+            },
+            {
+              "id": "scene-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.19930210100000068,
+                    "peak_rss_kib": 12196
+                  },
+                  {
+                    "wall_seconds": 0.19953308199995945,
+                    "peak_rss_kib": 12196
+                  },
+                  {
+                    "wall_seconds": 0.1988689929999623,
+                    "peak_rss_kib": 12196
+                  },
+                  {
+                    "wall_seconds": 0.19822929399998657,
+                    "peak_rss_kib": 12196
+                  },
+                  {
+                    "wall_seconds": 0.19916323399996827,
+                    "peak_rss_kib": 12196
+                  },
+                  {
+                    "wall_seconds": 0.2003812980000248,
+                    "peak_rss_kib": 12196
+                  },
+                  {
+                    "wall_seconds": 0.19799017200000435,
+                    "peak_rss_kib": 12196
+                  }
+                ],
+                "median_wall_seconds": 0.19916323399996827,
+                "max_peak_rss_kib": 12196
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 26,
+                "nonblank_lines": 25,
+                "codepoints": 771,
+                "utf8_bytes": 771,
+                "gzip_bytes": 380
+              }
+            ],
+            "lines": 26,
+            "nonblank_lines": 25,
+            "codepoints": 771,
+            "utf8_bytes": 771,
+            "gzip_bytes": 380
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "center-on-edge",
+              "status": "passed"
+            },
+            {
+              "id": "winding",
+              "status": "passed"
+            },
+            {
+              "id": "depth-ties",
+              "status": "passed"
+            },
+            {
+              "id": "degenerate",
+              "status": "passed"
+            },
+            {
+              "id": "clipping",
+              "status": "passed"
+            },
+            {
+              "id": "random-small",
+              "status": "passed"
+            },
+            {
+              "id": "scene-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.06701692600000797,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.06731441400000904,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.06713603200000762,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.06749681700000565,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.06773730600002636,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.06777234199995519,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.06828317399998696,
+                    "peak_rss_kib": 14820
+                  }
+                ],
+                "median_wall_seconds": 0.06749681700000565,
+                "max_peak_rss_kib": 14820
+              }
+            },
+            {
+              "id": "scene-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.11148813500000188,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.11111821999998028,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.11096005900003547,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.11069089599999415,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.11192293400000608,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.11120580599998675,
+                    "peak_rss_kib": 14820
+                  },
+                  {
+                    "wall_seconds": 0.1109312730000056,
+                    "peak_rss_kib": 14820
+                  }
+                ],
+                "median_wall_seconds": 0.11111821999998028,
+                "max_peak_rss_kib": 14820
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 21,
+                "nonblank_lines": 21,
+                "codepoints": 1071,
+                "utf8_bytes": 1071,
+                "gzip_bytes": 421
+              }
+            ],
+            "lines": 21,
+            "nonblank_lines": 21,
+            "codepoints": 1071,
+            "utf8_bytes": 1071,
+            "gzip_bytes": 421
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "center-on-edge",
+              "status": "passed"
+            },
+            {
+              "id": "winding",
+              "status": "passed"
+            },
+            {
+              "id": "depth-ties",
+              "status": "passed"
+            },
+            {
+              "id": "degenerate",
+              "status": "passed"
+            },
+            {
+              "id": "clipping",
+              "status": "passed"
+            },
+            {
+              "id": "random-small",
+              "status": "passed"
+            },
+            {
+              "id": "scene-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.023573264999981802,
+                    "peak_rss_kib": 47700
+                  },
+                  {
+                    "wall_seconds": 0.03173915500002522,
+                    "peak_rss_kib": 47708
+                  },
+                  {
+                    "wall_seconds": 0.030844428000023072,
+                    "peak_rss_kib": 47772
+                  },
+                  {
+                    "wall_seconds": 0.02432819300003075,
+                    "peak_rss_kib": 47516
+                  },
+                  {
+                    "wall_seconds": 0.02967873300002566,
+                    "peak_rss_kib": 47644
+                  },
+                  {
+                    "wall_seconds": 0.029909406999991006,
+                    "peak_rss_kib": 47940
+                  },
+                  {
+                    "wall_seconds": 0.02499216600000409,
+                    "peak_rss_kib": 47700
+                  }
+                ],
+                "median_wall_seconds": 0.02967873300002566,
+                "max_peak_rss_kib": 47940
+              }
+            },
+            {
+              "id": "scene-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.04516991200000575,
+                    "peak_rss_kib": 50388
+                  },
+                  {
+                    "wall_seconds": 0.04087156699995376,
+                    "peak_rss_kib": 50188
+                  },
+                  {
+                    "wall_seconds": 0.035829738000018096,
+                    "peak_rss_kib": 50528
+                  },
+                  {
+                    "wall_seconds": 0.03426600599999574,
+                    "peak_rss_kib": 50332
+                  },
+                  {
+                    "wall_seconds": 0.037252539999997225,
+                    "peak_rss_kib": 50528
+                  },
+                  {
+                    "wall_seconds": 0.0360812079999846,
+                    "peak_rss_kib": 50332
+                  },
+                  {
+                    "wall_seconds": 0.03680483599998752,
+                    "peak_rss_kib": 50456
+                  }
+                ],
+                "median_wall_seconds": 0.03680483599998752,
+                "max_peak_rss_kib": 50528
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 35,
+                "nonblank_lines": 34,
+                "codepoints": 1013,
+                "utf8_bytes": 1013,
+                "gzip_bytes": 482
+              }
+            ],
+            "lines": 35,
+            "nonblank_lines": 34,
+            "codepoints": 1013,
+            "utf8_bytes": 1013,
+            "gzip_bytes": 482
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 2.9937256700000034,
+            "peak_rss_kib": 93132
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "center-on-edge",
+              "status": "passed"
+            },
+            {
+              "id": "winding",
+              "status": "passed"
+            },
+            {
+              "id": "depth-ties",
+              "status": "passed"
+            },
+            {
+              "id": "degenerate",
+              "status": "passed"
+            },
+            {
+              "id": "clipping",
+              "status": "passed"
+            },
+            {
+              "id": "random-small",
+              "status": "passed"
+            },
+            {
+              "id": "scene-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0017911929999741005,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0017540700000040488,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0017625739999971302,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0017121579999752612,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.001697265000018433,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0016799699999978657,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0016771200000107456,
+                    "peak_rss_kib": 2412
+                  }
+                ],
+                "median_wall_seconds": 0.0017121579999752612,
+                "max_peak_rss_kib": 2412
+              }
+            },
+            {
+              "id": "scene-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0023044110000114415,
+                    "peak_rss_kib": 2540
+                  },
+                  {
+                    "wall_seconds": 0.0023226110000109657,
+                    "peak_rss_kib": 2540
+                  },
+                  {
+                    "wall_seconds": 0.002297596000005342,
+                    "peak_rss_kib": 2540
+                  },
+                  {
+                    "wall_seconds": 0.0023072750000210362,
+                    "peak_rss_kib": 2540
+                  },
+                  {
+                    "wall_seconds": 0.0023195069999815132,
+                    "peak_rss_kib": 2540
+                  },
+                  {
+                    "wall_seconds": 0.0023112569999739208,
+                    "peak_rss_kib": 2540
+                  },
+                  {
+                    "wall_seconds": 0.002298378999967099,
+                    "peak_rss_kib": 2540
+                  }
+                ],
+                "median_wall_seconds": 0.0023072750000210362,
+                "max_peak_rss_kib": 2540
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 29,
+                "nonblank_lines": 28,
+                "codepoints": 996,
+                "utf8_bytes": 1235,
+                "gzip_bytes": 527
+              }
+            ],
+            "lines": 29,
+            "nonblank_lines": 28,
+            "codepoints": 996,
+            "utf8_bytes": 1235,
+            "gzip_bytes": 527
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "center-on-edge",
+              "status": "passed"
+            },
+            {
+              "id": "winding",
+              "status": "passed"
+            },
+            {
+              "id": "depth-ties",
+              "status": "passed"
+            },
+            {
+              "id": "degenerate",
+              "status": "passed"
+            },
+            {
+              "id": "clipping",
+              "status": "passed"
+            },
+            {
+              "id": "random-small",
+              "status": "passed"
+            },
+            {
+              "id": "scene-64",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.047848205999969196,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.048331340000004275,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.04743045700001858,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.04774809799999957,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.0468896779999568,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.047750822000011794,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.04695805400001518,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.04774809799999957,
+                "max_peak_rss_kib": 51180
+              }
+            },
+            {
+              "id": "scene-128",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.08495388899996215,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.0861716969999975,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.08550466799999867,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.08621585200000936,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.0856744509999885,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.08631741499999634,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.08520657600001869,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.0856744509999885,
+                "max_peak_rss_kib": 51180
+              }
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

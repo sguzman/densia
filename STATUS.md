@@ -1,7 +1,7 @@
 # State — 2026-12-25
 
-C04 is complete. C05.01 bounded polynomial algebra passed all six pinned toolchains in the [calibration](https://github.com/sguzman/densia/actions/runs/51799380468). The full run passed 156 implementations across 26 projects. Polynomial algebra passed nine fixture groups and collected seven samples for each of two benchmark cases. Its project-only reports are in results/ with the CI revision and host.
+C04 is complete. C05.01 polynomial algebra and C05.02 software triangle renderer passed all six pinned toolchains. The [renderer calibration](https://github.com/sguzman/densia/actions/runs/51800663190) passed 162 implementations across 27 projects. Renderer reports retain nine fixture groups and seven samples per benchmark case in results/.
 
-C05.02 software triangle renderer is prepared with nine fixture groups and six implementations. Python, Ruby, Uiua, V and Common Lisp passed all nine locally using provisional toolchains. Rust and pinned CI verification remain pending. The renderer uses integer pixel-center coverage and a constant depth per triangle, with first-writer ties.
+C05.03 conservative cellular fluid simulator is prepared with six implementations and nine fixture groups. Python, Ruby, Uiua, V and Common Lisp passed all nine locally using provisional toolchains. Fixtures check conservation and fixed walls. Rust and pinned CI verification remain pending.
 
-Next verify C05.02 in CI, retain its test and benchmark reports, and update the roadmap. The rest of C05 remains a backlog, with scope reviewed incrementally. No human action is needed.
+Next verify C05.03 in CI, retain its test and benchmark reports, and update the roadmap. The rest of C05 remains a backlog, with scope reviewed incrementally. No human action is needed.

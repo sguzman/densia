@@ -1,0 +1,22 @@
+name: Transformer inference check
+on:
+  push:
+    paths:
+      - 'projects/applications/transformer-inference/**'
+      - '.github/workflows/transformer-inference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transformer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Check pinned implementations
+        run: nix develop --no-update-lock-file -c python3 tools/lab.py test --project transformer-inference
+      - name: Benchmark inference
+        run: |
+          nix develop --no-update-lock-file -c python3 tools/lab.py benchmark --project transformer-inference --repeat 7 > "$RUNNER_TEMP/transformer-benchmark.json"
+          cat "$RUNNER_TEMP/transformer-benchmark.json"

@@ -1,0 +1,796 @@
+{
+  "mode": "benchmark",
+  "revision": "9029be57ea71e6f5d3d0bca4ff70a25b115f12b4",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "roguelike",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 40,
+                "nonblank_lines": 39,
+                "codepoints": 1611,
+                "utf8_bytes": 1611,
+                "gzip_bytes": 605
+              }
+            ],
+            "lines": 40,
+            "nonblank_lines": 39,
+            "codepoints": 1611,
+            "utf8_bytes": 1611,
+            "gzip_bytes": 605
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.22481194599998844,
+            "peak_rss_kib": 179992
+          },
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0011912709999819526,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.001159427000004598,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.0011734720000049492,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.0011463469999739573,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.001168745000029503,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.0011713050000139447,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.001166892000014741,
+                    "peak_rss_kib": 2300
+                  }
+                ],
+                "median_wall_seconds": 0.001168745000029503,
+                "max_peak_rss_kib": 2300
+              }
+            },
+            {
+              "id": "random-32",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0011956249999798274,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.0012072729999772491,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.0012170269999955963,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.001165759999992133,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.0012088709999602543,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.001197274999981346,
+                    "peak_rss_kib": 2300
+                  },
+                  {
+                    "wall_seconds": 0.001209599000048911,
+                    "peak_rss_kib": 2300
+                  }
+                ],
+                "median_wall_seconds": 0.0012072729999772491,
+                "max_peak_rss_kib": 2300
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 36,
+                "nonblank_lines": 35,
+                "codepoints": 1036,
+                "utf8_bytes": 1036,
+                "gzip_bytes": 425
+              }
+            ],
+            "lines": 36,
+            "nonblank_lines": 35,
+            "codepoints": 1036,
+            "utf8_bytes": 1036,
+            "gzip_bytes": 425
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.01340223900001547,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.01336403799996333,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013973281999994924,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013366259999997965,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013459934000024987,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013411582999992788,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013274827000032019,
+                    "peak_rss_kib": 11940
+                  }
+                ],
+                "median_wall_seconds": 0.01340223900001547,
+                "max_peak_rss_kib": 11940
+              }
+            },
+            {
+              "id": "random-32",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.013731888999984676,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013786198000047989,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.01378829200001519,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.01388179099996023,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.01385766200002081,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013844927999969059,
+                    "peak_rss_kib": 11940
+                  },
+                  {
+                    "wall_seconds": 0.013772579999965728,
+                    "peak_rss_kib": 11940
+                  }
+                ],
+                "median_wall_seconds": 0.01378829200001519,
+                "max_peak_rss_kib": 11940
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 40,
+                "nonblank_lines": 40,
+                "codepoints": 881,
+                "utf8_bytes": 881,
+                "gzip_bytes": 430
+              }
+            ],
+            "lines": 40,
+            "nonblank_lines": 40,
+            "codepoints": 881,
+            "utf8_bytes": 881,
+            "gzip_bytes": 430
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.03660324699995954,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03686383500001966,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03648732600004223,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.036562899999978526,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03645688000000291,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.036509300999966854,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03675561599999355,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.036562899999978526,
+                "max_peak_rss_kib": 14692
+              }
+            },
+            {
+              "id": "random-32",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.037547071999995296,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03775164399996811,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.037918778000005204,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03785536200001616,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03811094200000298,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03778689399996438,
+                    "peak_rss_kib": 14692
+                  },
+                  {
+                    "wall_seconds": 0.03833255699998972,
+                    "peak_rss_kib": 14692
+                  }
+                ],
+                "median_wall_seconds": 0.03785536200001616,
+                "max_peak_rss_kib": 14692
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 27,
+                "nonblank_lines": 27,
+                "codepoints": 1323,
+                "utf8_bytes": 1323,
+                "gzip_bytes": 521
+              }
+            ],
+            "lines": 27,
+            "nonblank_lines": 27,
+            "codepoints": 1323,
+            "utf8_bytes": 1323,
+            "gzip_bytes": 521
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.023176378000016484,
+                    "peak_rss_kib": 46368
+                  },
+                  {
+                    "wall_seconds": 0.022004720000040834,
+                    "peak_rss_kib": 46304
+                  },
+                  {
+                    "wall_seconds": 0.022572909000018626,
+                    "peak_rss_kib": 46184
+                  },
+                  {
+                    "wall_seconds": 0.022850129999994806,
+                    "peak_rss_kib": 46304
+                  },
+                  {
+                    "wall_seconds": 0.027243015999999898,
+                    "peak_rss_kib": 46088
+                  },
+                  {
+                    "wall_seconds": 0.020458824000002096,
+                    "peak_rss_kib": 46248
+                  },
+                  {
+                    "wall_seconds": 0.026040800999965086,
+                    "peak_rss_kib": 46240
+                  }
+                ],
+                "median_wall_seconds": 0.022850129999994806,
+                "max_peak_rss_kib": 46368
+              }
+            },
+            {
+              "id": "random-32",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.02146008800002619,
+                    "peak_rss_kib": 46184
+                  },
+                  {
+                    "wall_seconds": 0.02191036199997143,
+                    "peak_rss_kib": 46176
+                  },
+                  {
+                    "wall_seconds": 0.02060285799996109,
+                    "peak_rss_kib": 46116
+                  },
+                  {
+                    "wall_seconds": 0.023926103999997395,
+                    "peak_rss_kib": 45984
+                  },
+                  {
+                    "wall_seconds": 0.021837840999978653,
+                    "peak_rss_kib": 45920
+                  },
+                  {
+                    "wall_seconds": 0.02310652799997115,
+                    "peak_rss_kib": 45600
+                  },
+                  {
+                    "wall_seconds": 0.02460291199997755,
+                    "peak_rss_kib": 46304
+                  }
+                ],
+                "median_wall_seconds": 0.02191036199997143,
+                "max_peak_rss_kib": 46304
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 43,
+                "nonblank_lines": 42,
+                "codepoints": 1097,
+                "utf8_bytes": 1097,
+                "gzip_bytes": 517
+              }
+            ],
+            "lines": 43,
+            "nonblank_lines": 42,
+            "codepoints": 1097,
+            "utf8_bytes": 1097,
+            "gzip_bytes": 517
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 2.914801964999981,
+            "peak_rss_kib": 93116
+          },
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0014192209999919214,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0013962189999574548,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0014142670000296675,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0013826410000206124,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0013836699999956181,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.001440863000027548,
+                    "peak_rss_kib": 2284
+                  },
+                  {
+                    "wall_seconds": 0.0013801389999912317,
+                    "peak_rss_kib": 2284
+                  }
+                ],
+                "median_wall_seconds": 0.0013962189999574548,
+                "max_peak_rss_kib": 2284
+              }
+            },
+            {
+              "id": "random-32",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.0015136659999939184,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.001534477000006973,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0015257900000165137,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.001520319999997355,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0015188950000037948,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0015257130000350116,
+                    "peak_rss_kib": 2412
+                  },
+                  {
+                    "wall_seconds": 0.0016107509999869762,
+                    "peak_rss_kib": 2412
+                  }
+                ],
+                "median_wall_seconds": 0.0015257130000350116,
+                "max_peak_rss_kib": 2412
+              }
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 61,
+                "nonblank_lines": 61,
+                "codepoints": 1844,
+                "utf8_bytes": 2196,
+                "gzip_bytes": 882
+              }
+            ],
+            "lines": 61,
+            "nonblank_lines": 61,
+            "codepoints": 1844,
+            "utf8_bytes": 2196,
+            "gzip_bytes": 882
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.03960496000001967,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.03858447100003559,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.039381239000022106,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.03887840900000583,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.03942966799996839,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.03886417100000017,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.03911297600001262,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.03911297600001262,
+                "max_peak_rss_kib": 51180
+              }
+            },
+            {
+              "id": "random-32",
+              "status": "passed",
+              "runtime": {
+                "samples": [
+                  {
+                    "wall_seconds": 0.06094867699999895,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06066893899998149,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06119346799999903,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.061359764000030736,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06101406999999881,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.061676788999989185,
+                    "peak_rss_kib": 51180
+                  },
+                  {
+                    "wall_seconds": 0.06131325300003709,
+                    "peak_rss_kib": 51180
+                  }
+                ],
+                "median_wall_seconds": 0.06119346799999903,
+                "max_peak_rss_kib": 51180
+              }
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

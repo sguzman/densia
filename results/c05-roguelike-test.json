@@ -1,0 +1,388 @@
+{
+  "mode": "test",
+  "revision": "9029be57ea71e6f5d3d0bca4ff70a25b115f12b4",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "roguelike",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 40,
+                "nonblank_lines": 39,
+                "codepoints": 1611,
+                "utf8_bytes": 1611,
+                "gzip_bytes": 605
+              }
+            ],
+            "lines": 40,
+            "nonblank_lines": 39,
+            "codepoints": 1611,
+            "utf8_bytes": 1611,
+            "gzip_bytes": 605
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.22745912100000965,
+            "peak_rss_kib": 180248
+          },
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed"
+            },
+            {
+              "id": "random-32",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 36,
+                "nonblank_lines": 35,
+                "codepoints": 1036,
+                "utf8_bytes": 1036,
+                "gzip_bytes": 425
+              }
+            ],
+            "lines": 36,
+            "nonblank_lines": 35,
+            "codepoints": 1036,
+            "utf8_bytes": 1036,
+            "gzip_bytes": 425
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed"
+            },
+            {
+              "id": "random-32",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 40,
+                "nonblank_lines": 40,
+                "codepoints": 881,
+                "utf8_bytes": 881,
+                "gzip_bytes": 430
+              }
+            ],
+            "lines": 40,
+            "nonblank_lines": 40,
+            "codepoints": 881,
+            "utf8_bytes": 881,
+            "gzip_bytes": 430
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed"
+            },
+            {
+              "id": "random-32",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 27,
+                "nonblank_lines": 27,
+                "codepoints": 1323,
+                "utf8_bytes": 1323,
+                "gzip_bytes": 521
+              }
+            ],
+            "lines": 27,
+            "nonblank_lines": 27,
+            "codepoints": 1323,
+            "utf8_bytes": 1323,
+            "gzip_bytes": 521
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed"
+            },
+            {
+              "id": "random-32",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 43,
+                "nonblank_lines": 42,
+                "codepoints": 1097,
+                "utf8_bytes": 1097,
+                "gzip_bytes": 517
+              }
+            ],
+            "lines": 43,
+            "nonblank_lines": 42,
+            "codepoints": 1097,
+            "utf8_bytes": 1097,
+            "gzip_bytes": 517
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 2.921414217000006,
+            "peak_rss_kib": 93116
+          },
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed"
+            },
+            {
+              "id": "random-32",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 61,
+                "nonblank_lines": 61,
+                "codepoints": 1844,
+                "utf8_bytes": 2196,
+                "gzip_bytes": 882
+              }
+            ],
+            "lines": 61,
+            "nonblank_lines": 61,
+            "codepoints": 1844,
+            "utf8_bytes": 2196,
+            "gzip_bytes": 882
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "no-turns",
+              "status": "passed"
+            },
+            {
+              "id": "wall",
+              "status": "passed"
+            },
+            {
+              "id": "attack-kill",
+              "status": "passed"
+            },
+            {
+              "id": "death",
+              "status": "passed"
+            },
+            {
+              "id": "pickups",
+              "status": "passed"
+            },
+            {
+              "id": "blocked-chase",
+              "status": "passed"
+            },
+            {
+              "id": "random-12",
+              "status": "passed"
+            },
+            {
+              "id": "random-24",
+              "status": "passed"
+            },
+            {
+              "id": "random-32",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

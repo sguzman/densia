@@ -45,13 +45,13 @@ fn main() {
     mut h := 0
     for p in cells { if p.y+1 > h { h=p.y+1 } }
     rotated := cells.map(Cell{x: h-1-it.y, y: it.x})
-    if fits(board,rotated,x,y) { cells=rotated }
+    if fits(board,rotated,x,y) { cells=rotated.clone() }
    } else if c == `L` || c == `R` {
     nx := x + if c == `L` { -1 } else { 1 }
     if fits(board,cells,nx,y) { x=nx }
    }
   }
-  while fits(board,cells,x,y+1) { y++ }
+  for fits(board,cells,x,y+1) { y++ }
   for p in cells { board[y+p.y] |= 1 << (x+p.x) }
   locked++
   mut remaining := []int{}

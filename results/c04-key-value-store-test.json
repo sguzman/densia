@@ -1,0 +1,316 @@
+{
+  "mode": "test",
+  "revision": "0615585e2225a71f13efa7c85b7dc79e8a951a69",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "key-value-store",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 32,
+                "nonblank_lines": 31,
+                "codepoints": 924,
+                "utf8_bytes": 924,
+                "gzip_bytes": 382
+              }
+            ],
+            "lines": 32,
+            "nonblank_lines": 31,
+            "codepoints": 924,
+            "utf8_bytes": 924,
+            "gzip_bytes": 382
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.21453608399997393,
+            "peak_rss_kib": 169256
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "zero-negative",
+              "status": "passed"
+            },
+            {
+              "id": "replace-delete",
+              "status": "passed"
+            },
+            {
+              "id": "fill-drain",
+              "status": "passed"
+            },
+            {
+              "id": "random-churn",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 16,
+                "nonblank_lines": 15,
+                "codepoints": 377,
+                "utf8_bytes": 377,
+                "gzip_bytes": 206
+              }
+            ],
+            "lines": 16,
+            "nonblank_lines": 15,
+            "codepoints": 377,
+            "utf8_bytes": 377,
+            "gzip_bytes": 206
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "zero-negative",
+              "status": "passed"
+            },
+            {
+              "id": "replace-delete",
+              "status": "passed"
+            },
+            {
+              "id": "fill-drain",
+              "status": "passed"
+            },
+            {
+              "id": "random-churn",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 14,
+                "nonblank_lines": 14,
+                "codepoints": 314,
+                "utf8_bytes": 314,
+                "gzip_bytes": 200
+              }
+            ],
+            "lines": 14,
+            "nonblank_lines": 14,
+            "codepoints": 314,
+            "utf8_bytes": 314,
+            "gzip_bytes": 200
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "zero-negative",
+              "status": "passed"
+            },
+            {
+              "id": "replace-delete",
+              "status": "passed"
+            },
+            {
+              "id": "fill-drain",
+              "status": "passed"
+            },
+            {
+              "id": "random-churn",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 12,
+                "nonblank_lines": 12,
+                "codepoints": 454,
+                "utf8_bytes": 454,
+                "gzip_bytes": 226
+              }
+            ],
+            "lines": 12,
+            "nonblank_lines": 12,
+            "codepoints": 454,
+            "utf8_bytes": 454,
+            "gzip_bytes": 226
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "zero-negative",
+              "status": "passed"
+            },
+            {
+              "id": "replace-delete",
+              "status": "passed"
+            },
+            {
+              "id": "fill-drain",
+              "status": "passed"
+            },
+            {
+              "id": "random-churn",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 21,
+                "nonblank_lines": 20,
+                "codepoints": 432,
+                "utf8_bytes": 432,
+                "gzip_bytes": 240
+              }
+            ],
+            "lines": 21,
+            "nonblank_lines": 20,
+            "codepoints": 432,
+            "utf8_bytes": 432,
+            "gzip_bytes": 240
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 3.8577455629999804,
+            "peak_rss_kib": 92428
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "zero-negative",
+              "status": "passed"
+            },
+            {
+              "id": "replace-delete",
+              "status": "passed"
+            },
+            {
+              "id": "fill-drain",
+              "status": "passed"
+            },
+            {
+              "id": "random-churn",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 24,
+                "nonblank_lines": 21,
+                "codepoints": 633,
+                "utf8_bytes": 747,
+                "gzip_bytes": 382
+              }
+            ],
+            "lines": 24,
+            "nonblank_lines": 21,
+            "codepoints": 633,
+            "utf8_bytes": 747,
+            "gzip_bytes": 382
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "missing",
+              "status": "passed"
+            },
+            {
+              "id": "zero-negative",
+              "status": "passed"
+            },
+            {
+              "id": "replace-delete",
+              "status": "passed"
+            },
+            {
+              "id": "fill-drain",
+              "status": "passed"
+            },
+            {
+              "id": "random-churn",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

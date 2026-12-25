@@ -1,0 +1,388 @@
+{
+  "mode": "test",
+  "revision": "52334e60d9a3a8c2ef381a0cdbf74189cca8f0c7",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "polynomial-algebra",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 48,
+                "nonblank_lines": 47,
+                "codepoints": 1567,
+                "utf8_bytes": 1567,
+                "gzip_bytes": 629
+              }
+            ],
+            "lines": 48,
+            "nonblank_lines": 47,
+            "codepoints": 1567,
+            "utf8_bytes": 1567,
+            "gzip_bytes": 629
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.3289837949999992,
+            "peak_rss_kib": 183288
+          },
+          "cases": [
+            {
+              "id": "constant",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "square",
+              "status": "passed"
+            },
+            {
+              "id": "degree-eight",
+              "status": "passed"
+            },
+            {
+              "id": "derivative",
+              "status": "passed"
+            },
+            {
+              "id": "evaluate-negative",
+              "status": "passed"
+            },
+            {
+              "id": "constant-derivative",
+              "status": "passed"
+            },
+            {
+              "id": "sum-32",
+              "status": "passed"
+            },
+            {
+              "id": "sum-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 44,
+                "nonblank_lines": 36,
+                "codepoints": 995,
+                "utf8_bytes": 995,
+                "gzip_bytes": 406
+              }
+            ],
+            "lines": 44,
+            "nonblank_lines": 36,
+            "codepoints": 995,
+            "utf8_bytes": 995,
+            "gzip_bytes": 406
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "constant",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "square",
+              "status": "passed"
+            },
+            {
+              "id": "degree-eight",
+              "status": "passed"
+            },
+            {
+              "id": "derivative",
+              "status": "passed"
+            },
+            {
+              "id": "evaluate-negative",
+              "status": "passed"
+            },
+            {
+              "id": "constant-derivative",
+              "status": "passed"
+            },
+            {
+              "id": "sum-32",
+              "status": "passed"
+            },
+            {
+              "id": "sum-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 37,
+                "nonblank_lines": 34,
+                "codepoints": 848,
+                "utf8_bytes": 848,
+                "gzip_bytes": 423
+              }
+            ],
+            "lines": 37,
+            "nonblank_lines": 34,
+            "codepoints": 848,
+            "utf8_bytes": 848,
+            "gzip_bytes": 423
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "constant",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "square",
+              "status": "passed"
+            },
+            {
+              "id": "degree-eight",
+              "status": "passed"
+            },
+            {
+              "id": "derivative",
+              "status": "passed"
+            },
+            {
+              "id": "evaluate-negative",
+              "status": "passed"
+            },
+            {
+              "id": "constant-derivative",
+              "status": "passed"
+            },
+            {
+              "id": "sum-32",
+              "status": "passed"
+            },
+            {
+              "id": "sum-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 28,
+                "nonblank_lines": 28,
+                "codepoints": 1204,
+                "utf8_bytes": 1204,
+                "gzip_bytes": 472
+              }
+            ],
+            "lines": 28,
+            "nonblank_lines": 28,
+            "codepoints": 1204,
+            "utf8_bytes": 1204,
+            "gzip_bytes": 472
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "constant",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "square",
+              "status": "passed"
+            },
+            {
+              "id": "degree-eight",
+              "status": "passed"
+            },
+            {
+              "id": "derivative",
+              "status": "passed"
+            },
+            {
+              "id": "evaluate-negative",
+              "status": "passed"
+            },
+            {
+              "id": "constant-derivative",
+              "status": "passed"
+            },
+            {
+              "id": "sum-32",
+              "status": "passed"
+            },
+            {
+              "id": "sum-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 52,
+                "nonblank_lines": 51,
+                "codepoints": 1103,
+                "utf8_bytes": 1103,
+                "gzip_bytes": 497
+              }
+            ],
+            "lines": 52,
+            "nonblank_lines": 51,
+            "codepoints": 1103,
+            "utf8_bytes": 1103,
+            "gzip_bytes": 497
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 4.007455254999996,
+            "peak_rss_kib": 92856
+          },
+          "cases": [
+            {
+              "id": "constant",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "square",
+              "status": "passed"
+            },
+            {
+              "id": "degree-eight",
+              "status": "passed"
+            },
+            {
+              "id": "derivative",
+              "status": "passed"
+            },
+            {
+              "id": "evaluate-negative",
+              "status": "passed"
+            },
+            {
+              "id": "constant-derivative",
+              "status": "passed"
+            },
+            {
+              "id": "sum-32",
+              "status": "passed"
+            },
+            {
+              "id": "sum-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 25,
+                "nonblank_lines": 25,
+                "codepoints": 841,
+                "utf8_bytes": 1018,
+                "gzip_bytes": 456
+              }
+            ],
+            "lines": 25,
+            "nonblank_lines": 25,
+            "codepoints": 841,
+            "utf8_bytes": 1018,
+            "gzip_bytes": 456
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "constant",
+              "status": "passed"
+            },
+            {
+              "id": "subtract",
+              "status": "passed"
+            },
+            {
+              "id": "square",
+              "status": "passed"
+            },
+            {
+              "id": "degree-eight",
+              "status": "passed"
+            },
+            {
+              "id": "derivative",
+              "status": "passed"
+            },
+            {
+              "id": "evaluate-negative",
+              "status": "passed"
+            },
+            {
+              "id": "constant-derivative",
+              "status": "passed"
+            },
+            {
+              "id": "sum-32",
+              "status": "passed"
+            },
+            {
+              "id": "sum-128",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

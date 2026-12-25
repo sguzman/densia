@@ -23,3 +23,15 @@ jobs:
             cp projects/applications/database-server/uiua/main.ua "$RUNNER_TEMP/main.ua"
             printf "4\n0\n2\n0\n0\n2\n9\n3\n2\n0\n3\n2\n0\n" | uiua run "$RUNNER_TEMP/main.ua"
           '
+      - name: Inspect Uiua state transitions
+        if: failure()
+        run: |
+          sed '/^◌ ⍥Run/d' projects/applications/database-server/uiua/main.ua > "$RUNNER_TEMP/debug.ua"
+          cat >> "$RUNNER_TEMP/debug.ua" <<'UIUA'
+          &p ⊡3 ⊂ 0 ↯128 0
+          &p Lookup Pair [0 2 0] (⊂ 0 ↯128 0)
+          &p InsertResult Pair [0 2 0] (⊂ 0 ↯128 0)
+          &p Result Pair [0 2 0] (⊂ 0 ↯128 0)
+          &p ↙8 Put Pair [0 2 0] (⊂ 0 ↯128 0)
+          UIUA
+          nix develop --no-update-lock-file -c uiua run "$RUNNER_TEMP/debug.ua"

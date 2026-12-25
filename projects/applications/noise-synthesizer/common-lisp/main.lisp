@@ -1,0 +1,8 @@
+(let* ((*read-eval* nil) (n (read)) (seed (read)) (gain (read))
+       (feedback (read)) (filtered 0))
+  (dotimes (i n)
+    (setf seed (mod (* 48271 seed) 2147483647))
+    (let ((noise (- (mod seed 511) 255)))
+      (setf filtered (floor (+ (* feedback filtered) (* (- 4 feedback) noise)) 4)))
+    (format t "~d " (floor (* filtered gain) 256)))
+  (terpri))

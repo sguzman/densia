@@ -8,4 +8,4 @@ C05.06 transactional database session passed all ten fixtures in all six pinned 
 
 C05.07 fixed-point causal transformer inference passed all ten fixtures in six pinned toolchains in [CI](https://github.com/sguzman/densia/actions/runs/51818055801). The [test](results/c05-transformer-inference-test.json) and [benchmark](results/c05-transformer-inference-benchmark.json) reports are retained. C05.07 is complete. No human action is needed.
 
-C05.08 query engine has a specification, ten fixture groups and six source variants. Python passed locally. Pinned CI and benchmarks remain pending. The C06 results browser and cross-domain analysis remain backlog items.
+C05.08 filtered join and grouped query engine passed all ten fixtures in six pinned toolchains in [CI](https://github.com/sguzman/densia/actions/runs/51819588200). The [test](results/c05-query-engine-test.json) and [benchmark](results/c05-query-engine-benchmark.json) reports are retained. C06 results browser and cross-domain analysis remain backlog items.

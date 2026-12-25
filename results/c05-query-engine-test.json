@@ -1,0 +1,412 @@
+{
+  "mode": "test",
+  "revision": "b59aef0dbe69d84a1d95a3361cd30a796a2b8491",
+  "dirty": false,
+  "host": {
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+    "machine": "x86_64"
+  },
+  "projects": [
+    {
+      "id": "query-engine",
+      "implementations": [
+        {
+          "language": "Rust",
+          "density": {
+            "files": [
+              {
+                "file": "rust/main.rs",
+                "lines": 24,
+                "nonblank_lines": 23,
+                "codepoints": 816,
+                "utf8_bytes": 816,
+                "gzip_bytes": 355
+              }
+            ],
+            "lines": 24,
+            "nonblank_lines": 23,
+            "codepoints": 816,
+            "utf8_bytes": 816,
+            "gzip_bytes": 355
+          },
+          "version": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
+          "build": {
+            "wall_seconds": 0.3147006429999948,
+            "peak_rss_kib": 169060
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "no-build",
+              "status": "passed"
+            },
+            {
+              "id": "no-probe",
+              "status": "passed"
+            },
+            {
+              "id": "unmatched",
+              "status": "passed"
+            },
+            {
+              "id": "boundary",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ordering",
+              "status": "passed"
+            },
+            {
+              "id": "random-256",
+              "status": "passed"
+            },
+            {
+              "id": "random-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Python",
+          "density": {
+            "files": [
+              {
+                "file": "python/main.py",
+                "lines": 14,
+                "nonblank_lines": 13,
+                "codepoints": 475,
+                "utf8_bytes": 475,
+                "gzip_bytes": 270
+              }
+            ],
+            "lines": 14,
+            "nonblank_lines": 13,
+            "codepoints": 475,
+            "utf8_bytes": 475,
+            "gzip_bytes": 270
+          },
+          "version": "Python 3.13.18",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "no-build",
+              "status": "passed"
+            },
+            {
+              "id": "no-probe",
+              "status": "passed"
+            },
+            {
+              "id": "unmatched",
+              "status": "passed"
+            },
+            {
+              "id": "boundary",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ordering",
+              "status": "passed"
+            },
+            {
+              "id": "random-256",
+              "status": "passed"
+            },
+            {
+              "id": "random-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Ruby",
+          "density": {
+            "files": [
+              {
+                "file": "ruby/main.rb",
+                "lines": 15,
+                "nonblank_lines": 15,
+                "codepoints": 453,
+                "utf8_bytes": 453,
+                "gzip_bytes": 258
+              }
+            ],
+            "lines": 15,
+            "nonblank_lines": 15,
+            "codepoints": 453,
+            "utf8_bytes": 453,
+            "gzip_bytes": 258
+          },
+          "version": "ruby 3.4.12 (2026-10-23 revision 366f5fdc00) +PRISM [x86_64-linux]",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "no-build",
+              "status": "passed"
+            },
+            {
+              "id": "no-probe",
+              "status": "passed"
+            },
+            {
+              "id": "unmatched",
+              "status": "passed"
+            },
+            {
+              "id": "boundary",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ordering",
+              "status": "passed"
+            },
+            {
+              "id": "random-256",
+              "status": "passed"
+            },
+            {
+              "id": "random-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Common Lisp",
+          "density": {
+            "files": [
+              {
+                "file": "common-lisp/main.lisp",
+                "lines": 13,
+                "nonblank_lines": 13,
+                "codepoints": 601,
+                "utf8_bytes": 601,
+                "gzip_bytes": 251
+              }
+            ],
+            "lines": 13,
+            "nonblank_lines": 13,
+            "codepoints": 601,
+            "utf8_bytes": 601,
+            "gzip_bytes": 251
+          },
+          "version": "SBCL 2.6.4",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "no-build",
+              "status": "passed"
+            },
+            {
+              "id": "no-probe",
+              "status": "passed"
+            },
+            {
+              "id": "unmatched",
+              "status": "passed"
+            },
+            {
+              "id": "boundary",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ordering",
+              "status": "passed"
+            },
+            {
+              "id": "random-256",
+              "status": "passed"
+            },
+            {
+              "id": "random-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "V",
+          "density": {
+            "files": [
+              {
+                "file": "v/main.v",
+                "lines": 22,
+                "nonblank_lines": 21,
+                "codepoints": 616,
+                "utf8_bytes": 616,
+                "gzip_bytes": 283
+              }
+            ],
+            "lines": 22,
+            "nonblank_lines": 21,
+            "codepoints": 616,
+            "utf8_bytes": 616,
+            "gzip_bytes": 283
+          },
+          "version": "V 0.5.0 e2f5d6c",
+          "build": {
+            "wall_seconds": 4.8380619290000055,
+            "peak_rss_kib": 92832
+          },
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "no-build",
+              "status": "passed"
+            },
+            {
+              "id": "no-probe",
+              "status": "passed"
+            },
+            {
+              "id": "unmatched",
+              "status": "passed"
+            },
+            {
+              "id": "boundary",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ordering",
+              "status": "passed"
+            },
+            {
+              "id": "random-256",
+              "status": "passed"
+            },
+            {
+              "id": "random-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        },
+        {
+          "language": "Uiua",
+          "density": {
+            "files": [
+              {
+                "file": "uiua/main.ua",
+                "lines": 21,
+                "nonblank_lines": 21,
+                "codepoints": 669,
+                "utf8_bytes": 812,
+                "gzip_bytes": 391
+              }
+            ],
+            "lines": 21,
+            "nonblank_lines": 21,
+            "codepoints": 669,
+            "utf8_bytes": 812,
+            "gzip_bytes": 391
+          },
+          "version": "uiua 0.18.1",
+          "build": null,
+          "cases": [
+            {
+              "id": "empty",
+              "status": "passed"
+            },
+            {
+              "id": "no-build",
+              "status": "passed"
+            },
+            {
+              "id": "no-probe",
+              "status": "passed"
+            },
+            {
+              "id": "unmatched",
+              "status": "passed"
+            },
+            {
+              "id": "boundary",
+              "status": "passed"
+            },
+            {
+              "id": "negative",
+              "status": "passed"
+            },
+            {
+              "id": "duplicates",
+              "status": "passed"
+            },
+            {
+              "id": "ordering",
+              "status": "passed"
+            },
+            {
+              "id": "random-256",
+              "status": "passed"
+            },
+            {
+              "id": "random-2048",
+              "status": "passed"
+            }
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

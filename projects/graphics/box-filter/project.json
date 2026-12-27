@@ -16948,6 +16948,25 @@
         "nasm",
         "-v"
       ]
+    },
+    {
+      "language": "Blood",
+      "files": [
+        "blood/src/main.blood"
+      ],
+      "build": [
+        "python3",
+        "{project}/../../../tools/build_blood.py",
+        "{project}/blood",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "blood",
+        "--version"
+      ]
     }
   ]
 }

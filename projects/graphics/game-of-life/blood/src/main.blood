@@ -1,0 +1,50 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let n = w[0].to_u64()
+    let out: Vec<i64> = []
+    for y in 0u64..(n - 2) {
+        for x in 0u64..(n - 2) {
+            let sum: i64 = 0
+            for dy in 0u64..3u64 {
+                for dx in 0u64..3u64 { sum += w[1 + (y + dy) * n + x + dx] }
+            }
+            let center = w[1 + (y + 1) * n + x + 1]
+            out.push(if sum == 3 || (sum == 4 && center == 1) { 1 } else { 0 })
+        }
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

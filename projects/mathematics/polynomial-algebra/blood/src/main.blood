@@ -1,0 +1,93 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let n = w[0].to_u64()
+    let stack = zeros(n * 9)
+    let depth: u64 = 0
+    for pc in 0u64..n {
+        let op = w[1 + pc * 2]
+        let arg = w[2 + pc * 2]
+        if op <= 1 {
+            for k in 0u64..9u64 { stack[depth * 9 + k] = 0 }
+            if op == 0 { stack[depth * 9] = arg }
+            else { stack[depth * 9 + 1] = 1 }
+            depth += 1
+        } else if op <= 4 {
+            depth -= 1
+            let a = (depth - 1) * 9
+            let b = depth * 9
+            if op == 4 {
+                let tmp = zeros(9)
+                for i in 0u64..9u64 {
+                    for j in 0u64..(9u64 - i) {
+                        let k = i + j
+                        tmp[k] = tmp[k] + stack[a + i] * stack[b + j]
+                    }
+                }
+                for k in 0u64..9u64 { stack[a + k] = tmp[k] }
+            } else {
+                for k in 0u64..9u64 {
+                    if op == 2 { stack[a + k] = stack[a + k] + stack[b + k] }
+                    else { stack[a + k] = stack[a + k] - stack[b + k] }
+                }
+            }
+        } else {
+            let a = (depth - 1) * 9
+            if op == 5 {
+                for k in 0u64..8u64 { stack[a + k] = (k + 1).to_i64() * stack[a + k + 1] }
+                stack[a + 8] = 0
+            } else {
+                let value: i64 = 0
+                let k: u64 = 9
+                while k > 0 {
+                    k -= 1
+                    value = value * arg + stack[a + k]
+                }
+                stack[a] = value
+                for j in 1u64..9u64 { stack[a + j] = 0 }
+            }
+        }
+    }
+    let result: Vec<i64> = []
+    for k in 0u64..9u64 { result.push(stack[k]) }
+    result
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

@@ -9,7 +9,7 @@ section .rodata
     one dq 1.0
     half dq 0.5
     exponent dq 1.5
-    dt dq 0.01
+    timestep dq 0.01
     scale dq 1000000.0
 section .bss
     scratch resq 1
@@ -88,7 +88,7 @@ main:
     movapd xmm1, xmm0
     movsd xmm0, [r9 + 32]
     divsd xmm0, xmm1
-    mulsd xmm0, [dt]
+    mulsd xmm0, [timestep]
     movsd xmm2, [delta]
     mulsd xmm2, xmm0
     addsd xmm2, [r8 + 16]
@@ -111,11 +111,11 @@ main:
     imul r8, r14, 40
     add r8, r15
     movsd xmm0, [r8 + 16]
-    mulsd xmm0, [dt]
+    mulsd xmm0, [timestep]
     addsd xmm0, [r8]
     movsd [r8], xmm0
     movsd xmm0, [r8 + 24]
-    mulsd xmm0, [dt]
+    mulsd xmm0, [timestep]
     addsd xmm0, [r8 + 8]
     movsd [r8 + 8], xmm0
     inc r14

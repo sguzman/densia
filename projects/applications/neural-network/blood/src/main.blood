@@ -1,0 +1,68 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn floor_div(a: i64, b: i64) -> i64 {
+    let q = a / b
+    if a < 0 && a % b != 0 { q - 1 } else { q }
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let w1: Vec<i64> = [8, -4, 12, 0, -8, 16, 4, -12, 0, 8, -16, 4]
+    let w2: Vec<i64> = [12, -8, 4, -4, 8, 16]
+    let bias1: Vec<i64> = [2, -3, 1]
+    let bias2: Vec<i64> = [1, -2]
+    let out: Vec<i64> = []
+    let hidden = zeros(3)
+    for t in 0u64..w[0].to_u64() {
+        for row in 0u64..3u64 {
+            let sum: i64 = 0
+            for col in 0u64..4u64 { sum += w1[row * 4 + col] * w[1 + t * 4 + col] }
+            let v = floor_div(sum, 16) + bias1[row]
+            hidden[row] = if v < 0 { 0 } else { v }
+        }
+        for row in 0u64..2u64 {
+            let sum: i64 = 0
+            for col in 0u64..3u64 { sum += w2[row * 3 + col] * hidden[col] }
+            out.push(floor_div(sum, 16) + bias2[row])
+        }
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

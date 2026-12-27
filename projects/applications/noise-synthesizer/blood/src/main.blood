@@ -1,0 +1,55 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn floor_div(a: i64, b: i64) -> i64 {
+    let q = a / b
+    if a < 0 && a % b != 0 { q - 1 } else { q }
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let n = w[0].to_u64()
+    let seed = w[1]
+    let gain = w[2]
+    let feedback = w[3]
+    let filtered: i64 = 0
+    let out: Vec<i64> = []
+    for _ in 0u64..n {
+        seed = 48271 * seed % 2147483647
+        let noise = seed % 511 - 255
+        filtered = floor_div(feedback * filtered + (4 - feedback) * noise, 4)
+        out.push(floor_div(filtered * gain, 256))
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

@@ -1,0 +1,62 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let weights = zeros(8)
+    let counts = zeros(8)
+    let sums = zeros(8)
+    for i in 0u64..w[1].to_u64() {
+        let kind = w[2 + 3 * i]
+        let group = w[3 + 3 * i].to_u64()
+        let value = w[4 + 3 * i]
+        if kind == 0 { weights[group] = value }
+        else if value >= w[0] && weights[group] != 0 {
+            counts[group] += 1
+            sums[group] += value * weights[group]
+        }
+    }
+    let out: Vec<i64> = []
+    for g in 0u64..8u64 {
+        out.push(counts[g])
+        out.push(sums[g])
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

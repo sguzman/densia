@@ -1,0 +1,71 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let width = w[0].to_u64()
+    let height = w[1].to_u64()
+    let grid: Vec<i64> = []
+    for i in 0u64..(width * height) { grid.push(w[3 + i]) }
+    for _ in 0u64..w[2].to_u64() {
+        for parity in 0u64..2u64 {
+            for y in 0u64..height {
+                if y % 2 != parity { continue }
+                for x in 0u64..width {
+                    let a = y * width + x
+                    let b = ((y + 1) % height) * width + x
+                    if grid[a] < 0 || grid[b] < 0 { continue }
+                    let available = 255 - grid[b]
+                    let flow = if grid[a] < available { grid[a] } else { available }
+                    grid[a] -= flow
+                    grid[b] += flow
+                }
+            }
+        }
+        for parity in 0u64..2u64 {
+            for y in 0u64..height {
+                for x in 0u64..width {
+                    if x % 2 != parity { continue }
+                    let a = y * width + x
+                    let b = y * width + (x + 1) % width
+                    if grid[a] < 0 || grid[b] < 0 { continue }
+                    let total = grid[a] + grid[b]
+                    grid[a] = total / 2
+                    grid[b] = (total + 1) / 2
+                }
+            }
+        }
+    }
+    grid
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

@@ -5,6 +5,11 @@ on:
       - 'projects/**'
       - 'tools/build_blood.py'
       - 'tools/lab.py'
+      - 'tools/check_blood_properties.py'
+      - 'tools/emit_report_chunks.py'
+      - 'nix/**'
+      - 'flake.nix'
+      - 'flake.lock'
       - '.github/workflows/blood.yml'
   workflow_dispatch:
 permissions:
@@ -41,11 +46,21 @@ jobs:
                   print(p["id"], i["status"], i.get("error", ""))
           PY
           exit "$status"
+      - name: Check seeded properties against Rust and Python
+        run: python3 tools/check_blood_properties.py
+      - name: Collect paired Blood and Rust benchmark
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[blood-benchmark]')
+        run: |
+          set -eu
+          python3 tools/lab.py benchmark --language Blood --language Rust --repeat 7 > "$RUNNER_TEMP/blood-rust-benchmark.json"
+          python3 tools/emit_report_chunks.py "$RUNNER_TEMP/blood-rust-benchmark.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: blood-test
-          path: ${{ runner.temp }}/blood-test.json
+          path: |
+            ${{ runner.temp }}/blood-test.json
+            ${{ runner.temp }}/blood-rust-benchmark.json
   nix-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 45

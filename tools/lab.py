@@ -158,14 +158,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["test", "measure", "benchmark"])
     parser.add_argument("--project")
+    parser.add_argument("--language", help="Run only implementations with this language name")
     parser.add_argument("--repeat", type=int, default=7)
     args = parser.parse_args()
     if args.repeat < 1:
         parser.error("--repeat must be positive")
     manifests = [p for p in sorted((ROOT / "projects").rglob("project.json"))
                  if args.project is None or json.loads(p.read_text())["id"] == args.project]
+    if args.language:
+        manifests = [p for p in manifests if any(i["language"] == args.language
+                     for i in json.loads(p.read_text())["implementations"])]
     if not manifests:
-        parser.error("no matching project")
+        parser.error("no matching project or language")
     try:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
@@ -177,7 +181,8 @@ def main():
     for manifest in manifests:
         spec = json.loads(manifest.read_text())
         rows = [execute(manifest.parent, spec, i, args.mode, args.repeat)
-                for i in spec["implementations"]]
+                for i in spec["implementations"]
+                if args.language is None or i["language"] == args.language]
         report["projects"].append({"id": spec["id"], "implementations": rows})
     print(json.dumps(report, indent=2))
     return int(any(r["status"] == "failed" for p in report["projects"] for r in p["implementations"]))

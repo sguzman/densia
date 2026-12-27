@@ -8,11 +8,6 @@ on:
       - 'flake.lock'
       - '.github/workflows/x86-64.yml'
   workflow_dispatch:
-    inputs:
-      project:
-        description: Project ID
-        required: true
-        default: sum-squares
 permissions:
   contents: read
 jobs:
@@ -22,12 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - name: Verify project
-        env:
-          PROJECT: ${{ inputs.project || 'sum-squares' }}
+      - name: Verify all integrated assembly projects
         run: |
-          nix develop --no-update-lock-file -c python3 tools/lab.py test --project "$PROJECT" > "$RUNNER_TEMP/test.json"
-          nix develop --no-update-lock-file -c python3 tools/lab.py benchmark --project "$PROJECT" --repeat 7 > "$RUNNER_TEMP/benchmark.json"
+          nix develop --no-update-lock-file -c python3 tools/lab.py test --language "x86-64 Assembly" > "$RUNNER_TEMP/test.json"
+          nix develop --no-update-lock-file -c python3 tools/lab.py benchmark --language "x86-64 Assembly" --repeat 7 > "$RUNNER_TEMP/benchmark.json"
           cat "$RUNNER_TEMP/test.json" "$RUNNER_TEMP/benchmark.json"
           git diff --exit-code
       - uses: actions/upload-artifact@v4

@@ -25,6 +25,7 @@ jobs:
           mkdir "$RUNNER_TEMP/blood"
           tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood"
           chmod +x "$RUNNER_TEMP/blood/blood"
+          ldd "$RUNNER_TEMP/blood/blood"
           echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
       - name: Verify Blood fixtures
         run: |
@@ -45,3 +46,34 @@ jobs:
         with:
           name: blood-test
           path: ${{ runner.temp }}/blood-test.json
+  nix-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Verify pinned Nix compiler and build
+        env:
+          BLOOD_CPU: generic
+        run: |
+          nix build .#blood --no-update-lock-file
+          nix develop --no-update-lock-file -c blood --version
+          nix develop --no-update-lock-file -c python3 tools/lab.py test --project sum-squares --language Blood
+  arm-smoke:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    env:
+      BLOOD_CPU: generic
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned ARM archive
+        run: |
+          set -eu
+          curl -fL --retry 3 https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz -o "$RUNNER_TEMP/blood.tar.gz"
+          echo "68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249  $RUNNER_TEMP/blood.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/blood"
+          tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood"
+          chmod +x "$RUNNER_TEMP/blood/blood"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+      - name: Verify ARM fixture
+        run: python3 tools/lab.py test --project sum-squares --language Blood

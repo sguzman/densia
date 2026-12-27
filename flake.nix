@@ -5,11 +5,16 @@
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       eachSystem = nixpkgs.lib.genAttrs systems;
+      bloodFor = pkgs: pkgs.callPackage ./nix/blood.nix { };
     in {
+      packages = eachSystem (system:
+        let pkgs = import nixpkgs { inherit system; }; in {
+          blood = bloodFor pkgs;
+        });
       devShells = eachSystem (system:
         let pkgs = import nixpkgs { inherit system; }; in {
           default = pkgs.mkShell {
-            packages = with pkgs; [ uiua rustc cargo python3 ruby sbcl vlang time git ]
+            packages = with pkgs; [ uiua rustc cargo python3 ruby sbcl vlang time git clang lld (bloodFor pkgs) ]
               ++ pkgs.lib.optionals (system == "x86_64-linux") [ pkgs.nasm ];
           };
         });

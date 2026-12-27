@@ -1,0 +1,5 @@
+Package {
+    name: "bench"
+    src: "src"
+    entry: "bench.main"
+}

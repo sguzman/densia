@@ -1,0 +1,78 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn compile(w: [i64], pos: u64, mut code: Vec<i64>) -> u64 {
+    let op = w[2 + 2 * pos]
+    let arg = w[3 + 2 * pos]
+    if op == 0 {
+        code.push(arg)
+        pos + 1
+    } else if op == 1 {
+        code.push(-5)
+        pos + 1
+    } else {
+        let next = compile(w, pos + 1, mut code)
+        if op == 5 {
+            code.push(-4)
+            next
+        } else {
+            let end = compile(w, next, mut code)
+            code.push(1 - op)
+            end
+        }
+    }
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let code: Vec<i64> = []
+    let _end = compile(w, 0, mut code)
+    let stack: Vec<i64> = []
+    for op in code {
+        if op >= 0 { stack.push(op) }
+        else if op == -5 { stack.push(w[0]) }
+        else if op == -4 {
+            let i = stack.len() - 1
+            stack[i] = -stack[i]
+        } else {
+            let i = stack.len() - 2
+            let a = stack[i]
+            let b = stack[i + 1]
+            let v = if op == -1 { a + b } else if op == -2 { a - b } else { a * b }
+            stack[i] = v
+            let _removed = stack.pop()
+        }
+    }
+    [stack[0]]
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

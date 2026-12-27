@@ -1,0 +1,83 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn floor_div(a: i64, b: i64) -> i64 {
+    let q = a / b
+    if a < 0 && a % b != 0 { q - 1 } else { q }
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let embeddings: Vec<i64> = [1, 0, 0, 1, -1, 1, 1, -1]
+    let positions: Vec<i64> = [0, 0, 1, 0, 0, 1, -1, 0]
+    let x0 = zeros(w[0].to_u64())
+    let x1 = zeros(w[0].to_u64())
+    let out: Vec<i64> = []
+    for t in 0u64..w[0].to_u64() {
+        let tok = w[1 + t].to_u64()
+        x0[t] = embeddings[2 * tok] + positions[2 * (t % 4)]
+        x1[t] = embeddings[2 * tok + 1] + positions[2 * (t % 4) + 1]
+        let q0 = x0[t] + x1[t]
+        let q1 = x1[t]
+        let total: i64 = 0
+        let sum0: i64 = 0
+        let sum1: i64 = 0
+        for j in 0u64..(t + 1) {
+            let score = floor_div(q0 * x0[j] + q1 * (x0[j] - x1[j]), 2)
+            let clipped = if score < -4 { -4 } else if score > 4 { 4 } else { score }
+            let weight = 1i64 << (clipped + 4).to_u64()
+            total += weight
+            sum0 += weight * x0[j]
+            sum1 += weight * x1[j]
+        }
+        let c0 = floor_div(sum0, total)
+        let c1 = floor_div(sum1, total)
+        let h0 = x0[t] + c0 + c1
+        let h1 = x1[t] - c0 + c1
+        let f0 = if h0 - h1 > 0 { h0 - h1 } else { 0 }
+        let f1 = if -h0 + 2 * h1 + 1 > 0 { -h0 + 2 * h1 + 1 } else { 0 }
+        let z0 = h0 + f0 - 1
+        let z1 = h1 + f0 + f1
+        out.push(z0)
+        out.push(z1 + 1)
+        out.push(z0 - z1 - 1)
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

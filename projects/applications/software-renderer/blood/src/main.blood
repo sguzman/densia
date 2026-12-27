@@ -1,0 +1,82 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn edge(ax: i64, ay: i64, bx: i64, by: i64, px: i64, py: i64) -> i64 {
+    (bx - ax) * (py - 2 * ay) - (by - ay) * (px - 2 * ax)
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let width = w[0].to_u64()
+    let height = w[1].to_u64()
+    let depth = zeros(width * height)
+    let pixels = zeros(width * height)
+    for i in 0u64..depth.len() { depth[i] = 65536 }
+    for t in 0u64..w[2].to_u64() {
+        let p = 3 + t * 8
+        let ax = w[p]
+        let ay = w[p + 1]
+        let bx = w[p + 2]
+        let by = w[p + 3]
+        let cx = w[p + 4]
+        let cy = w[p + 5]
+        let z = w[p + 6]
+        let color = w[p + 7]
+        let area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+        if area == 0 { continue }
+        for y in 0u64..height {
+            for x in 0u64..width {
+                let i = y * width + x
+                if z >= depth[i] { continue }
+                let px = x.to_i64() * 2 + 1
+                let py = y.to_i64() * 2 + 1
+                let a = edge(ax, ay, bx, by, px, py)
+                let b = edge(bx, by, cx, cy, px, py)
+                let c = edge(cx, cy, ax, ay, px, py)
+                if (area > 0 && a >= 0 && b >= 0 && c >= 0) ||
+                   (area < 0 && a <= 0 && b <= 0 && c <= 0) {
+                    depth[i] = z
+                    pixels[i] = color
+                }
+            }
+        }
+    }
+    pixels
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

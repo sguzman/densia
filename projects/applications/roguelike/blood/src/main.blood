@@ -1,0 +1,102 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn solve(w: [i64]) -> Vec<i64> {
+    let width = w[0].to_u64()
+    let height = w[1].to_u64()
+    let n = w[2].to_u64()
+    let player = w[3].to_u64()
+    let hp = w[4]
+    let enemy = w[5].to_u64()
+    let eh = w[6]
+    let grid: Vec<i64> = []
+    for i in 0u64..(width * height) { grid.push(w[7 + i]) }
+    let offsets: Vec<i64> = [0, -width.to_i64(), 1, width.to_i64(), -1]
+    let gold: i64 = 0
+    let turns: i64 = 0
+    for t in 0u64..n {
+        if hp == 0 { break }
+        let cmd = w[7 + width * height + t].to_u64()
+        let target = (player.to_i64() + offsets[cmd]).to_u64()
+        if cmd != 0 && grid[target] != -1 {
+            if eh > 0 && target == enemy {
+                eh -= 2
+                if eh <= 0 {
+                    eh = 0
+                    gold += 1
+                }
+            } else {
+                player = target
+                if grid[player] == 1 {
+                    hp += 3
+                    if hp > 10 { hp = 10 }
+                    grid[player] = 0
+                } else if grid[player] == 2 {
+                    gold += 5
+                    grid[player] = 0
+                }
+            }
+        }
+        if eh > 0 {
+            let dx = (player % width).to_i64() - (enemy % width).to_i64()
+            let dy = (player / width).to_i64() - (enemy / width).to_i64()
+            let ax = if dx < 0 { -dx } else { dx }
+            let ay = if dy < 0 { -dy } else { dy }
+            if ax + ay == 1 { hp -= 1 }
+            else {
+                let moved = false
+                if dx != 0 {
+                    let next = (enemy.to_i64() + (if dx > 0 { 1 } else { -1 })).to_u64()
+                    if grid[next] != -1 { enemy = next
+                        moved = true }
+                }
+                if !moved && dy != 0 {
+                    let next = (enemy.to_i64() + (if dy > 0 { width.to_i64() } else { -width.to_i64() })).to_u64()
+                    if grid[next] != -1 { enemy = next }
+                }
+            }
+        }
+        turns += 1
+    }
+    let out: Vec<i64> = [turns, hp, gold, player.to_i64(), enemy.to_i64(), eh]
+    for v in grid { out.push(v) }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = read_ints()?
+    let result = solve(words)
+    emit(result)?
+}

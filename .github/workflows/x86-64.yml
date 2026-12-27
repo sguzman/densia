@@ -13,19 +13,36 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - name: Verify all integrated assembly projects
+      - name: Verify and benchmark paired assembly and Rust
         run: |
-          nix develop --no-update-lock-file -c python3 tools/lab.py test --language "x86-64 Assembly" > "$RUNNER_TEMP/test.json"
-          nix develop --no-update-lock-file -c python3 tools/lab.py benchmark --language "x86-64 Assembly" --repeat 7 > "$RUNNER_TEMP/benchmark.json"
-          cat "$RUNNER_TEMP/test.json" "$RUNNER_TEMP/benchmark.json"
+          set +e
+          nix develop --no-update-lock-file -c python3 tools/lab.py test --language "x86-64 Assembly" --language Rust > "$RUNNER_TEMP/test.json"
+          status=$?
+          set -e
+          python3 - "$RUNNER_TEMP/test.json" <<'PY'
+          import json, sys
+          report = json.load(open(sys.argv[1]))
+          for p in report["projects"]:
+              for i in p["implementations"]:
+                  if i["status"] != "passed":
+                      print(p["id"], i["language"], i.get("error", i["status"]))
+          PY
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          nix develop --no-update-lock-file -c python3 tools/lab.py benchmark --language "x86-64 Assembly" --language Rust --repeat 7 > "$RUNNER_TEMP/benchmark.json"
+          python3 - "$RUNNER_TEMP/benchmark.json" <<'PY'
+          import base64, gzip, sys
+          data = base64.b64encode(gzip.compress(open(sys.argv[1], "rb").read(), mtime=0)).decode()
+          for i in range(0, len(data), 3000):
+              print("DENSIA_CHUNK", data[i:i+3000])
+          PY
           git diff --exit-code
       - uses: actions/upload-artifact@v4
         with:
-          name: x86-64-results
+          name: x86-64-paired-results
           path: |
             ${{ runner.temp }}/test.json
             ${{ runner.temp }}/benchmark.json

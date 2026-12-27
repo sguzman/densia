@@ -1,4 +1,4 @@
-# State — 2026-12-25
+# State — 2026-12-27
 
 C04 is complete. C05.01 polynomial algebra, C05.02 software renderer, C05.03 fluid simulator and C05.04 expression compiler passed all six pinned toolchains. The [compiler calibration](https://github.com/sguzman/densia/actions/runs/51803910349) passed 174 implementations across 29 projects. Compiler reports retain nine fixture groups and seven samples per benchmark case in results/.
 
@@ -11,3 +11,7 @@ C05.07 fixed-point causal transformer inference passed all ten fixtures in six p
 C05.08 filtered join and grouped query engine passed all ten fixtures in six pinned toolchains in [CI](https://github.com/sguzman/densia/actions/runs/51819588200). The [test](results/c05-query-engine-test.json) and [benchmark](results/c05-query-engine-benchmark.json) reports are retained. C06 is complete. The [offline browser](results/browser.html) and [cross-domain analysis](results/c06-cross-domain.md) cover 198 implementation records from selected clean reports. Five dirty or unknown reports were excluded. Regenerate with `python3 tools/results_browser.py` and verify with `--check` and `python3 -m unittest discover -s tests -v`. The [results browser CI](https://github.com/sguzman/densia/actions/runs/51820415087) passed the unit tests and generated-file check.
 
 C07 x86-64 assembly is complete across all 33 projects. Native [NASM CI](https://github.com/sguzman/densia/actions/runs/52054474687) passed all 33 assembly and 33 Rust implementations. The clean [paired benchmark](results/c07-x86-64-paired-benchmark.json) records seven samples per timed case at revision bc833a02c76137b3ddb3454baf3b1302b3d4bb66. The browser now covers 231 implementation records. Historical six-language reports remain intact.
+
+C08 Blood is complete across all 33 projects. The [Blood integration CI](https://github.com/sguzman/densia/actions/runs/52131127328) passed the x86-64 fixtures and paired benchmark, the Nix build and smoke check, and the native ARM smoke check. The [clean paired report](results/c08-blood-rust-paired-benchmark.json) records 33 Blood and 33 Rust implementations at revision 5875e6b7f838cae8f2e2fb45affa2b3a86b82d4d, with seven samples per timed case. The browser covers 264 implementation records.
+
+The [property and benchmark run](https://github.com/sguzman/densia/actions/runs/52131127328) also passed 160 seeded cases against Blood, Rust and independent Python oracles. Compiler contract checks cover ownership, capabilities, failure handling and linear resources. The ARM run covers a smoke fixture only. No human action is required.

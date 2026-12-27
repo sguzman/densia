@@ -6,6 +6,7 @@ on:
       - 'tools/build_blood.py'
       - 'tools/lab.py'
       - 'tools/check_blood_properties.py'
+      - 'tools/check_blood_contracts.py'
       - 'tools/emit_report_chunks.py'
       - 'nix/**'
       - 'flake.nix'
@@ -48,6 +49,8 @@ jobs:
           exit "$status"
       - name: Check seeded properties against Rust and Python
         run: python3 tools/check_blood_properties.py
+      - name: Check compiler contracts
+        run: python3 tools/check_blood_contracts.py
       - name: Collect paired Blood and Rust benchmark
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[blood-benchmark]')
         run: |

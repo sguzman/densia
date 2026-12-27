@@ -1,0 +1,56 @@
+name: C integration
+on:
+  push:
+    paths:
+      - 'projects/**/c/**'
+      - 'projects/**/project.json'
+      - 'tools/c_input.h'
+      - 'tools/check_c.py'
+      - 'tools/lab.py'
+      - 'tools/emit_report_chunks.py'
+      - 'flake.nix'
+      - 'flake.lock'
+      - '.github/workflows/c.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check native C and Rust fixtures
+        run: python3 tools/lab.py test --language C --language Rust > "$RUNNER_TEMP/c-test.json"
+      - name: Check C with address and undefined-behavior sanitizers
+        run: python3 tools/check_c.py --address
+      - name: Collect paired C and Rust benchmark
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[c-benchmark]')
+        run: |
+          set -eu
+          python3 tools/lab.py benchmark --language C --language Rust --repeat 7 > "$RUNNER_TEMP/c-rust-benchmark.json"
+          python3 tools/emit_report_chunks.py "$RUNNER_TEMP/c-rust-benchmark.json" C
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c-integration
+          path: |
+            ${{ runner.temp }}/c-test.json
+            ${{ runner.temp }}/c-rust-benchmark.json
+  nix-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Verify pinned Nix C toolchain
+        run: |
+          nix develop --no-update-lock-file -c gcc --version
+          nix develop --no-update-lock-file -c python3 tools/lab.py test --project sum-squares --language C
+  arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify native ARM C fixtures
+        run: python3 tools/lab.py test --language C

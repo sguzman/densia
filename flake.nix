@@ -14,7 +14,7 @@
       devShells = eachSystem (system:
         let pkgs = import nixpkgs { inherit system; }; in {
           default = pkgs.mkShell {
-            packages = with pkgs; [ uiua rustc cargo python3 ruby sbcl vlang time git clang lld (bloodFor pkgs) ]
+            packages = with pkgs; [ uiua gcc rustc cargo python3 ruby sbcl vlang time git clang lld (bloodFor pkgs) ]
               ++ pkgs.lib.optionals (system == "x86_64-linux") [ pkgs.nasm ];
           };
         });

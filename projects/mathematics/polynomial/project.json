@@ -177,6 +177,34 @@
         "blood",
         "--version"
       ]
+    },
+    {
+      "language": "C",
+      "files": [
+        "c/main.c",
+        "../../../tools/c_input.h"
+      ],
+      "build": [
+        "gcc",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "{project}/c/main.c",
+        "-o",
+        "{build}/main",
+        "-lm"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "gcc",
+        "--version"
+      ]
     }
   ]
 }

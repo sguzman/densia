@@ -17,24 +17,28 @@ separate runs and are descriptive, not controlled cross-host rankings.
 | applications | Rust | 14 | 14 | 1.00 | 14 | 1.00 |
 | applications | Uiua | 14 | 14 | 0.89 | 14 | 37.18 |
 | applications | V | 14 | 14 | 0.79 | 14 | 1.16 |
+| applications | x86-64 Assembly | 14 | 14 | 2.24 | 14 | 0.88 |
 | graphics | Common Lisp | 5 | 5 | 0.58 | 5 | 7.08 |
 | graphics | Python | 5 | 5 | 0.37 | 5 | 8.27 |
 | graphics | Ruby | 5 | 5 | 0.36 | 5 | 20.14 |
 | graphics | Rust | 5 | 5 | 1.00 | 5 | 1.00 |
 | graphics | Uiua | 5 | 5 | 0.30 | 5 | 10.97 |
 | graphics | V | 5 | 5 | 0.59 | 5 | 0.65 |
+| graphics | x86-64 Assembly | 5 | 5 | 4.11 | 5 | 0.50 |
 | mathematics | Common Lisp | 9 | 9 | 0.62 | 9 | 12.33 |
 | mathematics | Python | 9 | 9 | 0.26 | 9 | 11.77 |
 | mathematics | Ruby | 9 | 9 | 0.22 | 9 | 35.11 |
 | mathematics | Rust | 9 | 9 | 1.00 | 9 | 1.00 |
 | mathematics | Uiua | 9 | 9 | 0.24 | 9 | 20.58 |
 | mathematics | V | 9 | 9 | 0.64 | 9 | 1.17 |
+| mathematics | x86-64 Assembly | 9 | 9 | 3.76 | 9 | 0.90 |
 | utilities | Common Lisp | 5 | 5 | 1.14 | 5 | 11.75 |
 | utilities | Python | 5 | 5 | 0.18 | 5 | 11.20 |
 | utilities | Ruby | 5 | 5 | 0.14 | 5 | 31.41 |
 | utilities | Rust | 5 | 5 | 1.00 | 5 | 1.00 |
 | utilities | Uiua | 5 | 5 | 0.26 | 5 | 16.90 |
 | utilities | V | 5 | 5 | 0.57 | 5 | 1.32 |
+| utilities | x86-64 Assembly | 5 | 5 | 4.33 | 5 | 0.96 |
 
 ## Coverage notes
 
@@ -46,9 +50,10 @@ separate runs and are descriptive, not controlled cross-host rankings.
 
 ## Report selection
 
-For each project, choose the clean report with the most passing
+For each project, prefer the clean report with the most passing
 languages, then most timed cases, then prefer a single-project
-report. Ties use the lexicographically greatest path. This is
+report. Ties use the lexicographically greatest path.
+Missing languages are filled from other clean reports. This is
 coverage selection, not a claim that the revision is the newest.
 The browser links the selected report and shows its revision.
 Dirty reports are excluded. Failed rows never enter ratios.

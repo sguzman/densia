@@ -44,6 +44,30 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(browser.summary(rows)[0][0], "utilities")
             self.assertEqual(browser.markdown(rows, notes), browser.markdown(rows, notes))
 
+    def test_supplemental_language_uses_its_own_baseline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "projects/utilities/demo/project.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps({"id": "demo"}))
+            results = root / "results"
+            results.mkdir()
+            def impl(language, seconds):
+                return {"language": language, "status": "passed",
+                        "density": {"utf8_bytes": 100},
+                        "runtime": {"median_wall_seconds": seconds}}
+            def report(items):
+                return {"mode": "benchmark", "dirty": False, "revision": "a" * 40,
+                        "projects": [{"id": "demo", "implementations": items}]}
+            (results / "broad-benchmark.json").write_text(json.dumps(report([
+                impl("Rust", 1), impl("Python", 3), impl("Ruby", 4)])))
+            (results / "paired-benchmark.json").write_text(json.dumps(report([
+                impl("Rust", 2), impl("x86-64 Assembly", 6)])))
+            rows, _ = browser.collect(root)
+            assembly = next(r for r in rows if r["language"] == "x86-64 Assembly")
+            self.assertEqual(assembly["time_ratio"], 3)
+            self.assertEqual(assembly["report"], "results/paired-benchmark.json")
+
     def test_html_data_escaping(self):
         html = browser.browser([{"project": "</script><script>alert(1)</script>"}], [])
         self.assertNotIn("</script><script>alert", html)

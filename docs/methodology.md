@@ -11,3 +11,10 @@ Keep source-only results distinct from verified execution results. Report failin
 Uiua runs from an isolated temporary copy of the project to keep automatic formatting out of the checkout. Source density is measured before copying or executing. Historical reports with dirty=true are retained unchanged; use clean reports for committed-source comparisons.
 
 The results browser selects a clean report per project by passing-language coverage, timed-case coverage and single-project preference, with path ordering as the final tie breaker. It pairs each language with Rust in the same report and case. Cross-domain summaries give each project equal weight and retain coverage counts. They are descriptive across runs, not controlled cross-host comparisons.
+
+For x86-64 assembly, NASM produces ELF64 objects linked with GCC and libc.
+Source size includes authored assembly and comments. Runtime includes libc
+startup and text I/O. The paired C07 report measures Rust and assembly in the
+same run. The browser fills missing languages from clean reports and computes
+each ratio using Rust from that language's own report. Assembly requires
+x86-64 Linux and is marked unsupported on other hosts.

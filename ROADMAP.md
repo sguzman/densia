@@ -9,4 +9,6 @@ C04: medium applications (ray tracer, N-body, Lisp interpreter, Tetris, key-valu
 C05: larger applications (algebra system, software renderer, query engine, fluid simulator, compiler, roguelike, database server, transformer inference). Polynomial algebra, software renderer, fluid simulator, expression compiler and roguelike complete. C05.06 transactional database session is complete. C05.07 fixed-point causal transformer inference is complete. C05.08 filtered join and grouped query engine is complete.
 C06: results browser and cross-domain analysis. Complete. See [browser](results/browser.html) and [analysis](results/c06-cross-domain.md).
 
-Catalog is a backlog, not a promise to finish all projects. Advance incrementally; do not claim unsupported language features as successful. Each project: spec, fixtures, 6 idiomatic variants or documented limitations, correctness, density, benchmark, notes. Dense variants are separate.
+C07: native x86-64 NASM integration. Complete across all 33 projects, with paired Rust benchmarks. See [report](results/c07-x86-64-paired-benchmark.json).
+
+Catalog is a backlog, not a promise to finish all projects. Advance incrementally; do not claim unsupported language features as successful. Each project: spec, fixtures, 6 original idiomatic variants or documented limitations, correctness, density, benchmark, notes. Dense variants are separate.

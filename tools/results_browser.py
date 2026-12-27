@@ -78,12 +78,21 @@ def collect(root):
             notes.append(name + " — invalid report: " + str(exc))
     rows = []
     for pid in sorted(candidates):
-        _, name, report, impls = max(candidates[pid], key=lambda x: x[0])
-        baseline = next((i for i in impls if i.get("language") == "Rust"
-                         and i.get("status") == "passed"), None)
-        base_times = runtimes(baseline) if baseline else {}
-        base_bytes = number((baseline or {}).get("density", {}).get("utf8_bytes"), True)
-        for impl in sorted(impls, key=lambda i: i["language"]):
+        # Prefer the broadest report, then fill missing languages from other
+        # clean reports. Ratios always use the Rust baseline in that same report.
+        selected = []
+        seen = set()
+        for candidate in sorted(candidates[pid], key=lambda x: x[0], reverse=True):
+            _, name, report, impls = candidate
+            for impl in sorted(impls, key=lambda i: i["language"]):
+                if impl["language"] not in seen:
+                    selected.append((impl, name, report, impls))
+                    seen.add(impl["language"])
+        for impl, name, report, impls in sorted(selected, key=lambda x: x[0]["language"]):
+            baseline = next((i for i in impls if i.get("language") == "Rust"
+                             and i.get("status") == "passed"), None)
+            base_times = runtimes(baseline) if baseline else {}
+            base_bytes = number((baseline or {}).get("density", {}).get("utf8_bytes"), True)
             status = impl.get("status", "unknown")
             density = impl.get("density") or {}
             byte_count = number(density.get("utf8_bytes"))
@@ -148,9 +157,10 @@ def markdown(rows, notes):
     if not notes:
         lines.append("No excluded or missing reports were detected.")
     lines += ["", "## Report selection", "",
-              "For each project, choose the clean report with the most passing",
+              "For each project, prefer the clean report with the most passing",
               "languages, then most timed cases, then prefer a single-project",
-              "report. Ties use the lexicographically greatest path. This is",
+              "report. Ties use the lexicographically greatest path.",
+              "Missing languages are filled from other clean reports. This is",
               "coverage selection, not a claim that the revision is the newest.",
               "The browser links the selected report and shows its revision.",
               "Dirty reports are excluded. Failed rows never enter ratios.", ""]

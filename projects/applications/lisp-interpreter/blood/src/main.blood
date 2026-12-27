@@ -33,7 +33,8 @@ fn zeros(n: u64) -> Vec<i64> {
     result
 }
 
-fn skip_space(data: [u8], mut pos: u64) -> u64 {
+fn skip_space(data: [u8], start: u64) -> u64 {
+    let pos = start
     while pos < data.len() && data[pos] <= 32u8 { pos += 1 }
     pos
 }

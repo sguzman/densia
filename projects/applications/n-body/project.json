@@ -505,6 +505,26 @@
         "v",
         "version"
       ]
+    },
+    {
+      "language": "x86-64 Assembly",
+      "platform": "x86_64-linux",
+      "files": [
+        "x86_64/main.asm"
+      ],
+      "build": [
+        "python3",
+        "{project}/../../../tools/build_x86_64.py",
+        "{project}/x86_64/main.asm",
+        "{build}/main"
+      ],
+      "run": [
+        "{build}/main"
+      ],
+      "version": [
+        "nasm",
+        "-v"
+      ]
     }
   ]
 }

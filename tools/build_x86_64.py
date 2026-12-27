@@ -14,7 +14,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.output.parent) as directory:
         obj = Path(directory) / "main.o"
         subprocess.run(["nasm", "-f", "elf64", "-o", str(obj), str(args.source)], check=True)
-        subprocess.run(["gcc", "-no-pie", "-o", str(args.output), str(obj)], check=True)
+        subprocess.run(["gcc", "-no-pie", "-o", str(args.output), str(obj), "-lm"], check=True)
 
 
 if __name__ == "__main__":

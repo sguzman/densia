@@ -111,6 +111,10 @@ def execute(project, spec, impl, mode, repeat):
     row = {"language": impl["language"], "density": density(project, impl)}
     if mode == "measure":
         return {**row, "status": "source-only"}
+    target = impl.get("platform")
+    host = f"{platform.machine()}-{platform.system().lower()}"
+    if target and target != host:
+        return {**row, "status": "unsupported", "reason": f"requires {target}, host is {host}"}
     try:
         row["version"] = subprocess.check_output(impl["version"], text=True, timeout=30).strip()
         with tempfile.TemporaryDirectory(prefix="densia-") as tmp:

@@ -56,7 +56,7 @@ fn solve(w: [i64]) -> Vec<i64> {
         for j in 0u64..(t + 1) {
             let score = floor_div(q0 * x0[j] + q1 * (x0[j] - x1[j]), 2)
             let clipped = if score < -4 { -4 } else if score > 4 { 4 } else { score }
-            let weight = 1i64 << (clipped + 4).to_u64()
+            let weight = (1u64 << (clipped + 4).to_u64()).to_i64()
             total += weight
             sum0 += weight * x0[j]
             sum1 += weight * x1[j]

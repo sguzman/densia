@@ -27,6 +27,12 @@ fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
     std.sys.Stdio.write_out(text)?
 }
 
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
 fn compile(w: [i64], pos: u64, mut code: Vec<i64>) -> u64 {
     let op = w[2 + 2 * pos]
     let arg = w[3 + 2 * pos]
@@ -52,20 +58,21 @@ fn compile(w: [i64], pos: u64, mut code: Vec<i64>) -> u64 {
 fn solve(w: [i64]) -> Vec<i64> {
     let code: Vec<i64> = []
     let _end = compile(w, 0, mut code)
-    let stack: Vec<i64> = []
+    let stack = zeros(code.len())
+    let top: u64 = 0
     for op in code {
-        if op >= 0 { stack.push(op) }
-        else if op == -5 { stack.push(w[0]) }
+        if op >= 0 { stack[top] = op; top += 1 }
+        else if op == -5 { stack[top] = w[0]; top += 1 }
         else if op == -4 {
-            let i = stack.len() - 1
+            let i = top - 1
             stack[i] = -stack[i]
         } else {
-            let i = stack.len() - 2
+            let i = top - 2
             let a = stack[i]
             let b = stack[i + 1]
             let v = if op == -1 { a + b } else if op == -2 { a - b } else { a * b }
             stack[i] = v
-            let _removed = stack.pop()
+            top -= 1
         }
     }
     [stack[0]]

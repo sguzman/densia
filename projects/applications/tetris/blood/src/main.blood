@@ -1,0 +1,124 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn shape(p: u8) -> Vec<i64> {
+    if p == 73u8 { [0, 1, 2, 3] }
+    else if p == 79u8 { [0, 1, 4, 5] }
+    else if p == 84u8 { [0, 1, 2, 5] }
+    else if p == 83u8 { [1, 2, 4, 5] }
+    else if p == 90u8 { [0, 1, 5, 6] }
+    else if p == 74u8 { [0, 4, 5, 6] }
+    else { [2, 4, 5, 6] }
+}
+fn fits(board: [i64], cells: [i64], x: i64, y: i64) -> bool {
+    for c in cells {
+        let a = x + c % 4
+        let b = y + c / 4
+        if a < 0 || a >= 10 || b < 0 || b >= 20 { return false }
+        let bit = (1u64 << a.to_u64()).to_i64()
+        if (board[b.to_u64()] & bit) != 0 { return false }
+    }
+    true
+}
+fn solve(data: [u8]) -> Vec<i64> {
+    let board = zeros(20)
+    let p: u64 = 0
+    let count: u64 = 0
+    while p < data.len() && data[p] >= 48u8 && data[p] <= 57u8 {
+        count = count * 10 + data[p].to_u64() - 48
+        p += 1
+    }
+    let locked: i64 = 0
+    let cleared: i64 = 0
+    let top: i64 = 0
+    for _ in 0u64..count {
+        while p < data.len() && data[p] <= 32u8 { p += 1 }
+        let cells = shape(data[p])
+        p += 1
+        while p < data.len() && data[p] <= 32u8 { p += 1 }
+        let x: i64 = 3
+        let y: i64 = 0
+        if !fits(board, cells, x, y) { top = 1; break }
+        while p < data.len() && data[p] > 32u8 {
+            let command = data[p]
+            p += 1
+            if command == 76u8 || command == 82u8 {
+                let nx = x + (if command == 76u8 { -1 } else { 1 })
+                if fits(board, cells, nx, y) { x = nx }
+            } else if command == 67u8 {
+                let a = cells[0]
+                let b = cells[1]
+                let c = cells[2]
+                let d = cells[3]
+                let height: i64 = 1
+                for cell in cells {
+                    if cell / 4 + 1 > height { height = cell / 4 + 1 }
+                }
+                for j in 0u64..4u64 {
+                    let cell = cells[j]
+                    cells[j] = height - 1 - cell / 4 + 4 * (cell % 4)
+                }
+                if !fits(board, cells, x, y) {
+                    cells[0] = a; cells[1] = b; cells[2] = c; cells[3] = d
+                }
+            }
+        }
+        while fits(board, cells, x, y + 1) { y += 1 }
+        for cell in cells {
+            let row = (y + cell / 4).to_u64()
+            let bit = (1u64 << (x + cell % 4).to_u64()).to_i64()
+            board[row] = board[row] + bit
+        }
+        locked += 1
+        let dst: i64 = 19
+        let src: i64 = 19
+        while src >= 0 {
+            if board[src.to_u64()] != 1023 {
+                board[dst.to_u64()] = board[src.to_u64()]
+                dst -= 1
+            } else { cleared += 1 }
+            src -= 1
+        }
+        while dst >= 0 { board[dst.to_u64()] = 0; dst -= 1 }
+    }
+    let out: Vec<i64> = [locked, cleared, top]
+    for row in board { out.push(row) }
+    out
+}
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let out = solve(bytes.view_of())
+    emit(out)?
+}

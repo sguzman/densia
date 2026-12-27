@@ -1,0 +1,152 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn zeros(n: u64) -> Vec<i64> {
+    let result: Vec<i64> = []
+    for _ in 0u64..n { result.push(0) }
+    result
+}
+
+fn skip_space(data: [u8], mut pos: u64) -> u64 {
+    while pos < data.len() && data[pos] <= 32u8 { pos += 1 }
+    pos
+}
+fn parse_node(data: [u8], mut cursor: Vec<i64>, mut nodes: Vec<i64>) -> u64 {
+    let pos = skip_space(data, cursor[0].to_u64())
+    let node = nodes.len()
+    for _ in 0u64..6u64 { nodes.push(0) }
+    if data[pos] == 40u8 {
+        cursor[0] = (pos + 1).to_i64()
+        let previous: u64 = 0
+        while true {
+            let p = skip_space(data, cursor[0].to_u64())
+            if data[p] == 41u8 { cursor[0] = (p + 1).to_i64(); break }
+            let child = parse_node(data, mut cursor, mut nodes)
+            if previous == 0 { nodes[node + 4] = child.to_i64() }
+            else { nodes[previous + 5] = child.to_i64() }
+            previous = child
+        }
+    } else {
+        let end = pos
+        while end < data.len() && data[end] > 32u8 && data[end] != 40u8 && data[end] != 41u8 { end += 1 }
+        let numeric = data[pos] >= 48u8 && data[pos] <= 57u8
+        let negative = data[pos] == 45u8 && end > pos + 1
+        if numeric || negative {
+            let v: i64 = 0
+            let k = pos + (if negative { 1u64 } else { 0u64 })
+            while k < end { v = v * 10 + data[k].to_i64() - 48; k += 1 }
+            nodes[node] = 1
+            nodes[node + 1] = if negative { -v } else { v }
+        } else {
+            nodes[node] = 2
+            nodes[node + 2] = pos.to_i64()
+            nodes[node + 3] = (end - pos).to_i64()
+        }
+        cursor[0] = end.to_i64()
+    }
+    node
+}
+fn same_name(nodes: [i64], data: [u8], a: u64, b: u64) -> bool {
+    let n = nodes[a + 3].to_u64()
+    if n != nodes[b + 3].to_u64() { return false }
+    let x = nodes[a + 2].to_u64()
+    let y = nodes[b + 2].to_u64()
+    for i in 0u64..n { if data[x + i] != data[y + i] { return false } }
+    true
+}
+fn bind_name(mut heap: Vec<i64>, name: u64, value: i64, env: u64) -> u64 {
+    let id = heap.len()
+    heap.push(0); heap.push(name.to_i64()); heap.push(value); heap.push(env.to_i64())
+    id
+}
+fn evaluate(data: [u8], nodes: [i64], node: u64, env: u64, mut heap: Vec<i64>) -> i64 {
+    let kind = nodes[node]
+    if kind == 1 { return nodes[node + 1] * 2 }
+    if kind == 2 {
+        let e = env
+        while e != 0 {
+            if same_name(nodes, data, node, heap[e + 1].to_u64()) { return heap[e + 2] }
+            e = heap[e + 3].to_u64()
+        }
+        return 0
+    }
+    let head = nodes[node + 4].to_u64()
+    let op = data[nodes[head + 2].to_u64()]
+    let a = nodes[head + 5].to_u64()
+    let b = nodes[a + 5].to_u64()
+    let c = nodes[b + 5].to_u64()
+    if op == 105u8 {
+        let cond = evaluate(data, nodes, a, env, mut heap)
+        if cond != 0 { return evaluate(data, nodes, b, env, mut heap) }
+        return evaluate(data, nodes, c, env, mut heap)
+    }
+    if op == 108u8 {
+        let v = evaluate(data, nodes, b, env, mut heap)
+        let next = bind_name(mut heap, a, v, env)
+        return evaluate(data, nodes, c, next, mut heap)
+    }
+    if op == 102u8 {
+        let id = heap.len()
+        heap.push(1); heap.push(a.to_i64()); heap.push(b.to_i64()); heap.push(env.to_i64())
+        return id.to_i64() * 2 + 1
+    }
+    if op == 99u8 {
+        let f = evaluate(data, nodes, a, env, mut heap)
+        let arg = evaluate(data, nodes, b, env, mut heap)
+        let id = (f / 2).to_u64()
+        let param = heap[id + 1].to_u64()
+        let body = heap[id + 2].to_u64()
+        let captured = heap[id + 3].to_u64()
+        let next = bind_name(mut heap, param, arg, captured)
+        return evaluate(data, nodes, body, next, mut heap)
+    }
+    let x = evaluate(data, nodes, a, env, mut heap) / 2
+    let y = evaluate(data, nodes, b, env, mut heap) / 2
+    if op == 43u8 { (x + y) * 2 }
+    else if op == 45u8 { (x - y) * 2 }
+    else if op == 42u8 { (x * y) * 2 }
+    else if op == 60u8 { if x < y { 2 } else { 0 } }
+    else { if x == y { 2 } else { 0 } }
+}
+fn solve(data: [u8]) -> Vec<i64> {
+    let cursor: Vec<i64> = [0]
+    let out: Vec<i64> = []
+    while skip_space(data, cursor[0].to_u64()) < data.len() {
+        let nodes = zeros(6)
+        let heap = zeros(4)
+        let node = parse_node(data, mut cursor, mut nodes)
+        out.push(evaluate(data, nodes, node, 0, mut heap) / 2)
+    }
+    out
+}
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let out = solve(bytes.view_of())
+    emit(out)?
+}

@@ -1,0 +1,57 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Net } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let i: u64 = 17
+    let port: u64 = 0
+    while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+        port = port * 10 + data[i].to_u64() - 48
+        i += 1
+    }
+    let end = i
+    while end < data.len() && data[end] > 32u8 { end += 1 }
+    let fd = std.sys.Net.connect(std.sys.SocketAddr.localhost(port.to_u16()), .None)?
+    let request = std.bytes.Bytes.new()
+    request.push_str("GET ")
+    request.push_bytes(data[i..end])
+    request.push_str(" HTTP/1.0\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+    std.sys.Net.send(fd, request.view_of())?
+    let response = std.bytes.Bytes.new()
+    while std.sys.Net.recv(fd, mut response)? != 0 {}
+    std.sys.Net.close_quiet(move fd)
+    let r = response.view_of()
+    let p: u64 = 0
+    while p + 3 < r.len() {
+        if r[p] == 13u8 && r[p + 1] == 10u8 && r[p + 2] == 13u8 && r[p + 3] == 10u8 { break }
+        p += 1
+    }
+    emit([(r.len() - p - 4).to_i64()])?
+}

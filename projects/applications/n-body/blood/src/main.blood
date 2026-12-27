@@ -1,0 +1,77 @@
+namespace bench
+
+fn read_ints() -> Vec<i64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let data = bytes.view_of()
+    let values: Vec<i64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && (data[i] <= 32u8 || data[i] == 44u8) { i += 1 }
+        if i >= data.len() { break }
+        let negative = data[i] == 45u8
+        if negative { i += 1 }
+        let value: i64 = 0
+        while i < data.len() && data[i] >= 48u8 && data[i] <= 57u8 {
+            value = value * 10 + data[i].to_i64() - 48
+            i += 1
+        }
+        values.push(if negative { -value } else { value })
+    }
+    values
+}
+
+fn emit(values: [i64]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text: str = ""
+    for v in values { text.push("$v ") }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+}
+
+fn rounded(x: f64) -> i64 {
+    let scaled = x * 1000000.0 + 0.5
+    let n = scaled.to_i64()
+    if n.to_f64() > scaled { n - 1 } else { n }
+}
+fn solve(data: [u8]) -> Vec<i64> fails { std.Malformed } {
+    let nums: Vec<f64> = []
+    let i: u64 = 0
+    while i < data.len() {
+        while i < data.len() && data[i] <= 32u8 { i += 1 }
+        if i >= data.len() { break }
+        let start = i
+        while i < data.len() && data[i] > 32u8 { i += 1 }
+        nums.push(std.num.parse_f64_bytes(data[start..i])?)
+    }
+    let n = nums[0].to_u64()
+    let steps = nums[1].to_u64()
+    for _ in 0u64..steps {
+        for a in 0u64..n {
+            for b in 0u64..n {
+                if a == b { continue }
+                let ai = 2 + 5 * a
+                let bi = 2 + 5 * b
+                let dx = nums[bi] - nums[ai]
+                let dy = nums[bi + 1] - nums[ai + 1]
+                let d = 1.0 + dx * dx + dy * dy
+                let k = nums[bi + 4] / (d * std.f64.sqrt(d)) * 0.01
+                nums[ai + 2] = nums[ai + 2] + dx * k
+                nums[ai + 3] = nums[ai + 3] + dy * k
+            }
+        }
+        for a in 0u64..n {
+            let i = 2 + 5 * a
+            nums[i] = nums[i] + nums[i + 2] * 0.01
+            nums[i + 1] = nums[i + 1] + nums[i + 3] * 0.01
+        }
+    }
+    let out: Vec<i64> = []
+    for a in 0u64..n {
+        for j in 0u64..4u64 { out.push(rounded(nums[2 + 5 * a + j])) }
+    }
+    out
+}
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let bytes = std.sys.Stdio.read_all_bytes(268435456u64)?
+    let out = solve(bytes.view_of())?
+    emit(out)?
+}

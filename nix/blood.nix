@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchurl, autoPatchelfHook, zlib, zstd, libxml2, libffi, openssl }:
+{ lib, stdenv, fetchurl, autoPatchelfHook, zlib, zstd, libxml2, libffi, openssl, makeWrapper, llvmPackages, clang }:
 let
   version = "0.0.25";
   target = {
@@ -20,14 +20,18 @@ in stdenv.mkDerivation {
   };
   dontUnpack = true;
   dontBuild = true;
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
   buildInputs = [ stdenv.cc.cc.lib zlib zstd libxml2 libffi openssl ];
   installPhase = ''
     runHook preInstall
     mkdir -p "$out/lib/blood" "$out/bin"
     tar -xzf "$src" -C "$out/lib/blood"
     chmod +x "$out/lib/blood/blood" "$out/lib/blood/blood-dev"
-    ln -s "$out/lib/blood/blood" "$out/bin/blood"
+    llvm=$(find -L "${lib.getLib llvmPackages.libllvm}/lib" -maxdepth 1 -type f -name 'libLLVM*.so*' | head -n 1)
+    test -n "$llvm"
+    makeWrapper "$out/lib/blood/blood" "$out/bin/blood" \
+      --set-default BLOOD_LIBLLVM "$llvm" \
+      --set-default BLOOD_CLANG "${clang}/bin/clang"
     runHook postInstall
   '';
   meta = {

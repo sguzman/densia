@@ -12,6 +12,7 @@ separate runs and are descriptive, not controlled cross-host rankings.
 | Domain | Language | Passed projects | Size pairs | Median byte ratio | Time pairs | Median time ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | applications | Blood | 14 | 14 | 2.09 | 14 | 0.92 |
+| applications | C | 14 | 14 | 2.35 | 14 | 0.90 |
 | applications | Common Lisp | 14 | 14 | 0.74 | 14 | 12.09 |
 | applications | Python | 14 | 14 | 0.58 | 14 | 10.54 |
 | applications | Ruby | 14 | 14 | 0.52 | 14 | 29.16 |
@@ -20,6 +21,7 @@ separate runs and are descriptive, not controlled cross-host rankings.
 | applications | V | 14 | 14 | 0.79 | 14 | 1.16 |
 | applications | x86-64 Assembly | 14 | 14 | 2.24 | 14 | 0.88 |
 | graphics | Blood | 5 | 5 | 3.95 | 5 | 0.43 |
+| graphics | C | 5 | 5 | 4.84 | 5 | 0.51 |
 | graphics | Common Lisp | 5 | 5 | 0.58 | 5 | 7.08 |
 | graphics | Python | 5 | 5 | 0.37 | 5 | 8.27 |
 | graphics | Ruby | 5 | 5 | 0.36 | 5 | 20.14 |
@@ -28,6 +30,7 @@ separate runs and are descriptive, not controlled cross-host rankings.
 | graphics | V | 5 | 5 | 0.59 | 5 | 0.65 |
 | graphics | x86-64 Assembly | 5 | 5 | 4.11 | 5 | 0.50 |
 | mathematics | Blood | 9 | 9 | 3.94 | 9 | 0.94 |
+| mathematics | C | 9 | 9 | 5.20 | 9 | 0.90 |
 | mathematics | Common Lisp | 9 | 9 | 0.62 | 9 | 12.33 |
 | mathematics | Python | 9 | 9 | 0.26 | 9 | 11.77 |
 | mathematics | Ruby | 9 | 9 | 0.22 | 9 | 35.11 |
@@ -36,6 +39,7 @@ separate runs and are descriptive, not controlled cross-host rankings.
 | mathematics | V | 9 | 9 | 0.64 | 9 | 1.17 |
 | mathematics | x86-64 Assembly | 9 | 9 | 3.76 | 9 | 0.90 |
 | utilities | Blood | 5 | 5 | 4.60 | 5 | 0.92 |
+| utilities | C | 5 | 5 | 5.85 | 5 | 0.77 |
 | utilities | Common Lisp | 5 | 5 | 1.14 | 5 | 11.75 |
 | utilities | Python | 5 | 5 | 0.18 | 5 | 11.20 |
 | utilities | Ruby | 5 | 5 | 0.14 | 5 | 31.41 |

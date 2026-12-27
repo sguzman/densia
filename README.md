@@ -1,6 +1,6 @@
 # Densia
 
-A comparative programming laboratory exploring code density, expressiveness, performance and scaling in Uiua, Rust, Python, Ruby, Common Lisp (SBCL), V, x86-64 assembly (NASM), and Blood.
+A comparative programming laboratory exploring code density, expressiveness, performance and scaling in Uiua, Rust, Python, Ruby, Common Lisp (SBCL), V, x86-64 assembly (NASM), Blood, and C.
 
 Every project has a shared specification and independent idiomatic implementations. Dense variants are optional and separately labelled. Correctness precedes comparisons; no missing measurement is treated as zero.
 
@@ -25,6 +25,6 @@ python3 tools/results_browser.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-On x86-64 Linux, use `python3 tools/lab.py test --language 'x86-64 Assembly' --language Rust` for paired checks. See [assembly setup](docs/x86-64.md). On Linux, the [Blood setup](docs/blood.md) covers the pinned compiler, checks and paired benchmarks.
+On x86-64 Linux, use `python3 tools/lab.py test --language 'x86-64 Assembly' --language Rust` for paired checks. See [assembly setup](docs/x86-64.md). On Linux, the [Blood setup](docs/blood.md) covers the pinned compiler, checks and paired benchmarks. See [C setup](docs/c.md) for the C11 baseline and sanitizer checks.
 
 See [methodology](docs/methodology.md), [roadmap](ROADMAP.md), [status](STATUS.md) and [calibration project](projects/mathematics/sum-squares/SPEC.md).

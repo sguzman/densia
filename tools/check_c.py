@@ -54,7 +54,7 @@ def main():
             spec = json.loads(manifest.read_text())
             impl = next((i for i in spec["implementations"] if i["language"] == "C"), None)
             if not impl:
-                continue
+                raise RuntimeError(f"Missing C implementation for {spec['id']}")
             build = tmp / spec["id"]
             build.mkdir()
             command = lab.expand(impl["build"], manifest.parent, build)

@@ -13,4 +13,6 @@ C07: native x86-64 NASM integration. Complete across all 33 projects, with paire
 
 C08: Blood integration. Complete across all 33 projects with pinned Nix packaging, native fixture checks, compiler contract checks and paired Rust benchmarks. See [Blood setup](docs/blood.md) and the [report](results/c08-blood-rust-paired-benchmark.json).
 
+C09: C11 integration. Complete across all 33 projects with paired Rust benchmarks, sanitizer checks and native Linux CI. See [C setup](docs/c.md) and the [report](results/c09-c-rust-paired-benchmark.json).
+
 Catalog is a backlog, not a promise to finish all projects. Advance incrementally; do not claim unsupported language features as successful. Each project: spec, fixtures, configured idiomatic variants or documented limitations, correctness, density, benchmark, notes. Dense variants are separate.

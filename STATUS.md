@@ -19,3 +19,9 @@ The [property and benchmark run](https://github.com/sguzman/densia/actions/runs/
 C09 C11 is complete across all 33 projects. The [C integration CI](https://github.com/sguzman/densia/actions/runs/52135144996) passed native x86-64 and ARM checks, the Nix smoke check, and AddressSanitizer/UndefinedBehaviorSanitizer checks. The [clean paired report](results/c09-c-rust-paired-benchmark.json) records 33 C and 33 Rust implementations at revision 1c17f461f54890c63f1a206122b449c0818cd8d7, with seven samples per timed case. The browser covers 297 implementation records across nine languages.
 
 The sanitizer run covered 218 shared fixtures and 180 seeded cases against independent Python oracles. The [browser CI](https://github.com/sguzman/densia/actions/runs/52135144957) passed. No human action is required.
+
+## C10 Vulkan
+
+The [full Nix and Lavapipe run](https://github.com/sguzman/densia/actions/runs/52403855853) passed all nine hosts for compute box filtering and offscreen rasterization at three sizes. The [results](results/c10-vulkan.md), [raw samples](results/vulkan-cpu.json) and [offline charts](results/vulkan-cpu.html) are retained. The report identifies the clean source revision and driver.
+
+The GPU entry point passed its Nix help check. Hardware mode also rejected a CPU Vulkan device in a native negative test. Physical GPU execution remains unverified until a local hardware run. Use `nix run .#vulkan-gpu` to produce a separate report.

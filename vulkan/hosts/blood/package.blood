@@ -1,0 +1,8 @@
+Package {
+    name: "bench"
+    entry: "bench.main"
+    ffi: Ffi {
+        symbols: ["db_vk_*"]
+        common: Link { c_sources: ["bridge.c"] }
+    }
+}

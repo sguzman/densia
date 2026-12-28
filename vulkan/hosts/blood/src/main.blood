@@ -1,0 +1,21 @@
+namespace bench
+extern service Vk {
+    fn init() -> i32 = "db_vk_init"
+    fn count() -> i32 = "db_vk_count"
+    fn begin() -> i32 = "db_vk_begin"
+    fn step() -> i32 = "db_vk_step"
+    fn finish() -> i32 = "db_vk_finish"
+}
+pub fn main() {
+    provide { Vk } {
+        let _ = Vk.init()
+        let n = Vk.count()
+        let _ = Vk.begin()
+        let i: i32 = 0
+        while i < n {
+            let _ = Vk.step()
+            i += 1
+        }
+        let _ = Vk.finish()
+    }
+}

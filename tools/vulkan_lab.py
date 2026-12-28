@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Build and run the Densia Vulkan suite. All nine hosts are mandatory."""
+import argparse
+from datetime import datetime, timezone
+import functools
+import hashlib
+import html
+import json
+import os
+from pathlib import Path
+import platform
+import random
+import shutil
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+
+HOSTS = ("Uiua", "Rust", "Python", "Ruby", "Common Lisp", "V", "x86-64 Assembly", "Blood", "C")
+MASK = (1 << 64) - 1
+
+def run(args, *, cwd=None, env=None):
+    p = subprocess.run([str(a) for a in args], cwd=cwd, env=env, text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if p.returncode:
+        raise RuntimeError(f"{args[0]} exited {p.returncode}\n{p.stdout[-4000:]}\n{p.stderr[-4000:]}")
+    return p.stdout
+
+def fnv(values):
+    h = 14695981039346656037
+    for value in values:
+        for shift in (0, 8, 16, 24):
+            h = ((h ^ ((value >> shift) & 255)) * 1099511628211) & MASK
+    return f"{h:016x}"
+
+@functools.lru_cache(maxsize=None)
+def expected_hash(workload, n):
+    """Independent integer reference for the shader output, in row-major order."""
+    if workload == "box":
+        def pixel(x, y):
+            return (17*x + 31*y + 13) % 256
+        return fnv(sum(pixel(x+dx, y+dy) for dy in range(3) for dx in range(3)) // 9
+                   for y in range(n-2) for x in range(n-2))
+    if workload == "raster":
+        def pixels():
+            for y in range(n):
+                for x in range(n):
+                    color = 0x10203040
+                    for k in range(1, 8):
+                        ox, oy = (13*k) % (n//2), (7*k) % (n//2)
+                        if ox <= x < ox+n//2 and oy <= y < oy+n//2:
+                            color = 0x10203040 + k*0x01010101
+                    yield color
+        return fnv(pixels())
+    raise ValueError(workload)
+
+def build(root, build_dir, env):
+    src = root / "vulkan"
+    b = build_dir
+    shader_dir = b / "shaders"
+    shader_dir.mkdir()
+    for name in ("box.comp", "fullscreen.vert", "solid.frag"):
+        out = shader_dir / (name + ".spv")
+        run(["glslangValidator", "-V", "--target-env", "vulkan1.2", src/"shaders"/name, "-o", out], env=env)
+        run(["spirv-val", "--target-env", "vulkan1.2", out], env=env)
+    include = os.environ.get("DENSIA_VK_INCLUDE")
+    loader = os.environ.get("DENSIA_VK_LOADER")
+    flags = (["-I"+include] if include else []) + (["-L"+loader, "-Wl,-rpath,"+loader] if loader else [])
+    lib = b / "libdensia_vk.so"
+    run(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
+         src/"vkbench.c", *flags, "-o", lib, "-l:libvulkan.so.1"], env=env)
+    host = src / "hosts"
+    link = ["-L"+str(b), "-ldensia_vk", "-Wl,-rpath,"+str(b)]
+    run(["gcc", "-O3", host/"c.c", *link, "-o", b/"c"], env=env)
+    run(["rustc", "-O", host/"rust.rs", "-L", "native="+str(b),
+         "-C", "link-arg=-Wl,-rpath,"+str(b), "-o", b/"rust"], env=env)
+    run(["nasm", "-f", "elf64", host/"x86_64.asm", "-o", b/"assembly.o"], env=env)
+    run(["gcc", b/"assembly.o", *link, "-o", b/"assembly"], env=env)
+    # V's linker flags must follow the generated object files.
+    vsrc = b/"vhost.v"
+    vsrc.write_text("#flag -L"+str(b)+"\n#flag -Wl,-rpath,"+str(b)+
+                    "\n#flag -ldensia_vk\n"+(host/"v.v").read_text())
+    run(["v", "-prod", "-cc", "gcc", "-o", b/"vhost", vsrc], env=env)
+    run(["blood", "build", "bench.main", "--opt", "3", "-o", b/"blood"],
+        cwd=host/"blood", env=env)
+    env["DENSIA_VK_LIB"] = str(lib)
+    env["DENSIA_VK_SHADER_DIR"] = str(shader_dir)
+    return {
+        "Uiua": ["uiua", "run", "--no-format", host/"uiua.ua", lib],
+        "Rust": [b/"rust"], "Python": [sys.executable, host/"python.py"],
+        "Ruby": ["ruby", host/"ruby.rb"], "Common Lisp": ["sbcl", "--script", host/"sbcl.lisp"],
+        "V": [b/"vhost"], "x86-64 Assembly": [b/"assembly"], "Blood": [b/"blood"], "C": [b/"c"],
+    }
+
+def version(command, env):
+    try:
+        p = subprocess.run(command, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20)
+        return p.stdout.strip().splitlines()[0] if p.stdout.strip() else f"exit {p.returncode}"
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return str(e)
+
+def cpu_name():
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or "unknown"
+
+def source_state(root):
+    def git(*args):
+        try:
+            return run(["git", "-C", root, *args]).strip()
+        except (OSError, RuntimeError):
+            return None
+    digest = hashlib.sha256()
+    paths = sorted((root/"vulkan").rglob("*")) + [root/"tools/vulkan_lab.py"]
+    for p in paths:
+        if p.is_file():
+            digest.update(str(p.relative_to(root)).encode()+b"\0")
+            digest.update(p.read_bytes())
+            digest.update(b"\0")
+    status = git("status", "--porcelain")
+    return {"revision": git("rev-parse", "HEAD"), "dirty": bool(status) if status is not None else None,
+            "suite_sha256": digest.hexdigest()}
+
+def render_html(report):
+    esc = html.escape
+    rows = []
+    for case in report["cases"]:
+        for lang in HOSTS:
+            values = case["languages"][lang]
+            ms = values["host_median_ns_per_step"]/1e6
+            rows.append((case["workload"], case["size"], lang, ms, values["device_median_ns_per_step"]))
+    max_ms = max(r[3] for r in rows) or 1
+    body = "".join(f"<tr><td>{esc(w)}</td><td>{n}</td><td>{esc(l)}</td>"
+                   f"<td><span class='bar' style='width:{ms/max_ms*160:.1f}px'></span> {ms:.3f}</td>"
+                   f"<td>{'—' if dev is None else f'{dev/1e6:.3f}'}</td></tr>" for w,n,l,ms,dev in rows)
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Densia Vulkan {esc(report['mode'])}</title>
+<style>body{{font:15px system-ui;max-width:1050px;margin:2rem auto;padding:0 1rem;color:#182335}}
+table{{border-collapse:collapse;width:100%}}td,th{{padding:.45rem;text-align:left;border-bottom:1px solid #ddd}}
+.bar{{display:inline-block;height:9px;background:#3478c8;border-radius:3px}}</style>
+<h1>Densia Vulkan {esc(report['mode'])}</h1><p>{esc(report['device']['device'])} · {esc(report['device']['driver_info'])}</p>
+<p>Median of {report['samples']} process samples. Host includes submission, fence wait and timestamp retrieval.
+Device values are Vulkan timestamp durations. All outputs passed independent checks.</p>
+<table><thead><tr><th>Workload</th><th>Size</th><th>Host</th><th>Host ms/step</th><th>Device ms/step</th></tr></thead><tbody>{body}</tbody></table>
+</html>"""
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    p.add_argument("--mode", choices=("software", "hardware"), default="software")
+    p.add_argument("--out", type=Path)
+    p.add_argument("--samples", type=int, default=7)
+    p.add_argument("--iterations", type=int, default=5)
+    p.add_argument("--sizes", default="32,128,512")
+    p.add_argument("--threads", type=int, default=4, help="Mesa software driver worker count")
+    p.add_argument("--device", help="Select a Vulkan device by name substring")
+    a = p.parse_args()
+    if platform.machine().lower() not in ("x86_64", "amd64"):
+        p.error("the complete nine-host suite requires x86-64 for the NASM host")
+    try:
+        sizes = [int(x) for x in a.sizes.split(",")]
+    except ValueError:
+        p.error("--sizes must be comma-separated integers")
+    if not sizes or len(set(sizes)) != len(sizes) or any(n < 8 or n > 2048 for n in sizes):
+        p.error("sizes must be distinct integers between 8 and 2048")
+    if not 1 <= a.samples <= 100 or not 1 <= a.iterations <= 10000 or not 1 <= a.threads <= 256:
+        p.error("invalid samples, iterations or threads")
+    root = a.root.resolve()
+    out = (a.out or root/"results"/("vulkan-cpu.json" if a.mode == "software" else "vulkan-gpu.json")).resolve()
+    env = dict(os.environ, DENSIA_VK_MODE=a.mode, DENSIA_VK_ITERATIONS=str(a.iterations))
+    if a.mode == "software":
+        env["LP_NUM_THREADS"] = str(a.threads)
+        env["MESA_SHADER_CACHE_DISABLE"] = "true"
+    if a.device:
+        env["DENSIA_VK_DEVICE"] = a.device
+    else:
+        env.pop("DENSIA_VK_DEVICE", None)
+    commands = {"Uiua":["uiua","--version"], "Rust":["rustc","--version"], "Python":[sys.executable,"--version"],
+                "Ruby":["ruby","--version"], "Common Lisp":["sbcl","--version"], "V":["v","version"],
+                "x86-64 Assembly":["nasm","-v"], "Blood":["blood","--version"], "C":["gcc","--version"],
+                "glslang":["glslangValidator","--version"], "spirv-val":["spirv-val","--version"]}
+    versions = {k:version(v, env) for k,v in commands.items()}
+    for executable in ("uiua","rustc","ruby","sbcl","v","nasm","blood","gcc","glslangValidator","spirv-val"):
+        if not shutil.which(executable, path=env.get("PATH")):
+            p.error(f"{executable} missing; use nix run .#vulkan-cpu or .#vulkan-gpu")
+    cases, device = [], None
+    with tempfile.TemporaryDirectory(prefix="densia-vulkan-") as temp:
+        hosts = build(root, Path(temp), env)
+        if tuple(hosts) != HOSTS:
+            raise RuntimeError("host list mismatch")
+        rng = random.Random(68032)
+        for workload in ("box", "raster"):
+            for size in sizes:
+                expected = expected_hash(workload, size)
+                samples = {lang: [] for lang in HOSTS}
+                env.update(DENSIA_VK_WORKLOAD=workload, DENSIA_VK_SIZE=str(size))
+                for sample in range(a.samples):
+                    order = list(HOSTS)
+                    rng.shuffle(order)
+                    for lang in order:
+                        t = time.monotonic_ns()
+                        raw = run(hosts[lang], env=env)
+                        wall = time.monotonic_ns()-t
+                        try:
+                            result = json.loads(raw)
+                        except ValueError as e:
+                            raise RuntimeError(f"{lang}: invalid JSON: {raw[-1000:]}") from e
+                        if (result["workload"], result["size"], result["iterations"], result["checksum"]) != (workload, size, a.iterations, expected):
+                            raise RuntimeError(f"{lang}: incorrect result: {result}")
+                        if (a.mode == "software" and result["device_type"] != 4) or (a.mode == "hardware" and result["device_type"] not in (1, 2, 3)):
+                            raise RuntimeError(f"{lang}: wrong device type")
+                        info = {k:result[k] for k in ("device","driver","driver_info","device_type","vendor_id","device_id","api_version","driver_version","timestamp_bits")}
+                        if device is None:
+                            device = info
+                        if info != device:
+                            raise RuntimeError("Vulkan device changed during run")
+                        samples[lang].append({"host_ns":result["host_ns"], "device_ns":result["device_ns"],
+                                              "setup_ns":result["setup_ns"], "process_ns":wall})
+                languages = {}
+                for lang, records in samples.items():
+                    dv = [r["device_ns"]/a.iterations for r in records if r["device_ns"] is not None]
+                    languages[lang] = {"host_median_ns_per_step":statistics.median(r["host_ns"]/a.iterations for r in records),
+                                       "device_median_ns_per_step":statistics.median(dv) if dv else None,
+                                       "samples":records}
+                cases.append({"workload":workload, "size":size, "checksum":expected, "languages":languages})
+                print(f"Verified {workload} {size}: all {len(HOSTS)} hosts", file=sys.stderr, flush=True)
+    report = {"schema":1, "mode":a.mode, "source":source_state(root), "platform":platform.platform(),
+              "machine":platform.machine(), "cpu":cpu_name(), "recorded_utc":datetime.now(timezone.utc).isoformat(),
+              "versions":versions, "device":device,
+              "software_threads":a.threads if a.mode == "software" else None,
+              "samples":a.samples, "iterations":a.iterations, "warmup":2,
+              "method":"Shared C Vulkan backend and SPIR-V; each host calls init/count/begin/step/finish. "
+                       "Host time includes serial submit, fence wait and timestamp retrieval. Device time uses "
+                       "Vulkan timestamps when supported. Setup and process times are recorded separately.",
+              "cases":cases}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # Write only complete, verified reports.
+    out.write_text(json.dumps(report, indent=2)+"\n")
+    out.with_suffix(".html").write_text(render_html(report))
+    print(f"Verified reports: {out} and {out.with_suffix('.html')}")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (RuntimeError, OSError, KeyError) as e:
+        sys.exit(f"Vulkan suite failed: {e}")

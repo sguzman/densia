@@ -1,0 +1,32 @@
+name: Vulkan CPU suite
+on:
+  push:
+    paths:
+      - 'vulkan/**'
+      - 'tools/vulkan_lab.py'
+      - 'tests/test_vulkan_lab.py'
+      - 'flake.nix'
+      - 'flake.lock'
+      - '.github/workflows/vulkan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  software:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Check independent references
+        run: python3 -m unittest discover -s tests -p 'test_vulkan_lab.py' -v
+      - name: Run all nine hosts through Nix and Lavapipe
+        run: nix run .#vulkan-cpu -- --out "$RUNNER_TEMP/vulkan-cpu.json"
+      - name: Emit report for retention
+        run: python3 tools/emit_report_chunks.py "$RUNNER_TEMP/vulkan-cpu.json" VULKAN
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vulkan-cpu
+          path: |
+            ${{ runner.temp }}/vulkan-cpu.json
+            ${{ runner.temp }}/vulkan-cpu.html

@@ -15,4 +15,6 @@ C08: Blood integration. Complete across all 33 projects with pinned Nix packagin
 
 C09: C11 integration. Complete across all 33 projects with paired Rust benchmarks, sanitizer checks and native Linux CI. See [C setup](docs/c.md) and the [report](results/c09-c-rust-paired-benchmark.json).
 
+C10: Vulkan software and hardware benchmark harness. See [Vulkan setup](docs/vulkan.md) for the nine-host compute and raster workloads and separate run commands. CPU verification and hardware results are tracked separately in [status](STATUS.md).
+
 Catalog is a backlog, not a promise to finish all projects. Advance incrementally; do not claim unsupported language features as successful. Each project: spec, fixtures, configured idiomatic variants or documented limitations, correctness, density, benchmark, notes. Dense variants are separate.

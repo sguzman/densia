@@ -1,0 +1,15 @@
+#version 450
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(set = 0, binding = 0, std430) readonly buffer Input { uint pixels[]; } src;
+layout(set = 0, binding = 1, std430) writeonly buffer Output { uint pixels[]; } dst;
+layout(push_constant) uniform Params { uint n; } p;
+void main() {
+    uvec2 xy = gl_GlobalInvocationID.xy;
+    uint m = p.n - 2u;
+    if (xy.x >= m || xy.y >= m) return;
+    uint sum = 0u;
+    for (uint y = 0u; y < 3u; ++y)
+        for (uint x = 0u; x < 3u; ++x)
+            sum += src.pixels[(xy.y + y) * p.n + xy.x + x];
+    dst.pixels[xy.y * m + xy.x] = sum / 9u;
+}

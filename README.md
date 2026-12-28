@@ -15,6 +15,10 @@ python3 tools/lab.py benchmark --repeat 7
 
 The benchmark prints JSON; redirect to a named results file to retain it. The Nix input is an exact revision with a committed lockfile. Toolchain installation is excluded from performance measurements.
 
+## Vulkan benchmarks
+
+Run the complete software Vulkan suite on x86-64 Linux with `nix run .#vulkan-cpu`. For a local GPU, use `nix run .#vulkan-gpu`. Both commands produce JSON and an offline HTML chart report. See [Vulkan setup and methodology](docs/vulkan.md).
+
 ## Browse retained results
 
 Open [results/browser.html](results/browser.html) locally for the offline, searchable results browser. The [cross-domain analysis](results/c06-cross-domain.md) summarizes paired measurements and coverage.

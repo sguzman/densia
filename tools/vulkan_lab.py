@@ -128,26 +128,33 @@ def source_state(root):
 
 def render_html(report):
     esc = html.escape
-    rows = []
+    sections = []
     for case in report["cases"]:
-        for lang in HOSTS:
-            values = case["languages"][lang]
-            ms = values["host_median_ns_per_step"]/1e6
-            rows.append((case["workload"], case["size"], lang, ms, values["device_median_ns_per_step"]))
-    max_ms = max(r[3] for r in rows) or 1
-    body = "".join(f"<tr><td>{esc(w)}</td><td>{n}</td><td>{esc(l)}</td>"
-                   f"<td><span class='bar' style='width:{ms/max_ms*160:.1f}px'></span> {ms:.3f}</td>"
-                   f"<td>{'—' if dev is None else f'{dev/1e6:.3f}'}</td></tr>" for w,n,l,ms,dev in rows)
+        entries = [case["languages"][lang] for lang in HOSTS]
+        maximum = max(v["host_median_ns_per_step"] for v in entries) or 1
+        rows = []
+        for lang, values in zip(HOSTS, entries):
+            host = values["host_median_ns_per_step"]
+            device = values["device_median_ns_per_step"]
+            device_text = "Unavailable" if device is None else f"{device / 1e6:.3f} ms"
+            device_bar = "" if device is None else f"<span class='device' style='width:{min(100, device / maximum * 100):.2f}%'></span>"
+            rows.append(f"<tr><th>{esc(lang)}</th><td><div class='track'><span class='host' style='width:{host / maximum * 100:.2f}%'></span></div></td>"
+                        f"<td>{host / 1e6:.3f} ms</td><td><div class='track'>{device_bar}</div></td><td>{device_text}</td></tr>")
+        sections.append(f"<section><h2>{esc(case['workload'].title())} · {case['size']} × {case['size']}</h2>"
+                        "<table><thead><tr><th>Host</th><th>Host time</th><th>Median</th><th>Device time</th><th>Median</th></tr></thead>"
+                        f"<tbody>{''.join(rows)}</tbody></table></section>")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <title>Densia Vulkan {esc(report['mode'])}</title>
 <style>body{{font:15px system-ui;max-width:1050px;margin:2rem auto;padding:0 1rem;color:#182335}}
 table{{border-collapse:collapse;width:100%}}td,th{{padding:.45rem;text-align:left;border-bottom:1px solid #ddd}}
-.bar{{display:inline-block;height:9px;background:#3478c8;border-radius:3px}}</style>
+.track{{width:100%;min-width:55px;height:10px;background:#eef1f5;border-radius:3px;overflow:hidden}}
+.host,.device{{display:block;height:100%;border-radius:3px}}.host{{background:#3478c8}}.device{{background:#16876e}}
+section{{margin:2rem 0}}th:first-child{{white-space:nowrap}}@media(max-width:600px){{td,th{{padding:.2rem;font-size:12px}}}}</style>
 <h1>Densia Vulkan {esc(report['mode'])}</h1><p>{esc(report['device']['device'])} · {esc(report['device']['driver_info'])}</p>
 <p>Median of {report['samples']} process samples. Host includes submission, fence wait and timestamp retrieval.
-Device values are Vulkan timestamp durations. All outputs passed independent checks.</p>
-<table><thead><tr><th>Workload</th><th>Size</th><th>Host</th><th>Host ms/step</th><th>Device ms/step</th></tr></thead><tbody>{body}</tbody></table>
-</html>"""
+Device values are Vulkan timestamp durations. All outputs passed independent checks.
+Each chart uses its own scale. Bars show time per submission.</p>
+{''.join(sections)}</html>"""
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

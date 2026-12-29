@@ -1,22 +1,46 @@
 # Vulkan benchmarks
 
-See the [CPU results](../results/c10-vulkan.md) and [RTX 3090 hardware results](../results/c10-vulkan-gpu.md) for measurements, charts and limitations.
-
-On x86-64 Linux, run the complete CPU-only suite from the checkout.
+Run on x86-64 Linux with a Vulkan 1.2 GPU driver
 
 ```sh
-nix run .#vulkan-cpu
+./tools/run-vulkan-rom gpu
 ```
 
-This builds the pinned toolchains, validates the SPIR-V, selects Mesa Lavapipe, compiles all nine hosts, runs the checks and benchmarks, and writes `results/vulkan-cpu.json` and `results/vulkan-cpu.html`. Open the HTML file for charts. Missing tools, failed checks, or a non-CPU Vulkan device stop the run. The report is written only after every case passes. Existing reports at the output path are replaced on success.
+The hardware default runs two rendered workloads at 256, 512 and 1024 pixels per side. It compiles the shaders, verifies each rendered image against a CPU reference, and writes `results/vulkan-gpu-shaders.json`, `results/vulkan-gpu-shaders.html` and a PNG for each workload and size. The HTML includes the rendered images and timing tables. A failed run leaves existing reports intact. The launcher retains a log under `results/logs/`.
 
-The corresponding hardware command is
+For software Vulkan on Mesa Lavapipe, run `./tools/run-vulkan-rom cpu`. Its default remains the smaller box and raster checks. To exercise the new shaders on software Vulkan, use
 
 ```sh
-nix run .#vulkan-gpu
+./tools/run-vulkan-rom cpu --workloads scene,fractal --sizes 32,64 --samples 1 --iterations 1
 ```
 
-This requires a working local Vulkan 1.2 graphics driver. The runner rejects CPU devices in hardware mode. On NixOS it searches the system driver manifests, and on other Linux distributions it checks `/usr/share/vulkan/icd.d`. If needed, supply a driver manifest with `VK_DRIVER_FILES=/path/to/driver.json`. The host's dynamic linker and C runtime must be available to load that driver's libraries. Use `--device` to select a device by name. A GPU run writes `results/vulkan-gpu.json` and `results/vulkan-gpu.html`. Hardware results remain separate from software results.
+## Rendered workloads
+
+**Lit scene** uses a compute shader to ray march a floor, three spheres and a torus. It computes surface normals, a directional light, specular highlights, ambient occlusion and shadows. The scene is procedural and uses fixed-point arithmetic for deterministic output. It measures a ray-marching shader, not a mesh-rendering engine.
+
+![CPU reference image of the lit scene](images/vulkan-scene-reference.png)
+
+**Mandelbrot** computes up to 512 escape iterations per pixel and maps the result to a color palette. Pixels near the boundary can require substantially more work than pixels outside it.
+
+![CPU reference image of the Mandelbrot shader](images/vulkan-fractal-reference.png)
+
+These illustrations come from the independent CPU reference at 512 × 512. A successful run writes previews from the actual Vulkan readback and checks the complete image checksum against the reference.
+
+The older `box` and `raster` workloads remain available for quick correctness and latency checks. Box filters a small integer image. Raster draws eight flat offscreen triangles and copies the result to a host-visible buffer. The [historical CPU](../results/c10-vulkan.md) and [GPU](../results/c10-vulkan-gpu.md) reports use these checks.
+
+## Measurement
+
+Each case uses seven fresh host processes per language by default. Each process runs two warmup submissions and five timed, serial submissions. The backend verifies the image after warmup and after the timed loop. The runner compares the final checksum with a separately compiled CPU reference. It stores all samples, device and tool versions, the source revision and a source digest.
+
+Vulkan timestamps measure the GPU commands for each submission. Host elapsed time includes submission, fence waits, timestamp retrieval, language calls and, in hardware mode, synchronous communication with the host-runtime worker. Setup and whole-process time are recorded separately. The GPU runs the same SPIR-V for every language, so device times describe shader execution and host times describe this particular orchestration path. These measurements do not establish language-specific GPU code performance or peak sustained throughput.
+
+Use `--workloads` and `--sizes` to select cases. For a longer sample, for example
+
+```sh
+./tools/run-vulkan-rom gpu --workloads scene,fractal --sizes 512,1024,2048 --samples 7 --iterations 20
+```
+
+This increases the number of serial submissions. It does not measure a pipelined throughput workload. Large sizes also increase CPU reference time. Use `--device NVIDIA` to select a device by name substring and `--out PATH` to choose the report basename. Run `--help` for other options.
 
 ## GPU driver discovery
 
@@ -47,28 +71,16 @@ nix shell github:NixOS/nixpkgs/nixos-26.11#rom -c ./tools/run-vulkan-rom gpu
 
 This selects 26.11 for ROM only. Densia's toolchains remain pinned to the revision in `flake.lock`.
 
-## Options
-
-```sh
-nix run .#vulkan-cpu -- --samples 3 --iterations 5 --sizes 32,128
-nix run .#vulkan-gpu -- --device NVIDIA
-```
-
-The default is seven independent process samples, five serial submissions per sample, two warmup submissions, and sizes 32, 128 and 512. Software runs use four Mesa worker threads by default. Change this with `--threads`. Use `--out PATH` to choose a report path. The HTML report uses the same basename. Options are described by `--help`.
-
-## Workloads and measurement
-
-- **Box filter** runs a 3×3 integer filter on a deterministic image in a compute shader. The output has dimensions `(N−2) × (N−2)`.
-- **Raster** draws eight full-screen triangles with changing scissors and integer colors into an offscreen `R32_UINT` image, then copies it to a host-visible buffer. It exercises a graphics pipeline without a window or display server.
-
-All hosts use the same C Vulkan backend and identical SPIR-V. Hardware runs use a synchronous worker under the host runtime, while software runs call the backend in process. Each host controls the submission loop through its own FFI or native ABI. Blood uses a small dynamic-loading bridge. Thus the comparison measures host orchestration and shared driver execution. It does not compare nine independent shader compilers or implementations of Vulkan. Shader compilation is outside the timed loop.
-
-The native backend checks every output element against a reference after warmup and after the timed loop. The Python runner independently computes the expected checksum and checks each process result. Host time includes calls, queue submission, fence waits and timestamp retrieval. Hardware host time also includes worker IPC. Vulkan timestamp duration is recorded when the queue supports timestamps. Setup and whole-process time are retained separately. The runner randomizes host order with a fixed seed and reports medians per submission. Every raw sample is retained.
-
-Lavapipe executes Vulkan on the CPU. Its results depend on Mesa, LLVM, worker count and machine load. Hardware and software timings are not interchangeable. Timings include synchronization and readback, and are not a measure of peak GPU throughput. Use the recorded device, driver, tool versions and source digest when comparing runs.
-
 ## Development
 
-With the same tools installed, run `python3 tools/vulkan_lab.py --help`. Set `DENSIA_VK_INCLUDE` and `DENSIA_VK_LOADER` if the Vulkan headers and loader are outside the compiler's default paths. Software runs outside Nix require an installed CPU Vulkan ICD. Set `VK_DRIVER_FILES` to its manifest. The runner builds in a temporary directory. The complete suite requires x86-64 for the NASM host.
+With the required toolchains installed, run `python3 tools/vulkan_lab.py --help`. Set `DENSIA_VK_INCLUDE` and `DENSIA_VK_LOADER` if the Vulkan headers and loader are outside the compiler's default paths. Software runs outside Nix require a CPU Vulkan ICD. Set `VK_DRIVER_FILES` to its manifest.
 
-Run the reference tests with `python3 -m unittest discover -s tests -p 'test_vulkan_lab.py' -v`.
+The fixed-point reference can be run independently
+
+```sh
+gcc -O3 -std=c11 vulkan/shader_ref.c -o /tmp/densia-shader-ref
+/tmp/densia-shader-ref 512 scene /tmp/scene.ppm
+/tmp/densia-shader-ref 512 fractal /tmp/fractal.ppm
+```
+
+Each command prints the image checksum and writes an optional PPM. The runner builds this reference in its temporary directory. Run the tests with `python3 -m unittest discover -s tests -p 'test_vulkan*.py' -v`. The complete nine-host suite requires x86-64 for the NASM host.

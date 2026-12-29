@@ -70,7 +70,7 @@ A stronger GPU throughput study would use larger and more varied shaders, many s
 From a clean checkout on x86-64 Linux with a Vulkan 1.2 GPU driver, run
 
 ```sh
-./tools/run-vulkan-rom gpu
+./tools/run-vulkan-rom gpu --workloads box,raster --sizes 32,128,512 --out /tmp/vulkan-legacy-gpu.json
 ```
 
-This writes `results/vulkan-gpu.json` and `results/vulkan-gpu.html` only after the suite passes. See [Vulkan setup and methodology](../docs/vulkan.md) for device selection and options. Results will vary with the GPU, driver and system load.
+This reproduces the historical box and raster workloads into the specified output path. The current GPU default runs the scene and fractal shaders. See [Vulkan setup and methodology](../docs/vulkan.md) for device selection and options. Results will vary with the GPU, driver and system load.

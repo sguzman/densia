@@ -13,10 +13,12 @@ import random
 import shutil
 import shlex
 import statistics
+import struct
 import subprocess
 import sys
 import tempfile
 import time
+import zlib
 
 HOSTS = ("Uiua", "Rust", "Python", "Ruby", "Common Lisp", "V", "x86-64 Assembly", "Blood", "C")
 MASK = (1 << 64) - 1
@@ -71,7 +73,7 @@ def build(root, build_dir, env):
     b = build_dir
     shader_dir = b / "shaders"
     shader_dir.mkdir()
-    for name in ("box.comp", "fullscreen.vert", "solid.frag"):
+    for name in ("box.comp", "scene.comp", "fractal.comp", "fullscreen.vert", "solid.frag"):
         out = shader_dir / (name + ".spv")
         compile_step(["glslangValidator", "-V", "--target-env", "vulkan1.2", src/"shaders"/name, "-o", out], env=env)
         compile_step(["spirv-val", "--target-env", "vulkan1.2", out], env=env)
@@ -79,6 +81,10 @@ def build(root, build_dir, env):
     loader = os.environ.get("DENSIA_VK_LOADER")
     flags = (["-I"+include] if include else []) + (["-L"+loader, "-Wl,-rpath,"+loader] if loader else [])
     lib = b / "libdensia_vk.so"
+    if env.get("DENSIA_VK_NEEDS_REFERENCE") == "1":
+        compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror",
+                      src/"shader_ref.c", "-o", b/"scene-ref"], env=env)
+        env["DENSIA_VK_REFERENCE"] = str(b/"scene-ref")
     if env["DENSIA_VK_MODE"] == "hardware":
         native = b / "libdensia_vk_native.so"
         compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
@@ -131,6 +137,19 @@ def cpu_name():
         pass
     return platform.processor() or "unknown"
 
+def preview_png(ppm):
+    """Encode the verified GPU readback as an RGB PNG without extra packages."""
+    magic, dimensions, maximum, pixels = ppm.split(b"\n", 3)
+    width, height = map(int, dimensions.split())
+    if magic != b"P6" or maximum != b"255" or len(pixels) != width*height*3:
+        raise RuntimeError("invalid scene preview")
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind+data) & 0xffffffff)
+    rows = b"".join(b"\0"+pixels[y*width*3:(y+1)*width*3] for y in range(height))
+    return (b"\x89PNG\r\n\x1a\n" +
+            chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) +
+            chunk(b"IDAT", zlib.compress(rows, 6)) + chunk(b"IEND", b""))
+
 def source_state(root):
     def git(*args):
         try:
@@ -165,6 +184,11 @@ def render_html(report):
         sections.append(f"<section><h2>{esc(case['workload'].title())} · {case['size']} × {case['size']}</h2>"
                         "<table><thead><tr><th>Host</th><th>Host time</th><th>Median</th><th>Device time</th><th>Median</th></tr></thead>"
                         f"<tbody>{''.join(rows)}</tbody></table></section>")
+    previews = "".join(
+        f'<figure><img src="{esc(p["file"], quote=True)}" alt="Rendered {esc(p["workload"])}" '
+        f'style="max-width:100%;width:512px"><figcaption>{esc(p["workload"].title())} · '
+        f'{int(p["size"])} × {int(p["size"])}</figcaption></figure>'
+        for p in report.get("shader_previews", []))
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <title>Densia Vulkan {esc(report['mode'])}</title>
 <style>body{{font:15px system-ui;max-width:1050px;margin:2rem auto;padding:0 1rem;color:#182335}}
@@ -176,7 +200,7 @@ section{{margin:2rem 0}}th:first-child{{white-space:nowrap}}@media(max-width:600
 <p>Median of {report['samples']} process samples. Host includes submission, fence wait and timestamp retrieval.{(" Hardware host times also include synchronous worker IPC." if report["mode"] == "hardware" else "")}
 Device values are Vulkan timestamp durations. All outputs passed independent checks.
 Each chart uses its own scale. Bars show time per submission.</p>
-{''.join(sections)}</html>"""
+{previews}{''.join(sections)}</html>"""
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -185,14 +209,18 @@ def main():
     p.add_argument("--out", type=Path)
     p.add_argument("--samples", type=int, default=7)
     p.add_argument("--iterations", type=int, default=5)
-    p.add_argument("--sizes", default="32,128,512")
+    p.add_argument("--sizes", help="Comma-separated square sizes. Scene defaults to 256,512,1024.")
+    p.add_argument("--workloads", help="Comma-separated box,raster,scene,fractal. Hardware defaults to scene,fractal.")
     p.add_argument("--threads", type=int, default=4, help="Mesa software driver worker count")
     p.add_argument("--device", help="Select a Vulkan device by name substring")
     a = p.parse_args()
     if platform.machine().lower() not in ("x86_64", "amd64"):
         p.error("the complete nine-host suite requires x86-64 for the NASM host")
+    workloads = (a.workloads or ("scene,fractal" if a.mode == "hardware" else "box,raster")).split(",")
+    if not workloads or len(set(workloads)) != len(workloads) or any(w not in ("box", "raster", "scene", "fractal") for w in workloads):
+        p.error("--workloads must contain distinct names from box,raster,scene,fractal")
     try:
-        sizes = [int(x) for x in a.sizes.split(",")]
+        sizes = [int(x) for x in (a.sizes or ("256,512,1024" if any(w in workloads for w in ("scene", "fractal")) else "32,128,512")).split(",")]
     except ValueError:
         p.error("--sizes must be comma-separated integers")
     if not sizes or len(set(sizes)) != len(sizes) or any(n < 8 or n > 2048 for n in sizes):
@@ -200,8 +228,14 @@ def main():
     if not 1 <= a.samples <= 100 or not 1 <= a.iterations <= 10000 or not 1 <= a.threads <= 256:
         p.error("invalid samples, iterations or threads")
     root = a.root.resolve()
-    out = (a.out or root/"results"/("vulkan-cpu.json" if a.mode == "software" else "vulkan-gpu.json")).resolve()
+    name = "vulkan-cpu" if a.mode == "software" else "vulkan-gpu"
+    if any(w in workloads for w in ("scene", "fractal")):
+        name += "-shaders"
+    out = (a.out or root/"results"/(name+".json")).resolve()
     env = dict(os.environ, DENSIA_VK_MODE=a.mode, DENSIA_VK_ITERATIONS=str(a.iterations))
+    env["DENSIA_VK_NEEDS_REFERENCE"] = "1" if any(w in workloads for w in ("scene", "fractal")) else "0"
+    for key in ("DENSIA_VK_PREVIEW", "DENSIA_VK_REFERENCE_HASH"):
+        env.pop(key, None)
     if a.mode == "software":
         env["LP_NUM_THREADS"] = str(a.threads)
         env["MESA_SHADER_CACHE_DISABLE"] = "true"
@@ -217,10 +251,10 @@ def main():
     for executable in ("uiua","rustc","ruby","sbcl","v","nasm","blood","gcc","glslangValidator","spirv-val"):
         if not shutil.which(executable, path=env.get("PATH")):
             p.error(f"{executable} missing; use nix run .#vulkan-cpu or .#vulkan-gpu")
-    progress(f"mode={a.mode} samples={a.samples} iterations={a.iterations} sizes={sizes}")
+    progress(f"mode={a.mode} workloads={workloads} samples={a.samples} iterations={a.iterations} sizes={sizes}")
     for name, value in versions.items():
         progress(f"tool {name}: {value}")
-    cases, device = [], None
+    cases, device, previews = [], None, {}
     with tempfile.TemporaryDirectory(prefix="densia-vulkan-") as temp:
         hosts = build(root, Path(temp), env)
         if tuple(hosts) != HOSTS:
@@ -230,10 +264,16 @@ def main():
             from vulkan_drivers import select_loader
             env, loader_strategy = select_loader(hosts["C"][0], env, Path(temp), progress)
         rng = random.Random(68032)
-        for workload in ("box", "raster"):
+        for workload in workloads:
             for size in sizes:
                 progress(f"reference workload={workload} size={size}")
-                expected = expected_hash(workload, size)
+                if workload in ("scene", "fractal"):
+                    expected = run([env["DENSIA_VK_REFERENCE"], str(size), workload], env=env).strip()
+                    if len(expected) != 16:
+                        raise RuntimeError("invalid scene reference checksum")
+                    env["DENSIA_VK_REFERENCE_HASH"] = expected
+                else:
+                    expected = expected_hash(workload, size)
                 samples = {lang: [] for lang in HOSTS}
                 env.update(DENSIA_VK_WORKLOAD=workload, DENSIA_VK_SIZE=str(size))
                 for sample in range(a.samples):
@@ -242,7 +282,10 @@ def main():
                     for lang in order:
                         progress(f"running workload={workload} size={size} host={lang} sample={sample+1}/{a.samples}")
                         t = time.monotonic_ns()
-                        raw = run(hosts[lang], env=env)
+                        sample_env = env
+                        if workload in ("scene", "fractal") and sample == 0 and lang == "C":
+                            sample_env = dict(env, DENSIA_VK_PREVIEW=str(Path(temp)/f"{workload}-{size}.ppm"))
+                        raw = run(hosts[lang], env=sample_env)
                         wall = time.monotonic_ns()-t
                         try:
                             result = json.loads(raw)
@@ -270,6 +313,8 @@ def main():
                                        "device_median_ns_per_step":statistics.median(dv) if dv else None,
                                        "samples":records}
                 cases.append({"workload":workload, "size":size, "checksum":expected, "languages":languages})
+                if workload in ("scene", "fractal"):
+                    previews[(workload, size)] = preview_png((Path(temp)/f"{workload}-{size}.ppm").read_bytes())
                 print(f"Verified {workload} {size}: all {len(HOSTS)} hosts", file=sys.stderr, flush=True)
     report = {"schema":1, "mode":a.mode, "source":source_state(root), "platform":platform.platform(),
               "machine":platform.machine(), "cpu":cpu_name(), "recorded_utc":datetime.now(timezone.utc).isoformat(),
@@ -284,6 +329,12 @@ def main():
               "cases":cases}
     out.parent.mkdir(parents=True, exist_ok=True)
     # Write only complete, verified reports.
+    if previews:
+        report["shader_previews"] = []
+        for (workload, size), png in previews.items():
+            preview = out.with_name(f"{out.stem}-{workload}-{size}.png")
+            preview.write_bytes(png)
+            report["shader_previews"].append({"workload": workload, "size": size, "file": preview.name})
     out.write_text(json.dumps(report, indent=2)+"\n")
     out.with_suffix(".html").write_text(render_html(report))
     print(f"Verified reports: {out} and {out.with_suffix('.html')}")

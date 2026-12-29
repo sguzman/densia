@@ -26,6 +26,11 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_vulkan*.py' -v
       - name: Run all nine hosts through Nix and Lavapipe
         run: nix run .#vulkan-cpu -- --out "$RUNNER_TEMP/vulkan-cpu.json"
+      - name: Verify scene and fractal shaders against CPU references
+        run: |
+          nix run .#vulkan-cpu -- --workloads scene,fractal --sizes 32,64 --samples 1 --iterations 1 --out "$RUNNER_TEMP/vulkan-shader-smoke.json"
+          test -s "$RUNNER_TEMP/vulkan-shader-smoke-scene-64.png"
+          test -s "$RUNNER_TEMP/vulkan-shader-smoke-fractal-64.png"
       - name: Check the hardware command entry point
         run: nix run .#vulkan-gpu -- --help
       - name: Verify GPU preflight reports missing drivers

@@ -17,7 +17,7 @@ The benchmark prints JSON; redirect to a named results file to retain it. The Ni
 
 ## Vulkan benchmarks
 
-Run the complete software Vulkan suite on x86-64 Linux with `nix run .#vulkan-cpu`. For a local GPU, use `nix run .#vulkan-gpu`. Both commands produce JSON and an offline HTML chart report. See [Vulkan setup and methodology](docs/vulkan.md), the [CPU results](results/c10-vulkan.md), and the [RTX 3090 GPU results](results/c10-vulkan-gpu.md).
+Run the complete software Vulkan suite on x86-64 Linux with `nix run .#vulkan-cpu`. For a local GPU, use `nix run .#vulkan-gpu`. The GPU command now defaults to a lit 3D scene and a fractal shader, with rendered previews. Both commands produce JSON and an offline HTML chart report. See [Vulkan setup and methodology](docs/vulkan.md), the [CPU results](results/c10-vulkan.md), and the [RTX 3090 GPU results](results/c10-vulkan-gpu.md).
 
 ## Browse retained results
 

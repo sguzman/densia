@@ -49,7 +49,7 @@ static VkDeviceMemory image_memory;
 static VkImageView view;
 static VkFramebuffer framebuffer;
 static Buffer input, output;
-static int n, iterations, raster, active;
+static int n, iterations, raster, scene, fractal, active;
 static uint64_t start, setup_ns, device_ticks, checksum;
 static int measured_steps;
 
@@ -144,7 +144,7 @@ static void select_device(void) {
 }
 static uint32_t pixel(uint32_t x, uint32_t y) { return (x * 17u + y * 31u + 13u) & 255u; }
 static void compute_setup(void) {
-    uint32_t m = (uint32_t)n - 2;
+    uint32_t m = (scene || fractal) ? (uint32_t)n : (uint32_t)n - 2;
     input = buffer_create((VkDeviceSize)n*n*4, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
     output = buffer_create((VkDeviceSize)m*m*4, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
     uint32_t *src = input.map;
@@ -169,7 +169,7 @@ static void compute_setup(void) {
     VkPipelineLayoutCreateInfo li = { .sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO, .setLayoutCount = 1,
         .pSetLayouts = &set_layout, .pushConstantRangeCount = 1, .pPushConstantRanges = &range };
     CHECK(vkCreatePipelineLayout(device, &li, NULL, &layout));
-    VkShaderModule mod = shader("box.comp");
+    VkShaderModule mod = shader(scene ? "scene.comp" : fractal ? "fractal.comp" : "box.comp");
     VkComputePipelineCreateInfo ci = { .sType = VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO, .layout = layout,
         .stage = { .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, .stage = VK_SHADER_STAGE_COMPUTE_BIT, .module = mod, .pName = "main" } };
     CHECK(vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &ci, NULL, &pipeline)); vkDestroyShaderModule(device, mod, NULL);
@@ -253,7 +253,8 @@ static void record(void) {
         vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0, 1, &set, 0, NULL);
         vkCmdPushConstants(cmd, layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, 4, &dim);
-        vkCmdDispatch(cmd, (dim-2+15)/16, (dim-2+15)/16, 1);
+        if (scene || fractal) vkCmdDispatch(cmd, (dim+7)/8, (dim+7)/8, 1);
+        else vkCmdDispatch(cmd, (dim-2+15)/16, (dim-2+15)/16, 1);
     } else {
         VkClearValue clear = { .color.uint32 = {0,0,0,0} };
         VkRenderPassBeginInfo rp = { .sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO, .renderPass = renderpass,
@@ -294,6 +295,26 @@ static void submit(int measure) {
     if (measure) ++measured_steps;
 }
 static uint64_t verify(void) {
+    if (scene || fractal) {
+        const char *expected = getenv("DENSIA_VK_REFERENCE_HASH");
+        if (!expected || strlen(expected) != 16) fail("scene reference hash missing");
+        char *end = NULL;
+        uint64_t want = strtoull(expected, &end, 16);
+        if (*end) fail("invalid scene reference hash");
+        uint32_t *pixels = output.map;
+        uint64_t h = UINT64_C(14695981039346656037);
+        for (int i = 0; i < n*n; ++i) {
+            for (int b = 0; b < 4; ++b) {
+                h ^= (pixels[i] >> (8*b)) & 255u;
+                h *= UINT64_C(1099511628211);
+            }
+        }
+        if (h != want) {
+            fprintf(stderr, "scene checksum mismatch: got %016" PRIx64 " expected %016" PRIx64 "\n", h, want);
+            exit(2);
+        }
+        return h;
+    }
     uint32_t *out = output.map; int m = raster ? n : n-2;
     uint64_t h = UINT64_C(14695981039346656037);
     for (int y = 0; y < m; ++y) for (int x = 0; x < m; ++x) {
@@ -317,6 +338,19 @@ static uint64_t verify(void) {
     }
     return h;
 }
+static void scene_preview(void) {
+    const char *path = getenv("DENSIA_VK_PREVIEW");
+    if ((!scene && !fractal) || !path) return;
+    FILE *f = fopen(path, "wb");
+    if (!f) fail("cannot open scene preview");
+    if (fprintf(f, "P6\n%d %d\n255\n", n, n) < 0) fail("cannot write scene preview");
+    const uint32_t *pixels = output.map;
+    for (int i = 0; i < n*n; ++i) {
+        unsigned char rgb[3] = {pixels[i] & 255u, (pixels[i] >> 8) & 255u, (pixels[i] >> 16) & 255u};
+        if (fwrite(rgb, 1, 3, f) != 3) fail("cannot write scene preview");
+    }
+    if (fclose(f)) fail("cannot close scene preview");
+}
 static const char *loader_path(void) {
     Dl_info info;
     return dladdr((void *)vkCreateInstance, &info) && info.dli_fname ? info.dli_fname : "unknown";
@@ -337,8 +371,10 @@ int vkbench_init(void) {
     n = number("DENSIA_VK_SIZE", 128, 8, 2048);
     iterations = number("DENSIA_VK_ITERATIONS", 5, 1, 10000);
     const char *w = getenv("DENSIA_VK_WORKLOAD"); if (!w) w = "box";
-    if (strcmp(w, "box") && strcmp(w, "raster")) fail("invalid workload");
+    if (strcmp(w, "box") && strcmp(w, "raster") && strcmp(w, "scene") && strcmp(w, "fractal")) fail("invalid workload");
     raster = !strcmp(w, "raster");
+    scene = !strcmp(w, "scene");
+    fractal = !strcmp(w, "fractal");
     select_device();
     if (raster) raster_setup(); else compute_setup();
     record(); setup_ns = now_ns()-t;
@@ -351,8 +387,9 @@ int vkbench_step(void) { if (!active) fail("step outside measurement"); submit(1
 int vkbench_finish(void) {
     if (!active || measured_steps != iterations) fail("incorrect step count");
     uint64_t elapsed = now_ns()-start; active = 0; checksum = verify();
+    scene_preview();
     printf("{\"workload\":\"%s\",\"size\":%d,\"iterations\":%d,\"warmup\":2,\"setup_ns\":%" PRIu64
-        ",\"host_ns\":%" PRIu64 ",\"device_ns\":", raster ? "raster" : "box", n, iterations, setup_ns, elapsed);
+        ",\"host_ns\":%" PRIu64 ",\"device_ns\":", scene ? "scene" : fractal ? "fractal" : raster ? "raster" : "box", n, iterations, setup_ns, elapsed);
     if (queries) printf("%.3f", (double)device_ticks * props.limits.timestampPeriod); else printf("null");
     printf(",\"checksum\":\"%016" PRIx64 "\",\"device\":", checksum); json_string(props.deviceName);
     printf(",\"loader\":"); json_string(loader_path());

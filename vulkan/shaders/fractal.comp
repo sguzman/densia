@@ -1,0 +1,32 @@
+#version 450
+// Fixed-point Mandelbrot escape-time shader. Integer math makes readback exact.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 0, binding = 1, std430) writeonly buffer Output { uint pixels[]; } dst;
+layout(push_constant) uniform Params { uint n; } param;
+const int Q = 8192;
+uint wave(int x) {
+    int t = x & 255;
+    return uint(t < 128 ? t*2 : (255-t)*2);
+}
+uint fractal(int x, int y, int n) {
+    int cx = -230*Q/100 + x*3*Q/n;
+    int cy = -3*Q/2 + y*3*Q/n;
+    int a = 0, b = 0, k = 0;
+    for (; k < 512; ++k) {
+        // Check components first so the squared sum cannot overflow.
+        if (abs(a) > 2*Q || abs(b) > 2*Q) break;
+        int aa = a*a, bb = b*b;
+        if (aa+bb > 4*Q*Q) break;
+        int next_a = (aa-bb)/Q + cx;
+        b = (2*a*b)/Q + cy;
+        a = next_a;
+    }
+    if (k == 512) return 0xff100a18u;
+    uint r = wave(k*5+32), g = wave(k*5+105), blue = wave(k*5+170);
+    return r | (g<<8) | (blue<<16) | 0xff000000u;
+}
+void main() {
+    uvec2 xy = gl_GlobalInvocationID.xy;
+    if (xy.x >= param.n || xy.y >= param.n) return;
+    dst.pixels[xy.y*param.n+xy.x] = fractal(int(xy.x),int(xy.y),int(param.n));
+}

@@ -1,0 +1,98 @@
+#version 450
+// Deterministic fixed-point ray marching. Coordinates and unit vectors use 1024
+// units per world unit. Integer math permits exact comparison with shader_ref.c.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 0, binding = 1, std430) writeonly buffer Output { uint pixels[]; } dst;
+layout(push_constant) uniform Params { uint n; } param;
+
+uint root(uint x) {
+    uint r = 0u, bit = 1u << 30;
+    while (bit > x) bit >>= 2;
+    while (bit != 0u) {
+        if (x >= r + bit) { x -= r + bit; r = (r >> 1) + bit; }
+        else r >>= 1;
+        bit >>= 2;
+    }
+    return r;
+}
+int normlen(ivec3 p) { return int(root(uint(p.x*p.x + p.y*p.y + p.z*p.z))); }
+ivec3 unit(ivec3 p) { return p * 1024 / max(normlen(p), 1); }
+int dotq(ivec3 a, ivec3 b) { return (a.x*b.x + a.y*b.y + a.z*b.z) / 1024; }
+int sphere(ivec3 p, ivec3 center, int radius) { return normlen(p-center) - radius; }
+
+int distance_scene(ivec3 p, out int material) {
+    int d = p.y + 1000;
+    material = 0;
+    int v = sphere(p, ivec3(-1150,-150,100), 850);
+    if (v < d) { d = v; material = 1; }
+    v = sphere(p, ivec3(850,-250,-350), 750);
+    if (v < d) { d = v; material = 2; }
+    v = sphere(p, ivec3(0,-550,1350), 450);
+    if (v < d) { d = v; material = 3; }
+    int radial = int(root(uint(p.x*p.x + (p.z+1900)*(p.z+1900))));
+    v = int(root(uint((radial-900)*(radial-900) + (p.y-50)*(p.y-50)))) - 200;
+    if (v < d) { d = v; material = 4; }
+    return d;
+}
+int dist(ivec3 p) { int unused; return distance_scene(p, unused); }
+ivec3 normal_at(ivec3 p, int material) {
+    if (material == 0) return ivec3(0,1024,0);
+    if (material == 1) return unit(p-ivec3(-1150,-150,100));
+    if (material == 2) return unit(p-ivec3(850,-250,-350));
+    if (material == 3) return unit(p-ivec3(0,-550,1350));
+    int radial = int(root(uint(p.x*p.x + (p.z+1900)*(p.z+1900))));
+    ivec3 center = ivec3(p.x*900/max(radial,1), 50, -1900+(p.z+1900)*900/max(radial,1));
+    return unit(p-center);
+}
+int tile(int x) { return x >= 0 ? x/700 : -((-x+699)/700); }
+uint pack_color(ivec3 c) {
+    c = clamp(c, ivec3(0), ivec3(255));
+    return uint(c.x) | (uint(c.y)<<8) | (uint(c.z)<<16) | 0xff000000u;
+}
+uint shade(ivec3 ray) {
+    ivec3 eye = ivec3(0,1400,5200);
+    int t = 0, mat = -1;
+    ivec3 p = eye;
+    for (int i=0; i<96 && t<14000; ++i) {
+        p = eye + ray*t/1024;
+        int d = distance_scene(p, mat);
+        if (d < 12) break;
+        mat = -1;
+        t += max(d, 1);
+    }
+    if (mat < 0) {
+        int a = clamp((ray.y+1024)/2, 0, 1024);
+        return pack_color(ivec3(22,31,54) + ivec3(92,119,145)*a/1024);
+    }
+    ivec3 normal = normal_at(p, mat);
+    ivec3 light = unit(ivec3(-700,1300,900));
+    ivec3 origin = p + normal*24/1024;
+    int shadow = 1024, st = 16;
+    for (int i=0; i<32 && st<7000; ++i) {
+        int d = dist(origin + light*st/1024);
+        if (d < 12) { shadow = 256; break; }
+        st += max(d, 8);
+    }
+    int ao = clamp(dist(p + normal*96/1024)*256/96, 96, 256);
+    int diffuse = max(dotq(normal, light), 0) * shadow / 1024;
+    ivec3 halfv = unit(light-ray);
+    int spec = max(dotq(normal, halfv), 0);
+    for (int i=0; i<4; ++i) spec = spec*spec/1024;
+    spec = spec*shadow/1024;
+    ivec3 base;
+    if (mat == 0) base = ((tile(p.x)+tile(p.z)) & 1) == 0 ? ivec3(175,181,190) : ivec3(64,75,92);
+    else if (mat == 1) base = ivec3(216,62,44);
+    else if (mat == 2) base = ivec3(28,175,160);
+    else if (mat == 3) base = ivec3(230,165,38);
+    else base = ivec3(138,86,213);
+    int brightness = (96 + diffuse*800/1024)*ao/256;
+    return pack_color(base*brightness/1024 + ivec3(150)*spec/1024);
+}
+void main() {
+    uvec2 xy = gl_GlobalInvocationID.xy;
+    if (xy.x >= param.n || xy.y >= param.n) return;
+    int n = int(param.n);
+    ivec3 ray = unit(ivec3((2*int(xy.x)+1-n)*1024/n,
+                           (n-2*int(xy.y)-1)*1024/n-384, -1536));
+    dst.pixels[xy.y*param.n+xy.x] = shade(ray);
+}

@@ -79,8 +79,19 @@ def build(root, build_dir, env):
     loader = os.environ.get("DENSIA_VK_LOADER")
     flags = (["-I"+include] if include else []) + (["-L"+loader, "-Wl,-rpath,"+loader] if loader else [])
     lib = b / "libdensia_vk.so"
-    compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
-         src/"vkbench.c", *flags, "-o", lib, "-l:libvulkan.so.1", "-ldl"], env=env)
+    if env["DENSIA_VK_MODE"] == "hardware":
+        native = b / "libdensia_vk_native.so"
+        compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
+             src/"vkbench.c", *flags, "-Wl,--enable-new-dtags", "-o", native, "-l:libvulkan.so.1", "-ldl"], env=env)
+        compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror",
+             src/"worker.c", "-Wl,--enable-new-dtags", "-L"+str(b), "-ldensia_vk_native", "-Wl,-rpath,"+str(b),
+             "-o", b/"vk-worker"], env=env)
+        compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
+             src/"proxy.c", "-o", lib], env=env)
+        env["DENSIA_VK_WORKER"] = str(b/"vk-worker")
+    else:
+        compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
+             src/"vkbench.c", *flags, "-o", lib, "-l:libvulkan.so.1", "-ldl"], env=env)
     host = src / "hosts"
     link = ["-L"+str(b), "-ldensia_vk", "-Wl,-rpath,"+str(b)]
     compile_step(["gcc", "-O3", host/"c.c", *link, "-o", b/"c"], env=env)
@@ -162,7 +173,7 @@ table{{border-collapse:collapse;width:100%}}td,th{{padding:.45rem;text-align:lef
 .host,.device{{display:block;height:100%;border-radius:3px}}.host{{background:#3478c8}}.device{{background:#16876e}}
 section{{margin:2rem 0}}th:first-child{{white-space:nowrap}}@media(max-width:600px){{td,th{{padding:.2rem;font-size:12px}}}}</style>
 <h1>Densia Vulkan {esc(report['mode'])}</h1><p>{esc(report['device']['device'])} · {esc(report['device']['driver_info'])}</p>
-<p>Median of {report['samples']} process samples. Host includes submission, fence wait and timestamp retrieval.
+<p>Median of {report['samples']} process samples. Host includes submission, fence wait and timestamp retrieval.{(" Hardware host times also include synchronous worker IPC." if report["mode"] == "hardware" else "")}
 Device values are Vulkan timestamp durations. All outputs passed independent checks.
 Each chart uses its own scale. Bars show time per submission.</p>
 {''.join(sections)}</html>"""
@@ -265,7 +276,9 @@ def main():
               "versions":versions, "device":device, "loader_strategy":loader_strategy,
               "software_threads":a.threads if a.mode == "software" else None,
               "samples":a.samples, "iterations":a.iterations, "warmup":2,
-              "method":"Shared C Vulkan backend and SPIR-V; each host calls init/count/begin/step/finish. "
+              "method":("Shared C Vulkan backend and SPIR-V; each host calls init/count/begin/step/finish. "
+                        + ("Hardware calls use a synchronous host-runtime worker, including IPC in host time. "
+                           if a.mode == "hardware" else "")) +
                        "Host time includes serial submit, fence wait and timestamp retrieval. Device time uses "
                        "Vulkan timestamps when supported. Setup and process times are recorded separately.",
               "cases":cases}

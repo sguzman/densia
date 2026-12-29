@@ -4,6 +4,7 @@ on:
     paths:
       - 'vulkan/**'
       - 'tools/vulkan_lab.py'
+      - 'tools/vulkan_drivers.py'
       - 'tests/test_vulkan*.py'
       - 'tools/run-vulkan-rom'
       - 'flake.nix'

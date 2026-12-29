@@ -2,14 +2,14 @@
   "schema": 1,
   "mode": "software",
   "source": {
-    "revision": "363f1cdb22a2d881d8b170500e26a79ca72ac425",
+    "revision": "a0bb1fc4d7c0e84777e8b2458f2c67c36a8a937c",
     "dirty": false,
     "suite_sha256": "0dbbed5ef9369f028dcef63a43a58682b2207f8e560718b553ad3fb5b118cc1f"
   },
-  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.42",
+  "platform": "Linux-6.18.60-1-lts-x86_64-with-glibc2.42",
   "machine": "x86_64",
-  "cpu": "AMD EPYC 9V45 96-Core Processor",
-  "recorded_utc": "2026-12-28T22:59:42.016603+00:00",
+  "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "recorded_utc": "2026-12-29T13:45:31.249355+00:00",
   "versions": {
     "Uiua": "uiua 0.18.1",
     "Rust": "rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)",
@@ -46,434 +46,434 @@
       "checksum": "d36f371bd5297d71",
       "languages": {
         "Uiua": {
-          "host_median_ns_per_step": 136909.2,
-          "device_median_ns_per_step": 39066.6,
+          "host_median_ns_per_step": 72643.0,
+          "device_median_ns_per_step": 16378.4,
           "samples": [
             {
-              "host_ns": 684546,
-              "device_ns": 195490.0,
-              "setup_ns": 36223448,
-              "process_ns": 75786555
+              "host_ns": 406902,
+              "device_ns": 91178.0,
+              "setup_ns": 32243269,
+              "process_ns": 50552369
             },
             {
-              "host_ns": 691612,
-              "device_ns": 189564.0,
-              "setup_ns": 35586637,
-              "process_ns": 74345385
+              "host_ns": 541286,
+              "device_ns": 132982.0,
+              "setup_ns": 32086680,
+              "process_ns": 49942788
             },
             {
-              "host_ns": 705808,
-              "device_ns": 201724.0,
-              "setup_ns": 36018178,
-              "process_ns": 73688324
+              "host_ns": 363215,
+              "device_ns": 81892.0,
+              "setup_ns": 31941845,
+              "process_ns": 52818384
             },
             {
-              "host_ns": 669044,
-              "device_ns": 178498.0,
-              "setup_ns": 35593078,
-              "process_ns": 73806883
+              "host_ns": 358987,
+              "device_ns": 82483.0,
+              "setup_ns": 31841437,
+              "process_ns": 50955413
             },
             {
-              "host_ns": 663219,
-              "device_ns": 195333.0,
-              "setup_ns": 35314342,
-              "process_ns": 72955330
+              "host_ns": 425479,
+              "device_ns": 81510.0,
+              "setup_ns": 32764896,
+              "process_ns": 51261798
             },
             {
-              "host_ns": 689038,
-              "device_ns": 193431.0,
-              "setup_ns": 34730918,
-              "process_ns": 72737361
+              "host_ns": 356292,
+              "device_ns": 77803.0,
+              "setup_ns": 31743813,
+              "process_ns": 50105649
             },
             {
-              "host_ns": 660115,
-              "device_ns": 198580.0,
-              "setup_ns": 36411331,
-              "process_ns": 75714668
+              "host_ns": 289501,
+              "device_ns": 68125.0,
+              "setup_ns": 31966715,
+              "process_ns": 50333998
             }
           ]
         },
         "Rust": {
-          "host_median_ns_per_step": 129161.6,
-          "device_median_ns_per_step": 37813.0,
+          "host_median_ns_per_step": 66994.0,
+          "device_median_ns_per_step": 17036.0,
           "samples": [
             {
-              "host_ns": 672544,
-              "device_ns": 205090.0,
-              "setup_ns": 36427255,
-              "process_ns": 52922404
+              "host_ns": 334970,
+              "device_ns": 85180.0,
+              "setup_ns": 58290136,
+              "process_ns": 70009301
             },
             {
-              "host_ns": 680766,
-              "device_ns": 200413.0,
-              "setup_ns": 34215802,
-              "process_ns": 49409731
+              "host_ns": 344990,
+              "device_ns": 80809.0,
+              "setup_ns": 30303948,
+              "process_ns": 40781885
             },
             {
-              "host_ns": 684851,
-              "device_ns": 192731.0,
-              "setup_ns": 35141386,
-              "process_ns": 50469057
+              "host_ns": 336634,
+              "device_ns": 101991.0,
+              "setup_ns": 32601644,
+              "process_ns": 43008403
             },
             {
-              "host_ns": 645808,
-              "device_ns": 189065.0,
-              "setup_ns": 35057941,
-              "process_ns": 50438111
+              "host_ns": 296444,
+              "device_ns": 75027.0,
+              "setup_ns": 33617316,
+              "process_ns": 43554158
             },
             {
-              "host_ns": 637060,
-              "device_ns": 178088.0,
-              "setup_ns": 34399779,
-              "process_ns": 49300086
+              "host_ns": 366372,
+              "device_ns": 91150.0,
+              "setup_ns": 31225894,
+              "process_ns": 41294256
             },
             {
-              "host_ns": 634431,
-              "device_ns": 179089.0,
-              "setup_ns": 34472149,
-              "process_ns": 49792658
+              "host_ns": 305472,
+              "device_ns": 83184.0,
+              "setup_ns": 30455986,
+              "process_ns": 40474188
             },
             {
-              "host_ns": 617075,
-              "device_ns": 173960.0,
-              "setup_ns": 35407698,
-              "process_ns": 50708808
+              "host_ns": 299390,
+              "device_ns": 87231.0,
+              "setup_ns": 31080749,
+              "process_ns": 41067818
             }
           ]
         },
         "Python": {
-          "host_median_ns_per_step": 132083.2,
-          "device_median_ns_per_step": 37490.4,
+          "host_median_ns_per_step": 65411.0,
+          "device_median_ns_per_step": 16494.4,
           "samples": [
             {
-              "host_ns": 679288,
-              "device_ns": 190418.0,
-              "setup_ns": 34798730,
-              "process_ns": 65223850
+              "host_ns": 404838,
+              "device_ns": 92082.0,
+              "setup_ns": 32949661,
+              "process_ns": 66538293
             },
             {
-              "host_ns": 684586,
-              "device_ns": 214889.0,
-              "setup_ns": 35158352,
-              "process_ns": 65915742
+              "host_ns": 366201,
+              "device_ns": 84446.0,
+              "setup_ns": 31819404,
+              "process_ns": 56203716
             },
             {
-              "host_ns": 679348,
-              "device_ns": 172759.0,
-              "setup_ns": 34140499,
-              "process_ns": 64093747
+              "host_ns": 298729,
+              "device_ns": 70048.0,
+              "setup_ns": 31528750,
+              "process_ns": 55670255
             },
             {
-              "host_ns": 632558,
-              "device_ns": 180471.0,
-              "setup_ns": 35082357,
-              "process_ns": 66275354
+              "host_ns": 331133,
+              "device_ns": 85120.0,
+              "setup_ns": 32692032,
+              "process_ns": 56601831
             },
             {
-              "host_ns": 598242,
-              "device_ns": 166372.0,
-              "setup_ns": 34426941,
-              "process_ns": 63806284
+              "host_ns": 262617,
+              "device_ns": 70700.0,
+              "setup_ns": 32596706,
+              "process_ns": 56624193
             },
             {
-              "host_ns": 648502,
-              "device_ns": 187452.0,
-              "setup_ns": 35103189,
-              "process_ns": 66391751
+              "host_ns": 298028,
+              "device_ns": 79257.0,
+              "setup_ns": 32164224,
+              "process_ns": 57153687
             },
             {
-              "host_ns": 660416,
-              "device_ns": 191914.0,
-              "setup_ns": 36338946,
-              "process_ns": 67059035
+              "host_ns": 327055,
+              "device_ns": 82472.0,
+              "setup_ns": 34489023,
+              "process_ns": 59313534
             }
           ]
         },
         "Ruby": {
-          "host_median_ns_per_step": 140565.8,
-          "device_median_ns_per_step": 41228.0,
+          "host_median_ns_per_step": 66198.4,
+          "device_median_ns_per_step": 17365.8,
           "samples": [
             {
-              "host_ns": 877351,
-              "device_ns": 288711.0,
-              "setup_ns": 37304696,
-              "process_ns": 91427275
+              "host_ns": 330992,
+              "device_ns": 91831.0,
+              "setup_ns": 33663818,
+              "process_ns": 102476562
             },
             {
-              "host_ns": 714871,
-              "device_ns": 215254.0,
-              "setup_ns": 37565560,
-              "process_ns": 92741124
+              "host_ns": 307135,
+              "device_ns": 77362.0,
+              "setup_ns": 32763274,
+              "process_ns": 78644368
             },
             {
-              "host_ns": 676119,
-              "device_ns": 207643.0,
-              "setup_ns": 35820550,
-              "process_ns": 87594158
+              "host_ns": 350971,
+              "device_ns": 86829.0,
+              "setup_ns": 32749817,
+              "process_ns": 79228218
             },
             {
-              "host_ns": 714657,
-              "device_ns": 195899.0,
-              "setup_ns": 35318354,
-              "process_ns": 88540433
+              "host_ns": 393536,
+              "device_ns": 90708.0,
+              "setup_ns": 32143171,
+              "process_ns": 77712310
             },
             {
-              "host_ns": 664331,
-              "device_ns": 177397.0,
-              "setup_ns": 34762055,
-              "process_ns": 86119986
+              "host_ns": 391030,
+              "device_ns": 87241.0,
+              "setup_ns": 35514125,
+              "process_ns": 83227819
             },
             {
-              "host_ns": 702829,
-              "device_ns": 206140.0,
-              "setup_ns": 34958472,
-              "process_ns": 86274489
+              "host_ns": 312576,
+              "device_ns": 78065.0,
+              "setup_ns": 32638509,
+              "process_ns": 83963078
             },
             {
-              "host_ns": 656114,
-              "device_ns": 186397.0,
-              "setup_ns": 35539657,
-              "process_ns": 88218930
+              "host_ns": 324860,
+              "device_ns": 77963.0,
+              "setup_ns": 35745159,
+              "process_ns": 81811988
             }
           ]
         },
         "Common Lisp": {
-          "host_median_ns_per_step": 134020.0,
-          "device_median_ns_per_step": 40406.6,
+          "host_median_ns_per_step": 66432.8,
+          "device_median_ns_per_step": 17358.2,
           "samples": [
             {
-              "host_ns": 663990,
-              "device_ns": 206797.0,
-              "setup_ns": 43268052,
-              "process_ns": 72992275
+              "host_ns": 332164,
+              "device_ns": 83755.0,
+              "setup_ns": 32371512,
+              "process_ns": 109833549
             },
             {
-              "host_ns": 680680,
-              "device_ns": 202033.0,
-              "setup_ns": 42684368,
-              "process_ns": 70744839
+              "host_ns": 306504,
+              "device_ns": 82073.0,
+              "setup_ns": 32025689,
+              "process_ns": 49731812
             },
             {
-              "host_ns": 643329,
-              "device_ns": 192368.0,
-              "setup_ns": 39575192,
-              "process_ns": 67170193
+              "host_ns": 455568,
+              "device_ns": 132622.0,
+              "setup_ns": 32103844,
+              "process_ns": 50194805
             },
             {
-              "host_ns": 683991,
-              "device_ns": 217172.0,
-              "setup_ns": 40182191,
-              "process_ns": 72461306
+              "host_ns": 309640,
+              "device_ns": 79859.0,
+              "setup_ns": 34634953,
+              "process_ns": 52802843
             },
             {
-              "host_ns": 678783,
-              "device_ns": 211257.0,
-              "setup_ns": 38846018,
-              "process_ns": 67406930
+              "host_ns": 348447,
+              "device_ns": 97984.0,
+              "setup_ns": 31764025,
+              "process_ns": 49426641
             },
             {
-              "host_ns": 668557,
-              "device_ns": 195603.0,
-              "setup_ns": 39644216,
-              "process_ns": 66754056
+              "host_ns": 307356,
+              "device_ns": 86791.0,
+              "setup_ns": 33736621,
+              "process_ns": 51892500
             },
             {
-              "host_ns": 670100,
-              "device_ns": 197813.0,
-              "setup_ns": 41915755,
-              "process_ns": 72284179
+              "host_ns": 359488,
+              "device_ns": 86911.0,
+              "setup_ns": 31806077,
+              "process_ns": 50569263
             }
           ]
         },
         "V": {
-          "host_median_ns_per_step": 130769.2,
-          "device_median_ns_per_step": 36320.8,
+          "host_median_ns_per_step": 70749.4,
+          "device_median_ns_per_step": 17075.6,
           "samples": [
             {
-              "host_ns": 653846,
-              "device_ns": 177296.0,
-              "setup_ns": 36417960,
-              "process_ns": 51890088
+              "host_ns": 230705,
+              "device_ns": 66590.0,
+              "setup_ns": 31986712,
+              "process_ns": 42101355
             },
             {
-              "host_ns": 699629,
-              "device_ns": 224038.0,
-              "setup_ns": 35062689,
-              "process_ns": 50910293
+              "host_ns": 372825,
+              "device_ns": 87863.0,
+              "setup_ns": 33376422,
+              "process_ns": 43713973
             },
             {
-              "host_ns": 635542,
-              "device_ns": 174271.0,
-              "setup_ns": 34620492,
-              "process_ns": 49633648
+              "host_ns": 385480,
+              "device_ns": 116989.0,
+              "setup_ns": 33089507,
+              "process_ns": 43327050
             },
             {
-              "host_ns": 675358,
-              "device_ns": 204262.0,
-              "setup_ns": 35314127,
-              "process_ns": 50823761
+              "host_ns": 353747,
+              "device_ns": 85378.0,
+              "setup_ns": 31431539,
+              "process_ns": 41973915
             },
             {
-              "host_ns": 640199,
-              "device_ns": 181372.0,
-              "setup_ns": 34722065,
-              "process_ns": 49752568
+              "host_ns": 298068,
+              "device_ns": 76330.0,
+              "setup_ns": 31178150,
+              "process_ns": 41070935
             },
             {
-              "host_ns": 652283,
-              "device_ns": 181604.0,
-              "setup_ns": 34503255,
-              "process_ns": 49735712
+              "host_ns": 380671,
+              "device_ns": 91930.0,
+              "setup_ns": 34035741,
+              "process_ns": 44242213
             },
             {
-              "host_ns": 691707,
-              "device_ns": 189454.0,
-              "setup_ns": 35693519,
-              "process_ns": 52062708
+              "host_ns": 313618,
+              "device_ns": 77993.0,
+              "setup_ns": 29818321,
+              "process_ns": 39642801
             }
           ]
         },
         "x86-64 Assembly": {
-          "host_median_ns_per_step": 128305.4,
-          "device_median_ns_per_step": 36230.4,
+          "host_median_ns_per_step": 59942.2,
+          "device_median_ns_per_step": 15953.2,
           "samples": [
             {
-              "host_ns": 644917,
-              "device_ns": 176484.0,
-              "setup_ns": 36531462,
-              "process_ns": 52261278
+              "host_ns": 316223,
+              "device_ns": 82012.0,
+              "setup_ns": 34160738,
+              "process_ns": 44459142
             },
             {
-              "host_ns": 621677,
-              "device_ns": 181152.0,
-              "setup_ns": 34947034,
-              "process_ns": 50034762
+              "host_ns": 304821,
+              "device_ns": 77481.0,
+              "setup_ns": 33277006,
+              "process_ns": 42795123
             },
             {
-              "host_ns": 644125,
-              "device_ns": 188814.0,
-              "setup_ns": 34568423,
-              "process_ns": 49465415
+              "host_ns": 262728,
+              "device_ns": 71410.0,
+              "setup_ns": 31236746,
+              "process_ns": 40669624
             },
             {
-              "host_ns": 629628,
-              "device_ns": 197816.0,
-              "setup_ns": 35154036,
-              "process_ns": 50199492
+              "host_ns": 321663,
+              "device_ns": 86591.0,
+              "setup_ns": 31008565,
+              "process_ns": 41041326
             },
             {
-              "host_ns": 632012,
-              "device_ns": 194652.0,
-              "setup_ns": 33649689,
-              "process_ns": 48793353
+              "host_ns": 299711,
+              "device_ns": 79766.0,
+              "setup_ns": 33631185,
+              "process_ns": 43735175
             },
             {
-              "host_ns": 652748,
-              "device_ns": 170595.0,
-              "setup_ns": 33544741,
-              "process_ns": 48350625
+              "host_ns": 297426,
+              "device_ns": 87642.0,
+              "setup_ns": 33377273,
+              "process_ns": 43333794
             },
             {
-              "host_ns": 641527,
-              "device_ns": 176536.0,
-              "setup_ns": 35333626,
-              "process_ns": 51028350
+              "host_ns": 268840,
+              "device_ns": 71571.0,
+              "setup_ns": 30672944,
+              "process_ns": 40368400
             }
           ]
         },
         "Blood": {
-          "host_median_ns_per_step": 129112.6,
-          "device_median_ns_per_step": 36791.4,
+          "host_median_ns_per_step": 73292.4,
+          "device_median_ns_per_step": 22418.2,
           "samples": [
             {
-              "host_ns": 650124,
-              "device_ns": 189667.0,
-              "setup_ns": 33680676,
-              "process_ns": 48389634
+              "host_ns": 351112,
+              "device_ns": 85008.0,
+              "setup_ns": 31318547,
+              "process_ns": 41188587
             },
             {
-              "host_ns": 677756,
-              "device_ns": 183957.0,
-              "setup_ns": 34818129,
-              "process_ns": 49808673
+              "host_ns": 366462,
+              "device_ns": 115689.0,
+              "setup_ns": 31276364,
+              "process_ns": 41382979
             },
             {
-              "host_ns": 636759,
-              "device_ns": 186602.0,
-              "setup_ns": 34262723,
-              "process_ns": 49473328
+              "host_ns": 428224,
+              "device_ns": 112091.0,
+              "setup_ns": 30556183,
+              "process_ns": 40996068
             },
             {
-              "host_ns": 645563,
-              "device_ns": 183902.0,
-              "setup_ns": 36024557,
-              "process_ns": 51259788
+              "host_ns": 398615,
+              "device_ns": 118523.0,
+              "setup_ns": 30472019,
+              "process_ns": 40664213
             },
             {
-              "host_ns": 635638,
-              "device_ns": 175614.0,
-              "setup_ns": 34086237,
-              "process_ns": 48587162
+              "host_ns": 432933,
+              "device_ns": 121480.0,
+              "setup_ns": 32152159,
+              "process_ns": 42268725
             },
             {
-              "host_ns": 643914,
-              "device_ns": 188084.0,
-              "setup_ns": 34660803,
-              "process_ns": 49446687
+              "host_ns": 333137,
+              "device_ns": 107233.0,
+              "setup_ns": 31211936,
+              "process_ns": 41291749
             },
             {
-              "host_ns": 671492,
-              "device_ns": 180893.0,
-              "setup_ns": 34471498,
-              "process_ns": 50061482
+              "host_ns": 365390,
+              "device_ns": 101721.0,
+              "setup_ns": 31586274,
+              "process_ns": 41514348
             }
           ]
         },
         "C": {
-          "host_median_ns_per_step": 130915.4,
-          "device_median_ns_per_step": 40228.6,
+          "host_median_ns_per_step": 67555.2,
+          "device_median_ns_per_step": 18893.2,
           "samples": [
             {
-              "host_ns": 688628,
-              "device_ns": 245159.0,
-              "setup_ns": 34561743,
-              "process_ns": 49485776
+              "host_ns": 355531,
+              "device_ns": 104955.0,
+              "setup_ns": 33065610,
+              "process_ns": 43113810
             },
             {
-              "host_ns": 652297,
-              "device_ns": 190847.0,
-              "setup_ns": 34570877,
-              "process_ns": 49740540
+              "host_ns": 354088,
+              "device_ns": 94466.0,
+              "setup_ns": 34960714,
+              "process_ns": 45066669
             },
             {
-              "host_ns": 658176,
-              "device_ns": 214623.0,
-              "setup_ns": 33823270,
-              "process_ns": 49117392
+              "host_ns": 331222,
+              "device_ns": 83876.0,
+              "setup_ns": 31465317,
+              "process_ns": 41025656
             },
             {
-              "host_ns": 654577,
-              "device_ns": 201218.0,
-              "setup_ns": 35190110,
-              "process_ns": 50357139
+              "host_ns": 340702,
+              "device_ns": 102984.0,
+              "setup_ns": 31975690,
+              "process_ns": 42310577
             },
             {
-              "host_ns": 665117,
-              "device_ns": 201143.0,
-              "setup_ns": 33689840,
-              "process_ns": 48445528
+              "host_ns": 336564,
+              "device_ns": 103262.0,
+              "setup_ns": 31376221,
+              "process_ns": 41009162
             },
             {
-              "host_ns": 649128,
-              "device_ns": 191499.0,
-              "setup_ns": 35031861,
-              "process_ns": 51301372
+              "host_ns": 337776,
+              "device_ns": 83435.0,
+              "setup_ns": 30965942,
+              "process_ns": 41074282
             },
             {
-              "host_ns": 625172,
-              "device_ns": 177988.0,
-              "setup_ns": 35147185,
-              "process_ns": 50405881
+              "host_ns": 335582,
+              "device_ns": 88124.0,
+              "setup_ns": 31439325,
+              "process_ns": 41356397
             }
           ]
         }
@@ -485,434 +485,434 @@
       "checksum": "cc6ff93684b4691c",
       "languages": {
         "Uiua": {
-          "host_median_ns_per_step": 177927.2,
-          "device_median_ns_per_step": 80685.6,
+          "host_median_ns_per_step": 104528.0,
+          "device_median_ns_per_step": 44810.4,
           "samples": [
             {
-              "host_ns": 877126,
-              "device_ns": 375866.0,
-              "setup_ns": 34691499,
-              "process_ns": 72920928
+              "host_ns": 522640,
+              "device_ns": 211327.0,
+              "setup_ns": 32841247,
+              "process_ns": 51537309
             },
             {
-              "host_ns": 888689,
-              "device_ns": 391421.0,
-              "setup_ns": 35616567,
-              "process_ns": 75273943
+              "host_ns": 711312,
+              "device_ns": 284501.0,
+              "setup_ns": 34482602,
+              "process_ns": 54006605
             },
             {
-              "host_ns": 951719,
-              "device_ns": 426828.0,
-              "setup_ns": 36915214,
-              "process_ns": 77508351
+              "host_ns": 512840,
+              "device_ns": 217338.0,
+              "setup_ns": 32860846,
+              "process_ns": 51823944
             },
             {
-              "host_ns": 899676,
-              "device_ns": 411251.0,
-              "setup_ns": 36135014,
-              "process_ns": 76827295
+              "host_ns": 565484,
+              "device_ns": 224052.0,
+              "setup_ns": 32544462,
+              "process_ns": 52080931
             },
             {
-              "host_ns": 873696,
-              "device_ns": 403428.0,
-              "setup_ns": 36849550,
-              "process_ns": 77617684
+              "host_ns": 447772,
+              "device_ns": 185125.0,
+              "setup_ns": 32879513,
+              "process_ns": 51138122
             },
             {
-              "host_ns": 981173,
-              "device_ns": 444529.0,
-              "setup_ns": 36711137,
-              "process_ns": 77821723
+              "host_ns": 475778,
+              "device_ns": 239943.0,
+              "setup_ns": 33549653,
+              "process_ns": 52055359
             },
             {
-              "host_ns": 889636,
-              "device_ns": 384169.0,
-              "setup_ns": 35254605,
-              "process_ns": 74031470
+              "host_ns": 602988,
+              "device_ns": 265924.0,
+              "setup_ns": 33397794,
+              "process_ns": 52334560
             }
           ]
         },
         "Rust": {
-          "host_median_ns_per_step": 174975.6,
-          "device_median_ns_per_step": 81924.2,
+          "host_median_ns_per_step": 94800.8,
+          "device_median_ns_per_step": 47130.8,
           "samples": [
             {
-              "host_ns": 830011,
-              "device_ns": 378938.0,
-              "setup_ns": 34414141,
-              "process_ns": 50297629
+              "host_ns": 609672,
+              "device_ns": 301593.0,
+              "setup_ns": 31421850,
+              "process_ns": 42366898
             },
             {
-              "host_ns": 841958,
-              "device_ns": 381385.0,
-              "setup_ns": 33776300,
-              "process_ns": 49353327
+              "host_ns": 424216,
+              "device_ns": 206737.0,
+              "setup_ns": 31611835,
+              "process_ns": 41697739
             },
             {
-              "host_ns": 923742,
-              "device_ns": 424229.0,
-              "setup_ns": 34423575,
-              "process_ns": 50484030
+              "host_ns": 497780,
+              "device_ns": 224233.0,
+              "setup_ns": 37572219,
+              "process_ns": 48520274
             },
             {
-              "host_ns": 914919,
-              "device_ns": 416097.0,
-              "setup_ns": 36000671,
-              "process_ns": 52001106
+              "host_ns": 474004,
+              "device_ns": 241375.0,
+              "setup_ns": 31404475,
+              "process_ns": 42097538
             },
             {
-              "host_ns": 853406,
-              "device_ns": 409621.0,
-              "setup_ns": 35312254,
-              "process_ns": 51495485
+              "host_ns": 464416,
+              "device_ns": 235654.0,
+              "setup_ns": 31925873,
+              "process_ns": 42035515
             },
             {
-              "host_ns": 874878,
-              "device_ns": 417270.0,
-              "setup_ns": 35724041,
-              "process_ns": 51569535
+              "host_ns": 649340,
+              "device_ns": 298187.0,
+              "setup_ns": 32023015,
+              "process_ns": 43156012
             },
             {
-              "host_ns": 878869,
-              "device_ns": 389106.0,
-              "setup_ns": 34846696,
-              "process_ns": 50307683
+              "host_ns": 404597,
+              "device_ns": 209993.0,
+              "setup_ns": 32202126,
+              "process_ns": 42588185
             }
           ]
         },
         "Python": {
-          "host_median_ns_per_step": 175344.4,
-          "device_median_ns_per_step": 81141.0,
+          "host_median_ns_per_step": 104578.2,
+          "device_median_ns_per_step": 45924.8,
           "samples": [
             {
-              "host_ns": 821347,
-              "device_ns": 378076.0,
-              "setup_ns": 34585128,
-              "process_ns": 64983398
+              "host_ns": 406211,
+              "device_ns": 189103.0,
+              "setup_ns": 31339819,
+              "process_ns": 55836441
             },
             {
-              "host_ns": 883902,
-              "device_ns": 382156.0,
-              "setup_ns": 34130494,
-              "process_ns": 63706253
+              "host_ns": 454246,
+              "device_ns": 189653.0,
+              "setup_ns": 33208019,
+              "process_ns": 58549127
             },
             {
-              "host_ns": 874943,
-              "device_ns": 405705.0,
-              "setup_ns": 36371530,
-              "process_ns": 68313907
+              "host_ns": 524864,
+              "device_ns": 229624.0,
+              "setup_ns": 32926906,
+              "process_ns": 57633413
             },
             {
-              "host_ns": 939466,
-              "device_ns": 411810.0,
-              "setup_ns": 36696910,
-              "process_ns": 69456088
+              "host_ns": 599151,
+              "device_ns": 284429.0,
+              "setup_ns": 31159253,
+              "process_ns": 56068067
             },
             {
-              "host_ns": 876722,
-              "device_ns": 407614.0,
-              "setup_ns": 37009322,
-              "process_ns": 69607175
+              "host_ns": 522891,
+              "device_ns": 232628.0,
+              "setup_ns": 32212670,
+              "process_ns": 56067687
             },
             {
-              "host_ns": 874703,
-              "device_ns": 402027.0,
-              "setup_ns": 35313757,
-              "process_ns": 66071998
+              "host_ns": 459616,
+              "device_ns": 216544.0,
+              "setup_ns": 31296904,
+              "process_ns": 55551820
             },
             {
-              "host_ns": 930021,
-              "device_ns": 411338.0,
-              "setup_ns": 35287207,
-              "process_ns": 66144798
+              "host_ns": 558812,
+              "device_ns": 231938.0,
+              "setup_ns": 32175946,
+              "process_ns": 56978361
             }
           ]
         },
         "Ruby": {
-          "host_median_ns_per_step": 186107.6,
-          "device_median_ns_per_step": 82634.6,
+          "host_median_ns_per_step": 109570.0,
+          "device_median_ns_per_step": 46235.0,
           "samples": [
             {
-              "host_ns": 860611,
-              "device_ns": 410958.0,
-              "setup_ns": 35419656,
-              "process_ns": 87564204
+              "host_ns": 511588,
+              "device_ns": 249501.0,
+              "setup_ns": 31918689,
+              "process_ns": 77667362
             },
             {
-              "host_ns": 889356,
-              "device_ns": 390699.0,
-              "setup_ns": 36539543,
-              "process_ns": 90814781
+              "host_ns": 553791,
+              "device_ns": 273579.0,
+              "setup_ns": 36159577,
+              "process_ns": 87282168
             },
             {
-              "host_ns": 930982,
-              "device_ns": 413173.0,
-              "setup_ns": 37074790,
-              "process_ns": 93353937
+              "host_ns": 364038,
+              "device_ns": 182188.0,
+              "setup_ns": 33300452,
+              "process_ns": 78391347
             },
             {
-              "host_ns": 941845,
-              "device_ns": 413703.0,
-              "setup_ns": 36018869,
-              "process_ns": 89685689
+              "host_ns": 547850,
+              "device_ns": 277426.0,
+              "setup_ns": 31873409,
+              "process_ns": 77867486
             },
             {
-              "host_ns": 971709,
-              "device_ns": 403109.0,
-              "setup_ns": 37234221,
-              "process_ns": 92688784
+              "host_ns": 588119,
+              "device_ns": 231175.0,
+              "setup_ns": 32095637,
+              "process_ns": 77982312
             },
             {
-              "host_ns": 922160,
-              "device_ns": 422645.0,
-              "setup_ns": 36721849,
-              "process_ns": 91131668
+              "host_ns": 555334,
+              "device_ns": 217670.0,
+              "setup_ns": 33343426,
+              "process_ns": 81212628
             },
             {
-              "host_ns": 930538,
-              "device_ns": 428500.0,
-              "setup_ns": 34664641,
-              "process_ns": 87137663
+              "host_ns": 446961,
+              "device_ns": 202269.0,
+              "setup_ns": 32826047,
+              "process_ns": 83419878
             }
           ]
         },
         "Common Lisp": {
-          "host_median_ns_per_step": 175555.4,
-          "device_median_ns_per_step": 83494.0,
+          "host_median_ns_per_step": 96622.4,
+          "device_median_ns_per_step": 44255.4,
           "samples": [
             {
-              "host_ns": 837918,
-              "device_ns": 389747.0,
-              "setup_ns": 40301812,
-              "process_ns": 70862646
+              "host_ns": 502390,
+              "device_ns": 234750.0,
+              "setup_ns": 31553058,
+              "process_ns": 50534052
             },
             {
-              "host_ns": 906010,
-              "device_ns": 423723.0,
-              "setup_ns": 42416028,
-              "process_ns": 71277451
+              "host_ns": 483112,
+              "device_ns": 221277.0,
+              "setup_ns": 32510235,
+              "process_ns": 51444005
             },
             {
-              "host_ns": 1021268,
-              "device_ns": 447018.0,
-              "setup_ns": 42949122,
-              "process_ns": 72729189
+              "host_ns": 504273,
+              "device_ns": 222950.0,
+              "setup_ns": 32652996,
+              "process_ns": 50720521
             },
             {
-              "host_ns": 871964,
-              "device_ns": 413168.0,
-              "setup_ns": 45121435,
-              "process_ns": 75246983
+              "host_ns": 531738,
+              "device_ns": 259501.0,
+              "setup_ns": 32465115,
+              "process_ns": 50543441
             },
             {
-              "host_ns": 877777,
-              "device_ns": 417470.0,
-              "setup_ns": 43941197,
-              "process_ns": 73989569
+              "host_ns": 417362,
+              "device_ns": 185274.0,
+              "setup_ns": 31804003,
+              "process_ns": 50652818
             },
             {
-              "host_ns": 965455,
-              "device_ns": 470529.0,
-              "setup_ns": 44029610,
-              "process_ns": 73716116
+              "host_ns": 407103,
+              "device_ns": 191778.0,
+              "setup_ns": 31740328,
+              "process_ns": 49526235
             },
             {
-              "host_ns": 863020,
-              "device_ns": 404434.0,
-              "setup_ns": 42465963,
-              "process_ns": 73678739
+              "host_ns": 421901,
+              "device_ns": 201248.0,
+              "setup_ns": 32389467,
+              "process_ns": 51025099
             }
           ]
         },
         "V": {
-          "host_median_ns_per_step": 173885.0,
-          "device_median_ns_per_step": 80292.8,
+          "host_median_ns_per_step": 93390.0,
+          "device_median_ns_per_step": 46880.4,
           "samples": [
             {
-              "host_ns": 861693,
-              "device_ns": 429848.0,
-              "setup_ns": 33786825,
-              "process_ns": 49497543
+              "host_ns": 461219,
+              "device_ns": 193530.0,
+              "setup_ns": 32334557,
+              "process_ns": 43279337
             },
             {
-              "host_ns": 881282,
-              "device_ns": 386632.0,
-              "setup_ns": 35160105,
-              "process_ns": 50997334
+              "host_ns": 466950,
+              "device_ns": 230853.0,
+              "setup_ns": 31590022,
+              "process_ns": 41867524
             },
             {
-              "host_ns": 857928,
-              "device_ns": 398011.0,
-              "setup_ns": 36363358,
-              "process_ns": 52677775
+              "host_ns": 426711,
+              "device_ns": 210474.0,
+              "setup_ns": 31976823,
+              "process_ns": 42314375
             },
             {
-              "host_ns": 832875,
-              "device_ns": 386322.0,
-              "setup_ns": 35681751,
-              "process_ns": 51801024
+              "host_ns": 556787,
+              "device_ns": 257808.0,
+              "setup_ns": 33514052,
+              "process_ns": 43762278
             },
             {
-              "host_ns": 880447,
-              "device_ns": 417891.0,
-              "setup_ns": 36960047,
-              "process_ns": 53808869
+              "host_ns": 526998,
+              "device_ns": 245284.0,
+              "setup_ns": 31356330,
+              "process_ns": 41876951
             },
             {
-              "host_ns": 933227,
-              "device_ns": 436889.0,
-              "setup_ns": 34864740,
-              "process_ns": 50582738
+              "host_ns": 545255,
+              "device_ns": 270152.0,
+              "setup_ns": 34469054,
+              "process_ns": 44739964
             },
             {
-              "host_ns": 869425,
-              "device_ns": 401464.0,
-              "setup_ns": 34701433,
-              "process_ns": 50948460
+              "host_ns": 445278,
+              "device_ns": 234402.0,
+              "setup_ns": 32004838,
+              "process_ns": 42242703
             }
           ]
         },
         "x86-64 Assembly": {
-          "host_median_ns_per_step": 176071.2,
-          "device_median_ns_per_step": 82026.2,
+          "host_median_ns_per_step": 93191.6,
+          "device_median_ns_per_step": 43519.6,
           "samples": [
             {
-              "host_ns": 872966,
-              "device_ns": 384520.0,
-              "setup_ns": 34125937,
-              "process_ns": 49187897
+              "host_ns": 459756,
+              "device_ns": 231805.0,
+              "setup_ns": 34709789,
+              "process_ns": 44837156
             },
             {
-              "host_ns": 868173,
-              "device_ns": 410131.0,
-              "setup_ns": 34397376,
-              "process_ns": 50608868
+              "host_ns": 530115,
+              "device_ns": 245204.0,
+              "setup_ns": 31566435,
+              "process_ns": 41508677
             },
             {
-              "host_ns": 880356,
-              "device_ns": 414904.0,
-              "setup_ns": 36413474,
-              "process_ns": 52652468
+              "host_ns": 397503,
+              "device_ns": 214564.0,
+              "setup_ns": 31258377,
+              "process_ns": 41424381
             },
             {
-              "host_ns": 890051,
-              "device_ns": 414004.0,
-              "setup_ns": 36220714,
-              "process_ns": 52737817
+              "host_ns": 466469,
+              "device_ns": 204893.0,
+              "setup_ns": 31293237,
+              "process_ns": 40800090
             },
             {
-              "host_ns": 911017,
-              "device_ns": 434055.0,
-              "setup_ns": 37962948,
-              "process_ns": 54968537
+              "host_ns": 405940,
+              "device_ns": 212249.0,
+              "setup_ns": 35164045,
+              "process_ns": 45079895
             },
             {
-              "host_ns": 924863,
-              "device_ns": 405651.0,
-              "setup_ns": 35358333,
-              "process_ns": 50686175
+              "host_ns": 465958,
+              "device_ns": 217598.0,
+              "setup_ns": 31815928,
+              "process_ns": 41570849
             },
             {
-              "host_ns": 862128,
-              "device_ns": 394914.0,
-              "setup_ns": 36141304,
-              "process_ns": 52226045
+              "host_ns": 497109,
+              "device_ns": 250234.0,
+              "setup_ns": 31356912,
+              "process_ns": 41364963
             }
           ]
         },
         "Blood": {
-          "host_median_ns_per_step": 172656.2,
-          "device_median_ns_per_step": 78650.4,
+          "host_median_ns_per_step": 107934.8,
+          "device_median_ns_per_step": 51118.4,
           "samples": [
             {
-              "host_ns": 822078,
-              "device_ns": 390127.0,
-              "setup_ns": 34088350,
-              "process_ns": 49814131
+              "host_ns": 519955,
+              "device_ns": 261836.0,
+              "setup_ns": 30829962,
+              "process_ns": 41149620
             },
             {
-              "host_ns": 896135,
-              "device_ns": 410890.0,
-              "setup_ns": 33765293,
-              "process_ns": 49454359
+              "host_ns": 545275,
+              "device_ns": 250703.0,
+              "setup_ns": 29563348,
+              "process_ns": 40054551
             },
             {
-              "host_ns": 888319,
-              "device_ns": 430192.0,
-              "setup_ns": 35981052,
-              "process_ns": 52189610
+              "host_ns": 560634,
+              "device_ns": 289981.0,
+              "setup_ns": 31570002,
+              "process_ns": 41945919
             },
             {
-              "host_ns": 889801,
-              "device_ns": 399623.0,
-              "setup_ns": 35345264,
-              "process_ns": 51526090
+              "host_ns": 558441,
+              "device_ns": 277969.0,
+              "setup_ns": 31528179,
+              "process_ns": 41494911
             },
             {
-              "host_ns": 841637,
-              "device_ns": 393252.0,
-              "setup_ns": 35447058,
-              "process_ns": 51643088
+              "host_ns": 410780,
+              "device_ns": 218751.0,
+              "setup_ns": 32052171,
+              "process_ns": 41957702
             },
             {
-              "host_ns": 851147,
-              "device_ns": 389036.0,
-              "setup_ns": 34735265,
-              "process_ns": 50358200
+              "host_ns": 482200,
+              "device_ns": 255592.0,
+              "setup_ns": 30685088,
+              "process_ns": 40575559
             },
             {
-              "host_ns": 863281,
-              "device_ns": 387303.0,
-              "setup_ns": 34288231,
-              "process_ns": 49785778
+              "host_ns": 539674,
+              "device_ns": 237699.0,
+              "setup_ns": 29787279,
+              "process_ns": 40192903
             }
           ]
         },
         "C": {
-          "host_median_ns_per_step": 176021.4,
-          "device_median_ns_per_step": 80219.0,
+          "host_median_ns_per_step": 100415.8,
+          "device_median_ns_per_step": 46597.4,
           "samples": [
             {
-              "host_ns": 811027,
-              "device_ns": 376096.0,
-              "setup_ns": 34915266,
-              "process_ns": 50907518
+              "host_ns": 502079,
+              "device_ns": 253701.0,
+              "setup_ns": 34069547,
+              "process_ns": 44360237
             },
             {
-              "host_ns": 924163,
-              "device_ns": 415086.0,
-              "setup_ns": 35019673,
-              "process_ns": 50487496
+              "host_ns": 384077,
+              "device_ns": 193452.0,
+              "setup_ns": 30787611,
+              "process_ns": 41571742
             },
             {
-              "host_ns": 923091,
-              "device_ns": 440868.0,
-              "setup_ns": 36590901,
-              "process_ns": 53117618
+              "host_ns": 524373,
+              "device_ns": 232987.0,
+              "setup_ns": 31621182,
+              "process_ns": 42348952
             },
             {
-              "host_ns": 886856,
-              "device_ns": 420996.0,
-              "setup_ns": 36284159,
-              "process_ns": 52231993
+              "host_ns": 498663,
+              "device_ns": 232208.0,
+              "setup_ns": 34164274,
+              "process_ns": 44462006
             },
             {
-              "host_ns": 862179,
-              "device_ns": 399267.0,
-              "setup_ns": 36681277,
-              "process_ns": 53301305
+              "host_ns": 580814,
+              "device_ns": 261335.0,
+              "setup_ns": 33549702,
+              "process_ns": 44613194
             },
             {
-              "host_ns": 867206,
-              "device_ns": 401095.0,
-              "setup_ns": 34575824,
-              "process_ns": 50260253
+              "host_ns": 508151,
+              "device_ns": 251224.0,
+              "setup_ns": 32118333,
+              "process_ns": 42111095
             },
             {
-              "host_ns": 880107,
-              "device_ns": 385842.0,
-              "setup_ns": 34093280,
-              "process_ns": 49472282
+              "host_ns": 342755,
+              "device_ns": 179774.0,
+              "setup_ns": 31899541,
+              "process_ns": 41573794
             }
           ]
         }
@@ -924,434 +924,434 @@
       "checksum": "2413613c5c4fef34",
       "languages": {
         "Uiua": {
-          "host_median_ns_per_step": 846060.4,
-          "device_median_ns_per_step": 741222.2,
+          "host_median_ns_per_step": 492734.8,
+          "device_median_ns_per_step": 421853.0,
           "samples": [
             {
-              "host_ns": 4230302,
-              "device_ns": 3727116.0,
-              "setup_ns": 35961155,
-              "process_ns": 81856253
+              "host_ns": 2463674,
+              "device_ns": 2106069.0,
+              "setup_ns": 33631324,
+              "process_ns": 56154808
             },
             {
-              "host_ns": 4314618,
-              "device_ns": 3792811.0,
-              "setup_ns": 36544444,
-              "process_ns": 81588790
+              "host_ns": 2244232,
+              "device_ns": 2031393.0,
+              "setup_ns": 33581535,
+              "process_ns": 56169737
             },
             {
-              "host_ns": 4044421,
-              "device_ns": 3521796.0,
-              "setup_ns": 35884430,
-              "process_ns": 80515411
+              "host_ns": 2627207,
+              "device_ns": 2278179.0,
+              "setup_ns": 32607525,
+              "process_ns": 55642348
             },
             {
-              "host_ns": 4544409,
-              "device_ns": 4033529.0,
-              "setup_ns": 36197552,
-              "process_ns": 81242178
+              "host_ns": 2494636,
+              "device_ns": 2109265.0,
+              "setup_ns": 32765988,
+              "process_ns": 58557853
             },
             {
-              "host_ns": 4255693,
-              "device_ns": 3706111.0,
-              "setup_ns": 37402127,
-              "process_ns": 83098453
+              "host_ns": 2433756,
+              "device_ns": 2109837.0,
+              "setup_ns": 33949380,
+              "process_ns": 56765421
             },
             {
-              "host_ns": 4001391,
-              "device_ns": 3546996.0,
-              "setup_ns": 36415165,
-              "process_ns": 81671674
+              "host_ns": 2571147,
+              "device_ns": 2159195.0,
+              "setup_ns": 35459245,
+              "process_ns": 58619445
             },
             {
-              "host_ns": 3989227,
-              "device_ns": 3503961.0,
-              "setup_ns": 36317883,
-              "process_ns": 81144590
+              "host_ns": 2218011,
+              "device_ns": 2021875.0,
+              "setup_ns": 33114254,
+              "process_ns": 55334801
             }
           ]
         },
         "Rust": {
-          "host_median_ns_per_step": 822316.4,
-          "device_median_ns_per_step": 726728.0,
+          "host_median_ns_per_step": 450057.0,
+          "device_median_ns_per_step": 408717.4,
           "samples": [
             {
-              "host_ns": 3992527,
-              "device_ns": 3531246.0,
-              "setup_ns": 36484415,
-              "process_ns": 58489624
+              "host_ns": 2196619,
+              "device_ns": 2014860.0,
+              "setup_ns": 33097803,
+              "process_ns": 47214632
             },
             {
-              "host_ns": 4111582,
-              "device_ns": 3629512.0,
-              "setup_ns": 35521733,
-              "process_ns": 57018177
+              "host_ns": 2232108,
+              "device_ns": 2019338.0,
+              "setup_ns": 32578259,
+              "process_ns": 47058142
             },
             {
-              "host_ns": 4015712,
-              "device_ns": 3523530.0,
-              "setup_ns": 35173098,
-              "process_ns": 57026940
+              "host_ns": 2267248,
+              "device_ns": 2043587.0,
+              "setup_ns": 31832459,
+              "process_ns": 46539439
             },
             {
-              "host_ns": 4250241,
-              "device_ns": 3776517.0,
-              "setup_ns": 35892012,
-              "process_ns": 57875589
+              "host_ns": 2446742,
+              "device_ns": 2151059.0,
+              "setup_ns": 32484693,
+              "process_ns": 47243607
             },
             {
-              "host_ns": 4180701,
-              "device_ns": 3699406.0,
-              "setup_ns": 35747844,
-              "process_ns": 57665343
+              "host_ns": 2250285,
+              "device_ns": 2040591.0,
+              "setup_ns": 32216515,
+              "process_ns": 46912836
             },
             {
-              "host_ns": 4176629,
-              "device_ns": 3662471.0,
-              "setup_ns": 35786793,
-              "process_ns": 58075700
+              "host_ns": 2592277,
+              "device_ns": 2248080.0,
+              "setup_ns": 31782751,
+              "process_ns": 46643244
             },
             {
-              "host_ns": 4083630,
-              "device_ns": 3633640.0,
-              "setup_ns": 35408332,
-              "process_ns": 57160782
+              "host_ns": 2234874,
+              "device_ns": 2044028.0,
+              "setup_ns": 32794956,
+              "process_ns": 46978035
             }
           ]
         },
         "Python": {
-          "host_median_ns_per_step": 846832.4,
-          "device_median_ns_per_step": 756175.4,
+          "host_median_ns_per_step": 497937.2,
+          "device_median_ns_per_step": 429636.8,
           "samples": [
             {
-              "host_ns": 4132122,
-              "device_ns": 3655110.0,
-              "setup_ns": 35757808,
-              "process_ns": 72619290
+              "host_ns": 2266546,
+              "device_ns": 2046152.0,
+              "setup_ns": 32929540,
+              "process_ns": 61562073
             },
             {
-              "host_ns": 4234162,
-              "device_ns": 3780877.0,
-              "setup_ns": 35665139,
-              "process_ns": 72415292
+              "host_ns": 2447743,
+              "device_ns": 2148184.0,
+              "setup_ns": 32911746,
+              "process_ns": 62546373
             },
             {
-              "host_ns": 4279880,
-              "device_ns": 3805095.0,
-              "setup_ns": 35265657,
-              "process_ns": 72081429
+              "host_ns": 2489686,
+              "device_ns": 2174255.0,
+              "setup_ns": 32044568,
+              "process_ns": 62443631
             },
             {
-              "host_ns": 4110626,
-              "device_ns": 3654129.0,
-              "setup_ns": 35658770,
-              "process_ns": 72975257
+              "host_ns": 2521860,
+              "device_ns": 2149217.0,
+              "setup_ns": 36160186,
+              "process_ns": 65011470
             },
             {
-              "host_ns": 4324327,
-              "device_ns": 3823492.0,
-              "setup_ns": 35768726,
-              "process_ns": 72942718
+              "host_ns": 2512391,
+              "device_ns": 2145819.0,
+              "setup_ns": 34182860,
+              "process_ns": 63364605
             },
             {
-              "host_ns": 4327733,
-              "device_ns": 3820148.0,
-              "setup_ns": 37196557,
-              "process_ns": 75164527
+              "host_ns": 2786310,
+              "device_ns": 2428454.0,
+              "setup_ns": 32651603,
+              "process_ns": 62245770
             },
             {
-              "host_ns": 3818864,
-              "device_ns": 3337040.0,
-              "setup_ns": 36002718,
-              "process_ns": 73216371
+              "host_ns": 2376593,
+              "device_ns": 2105809.0,
+              "setup_ns": 33067142,
+              "process_ns": 62109081
             }
           ]
         },
         "Ruby": {
-          "host_median_ns_per_step": 838027.0,
-          "device_median_ns_per_step": 736022.8,
+          "host_median_ns_per_step": 486570.8,
+          "device_median_ns_per_step": 423035.8,
           "samples": [
             {
-              "host_ns": 4163134,
-              "device_ns": 3642620.0,
-              "setup_ns": 35760904,
-              "process_ns": 93617669
+              "host_ns": 2640152,
+              "device_ns": 2214083.0,
+              "setup_ns": 33914902,
+              "process_ns": 84577016
             },
             {
-              "host_ns": 4341659,
-              "device_ns": 3788942.0,
-              "setup_ns": 37021854,
-              "process_ns": 96155684
+              "host_ns": 2515207,
+              "device_ns": 2129548.0,
+              "setup_ns": 35460036,
+              "process_ns": 87771722
             },
             {
-              "host_ns": 4190135,
-              "device_ns": 3709444.0,
-              "setup_ns": 36933411,
-              "process_ns": 95522950
+              "host_ns": 2432854,
+              "device_ns": 2093515.0,
+              "setup_ns": 33851648,
+              "process_ns": 84795336
             },
             {
-              "host_ns": 4087580,
-              "device_ns": 3606976.0,
-              "setup_ns": 36265805,
-              "process_ns": 95366435
+              "host_ns": 2251447,
+              "device_ns": 2024820.0,
+              "setup_ns": 32442320,
+              "process_ns": 82645390
             },
             {
-              "host_ns": 4300917,
-              "device_ns": 3784864.0,
-              "setup_ns": 37142947,
-              "process_ns": 97408202
+              "host_ns": 2349560,
+              "device_ns": 2115179.0,
+              "setup_ns": 33390909,
+              "process_ns": 83731961
             },
             {
-              "host_ns": 4155163,
-              "device_ns": 3673447.0,
-              "setup_ns": 37370109,
-              "process_ns": 97564246
+              "host_ns": 2560687,
+              "device_ns": 2155549.0,
+              "setup_ns": 33091459,
+              "process_ns": 85195415
             },
             {
-              "host_ns": 4237000,
-              "device_ns": 3680114.0,
-              "setup_ns": 37217850,
-              "process_ns": 96837692
+              "host_ns": 2289793,
+              "device_ns": 2035040.0,
+              "setup_ns": 34001944,
+              "process_ns": 85732123
             }
           ]
         },
         "Common Lisp": {
-          "host_median_ns_per_step": 820389.6,
-          "device_median_ns_per_step": 725927.4,
+          "host_median_ns_per_step": 482122.2,
+          "device_median_ns_per_step": 421336.2,
           "samples": [
             {
-              "host_ns": 4149959,
-              "device_ns": 3720603.0,
-              "setup_ns": 41282776,
-              "process_ns": 77490903
+              "host_ns": 2611716,
+              "device_ns": 2271927.0,
+              "setup_ns": 33652766,
+              "process_ns": 57246088
             },
             {
-              "host_ns": 4064606,
-              "device_ns": 3600197.0,
-              "setup_ns": 42559731,
-              "process_ns": 77910275
+              "host_ns": 2485198,
+              "device_ns": 2147860.0,
+              "setup_ns": 32804414,
+              "process_ns": 55595075
             },
             {
-              "host_ns": 4101948,
-              "device_ns": 3609005.0,
-              "setup_ns": 44291249,
-              "process_ns": 81296358
+              "host_ns": 2410611,
+              "device_ns": 2106681.0,
+              "setup_ns": 35464336,
+              "process_ns": 58074642
             },
             {
-              "host_ns": 4187682,
-              "device_ns": 3690007.0,
-              "setup_ns": 43935174,
-              "process_ns": 82009673
+              "host_ns": 2348970,
+              "device_ns": 2038857.0,
+              "setup_ns": 33857198,
+              "process_ns": 56026816
             },
             {
-              "host_ns": 4020509,
-              "device_ns": 3534848.0,
-              "setup_ns": 40794350,
-              "process_ns": 79400973
+              "host_ns": 2349561,
+              "device_ns": 2094869.0,
+              "setup_ns": 31594680,
+              "process_ns": 54294262
             },
             {
-              "host_ns": 4182564,
-              "device_ns": 3706371.0,
-              "setup_ns": 42748004,
-              "process_ns": 77146934
+              "host_ns": 2394399,
+              "device_ns": 2074820.0,
+              "setup_ns": 35363547,
+              "process_ns": 58187343
             },
             {
-              "host_ns": 4089423,
-              "device_ns": 3629637.0,
-              "setup_ns": 43822343,
-              "process_ns": 78357238
+              "host_ns": 2537100,
+              "device_ns": 2255353.0,
+              "setup_ns": 32123482,
+              "process_ns": 55035351
             }
           ]
         },
         "V": {
-          "host_median_ns_per_step": 820384.4,
-          "device_median_ns_per_step": 730652.2,
+          "host_median_ns_per_step": 500728.6,
+          "device_median_ns_per_step": 429881.0,
           "samples": [
             {
-              "host_ns": 4066408,
-              "device_ns": 3569871.0,
-              "setup_ns": 35594153,
-              "process_ns": 56912287
+              "host_ns": 2466681,
+              "device_ns": 2147082.0,
+              "setup_ns": 33315291,
+              "process_ns": 48988005
             },
             {
-              "host_ns": 4101922,
-              "device_ns": 3653261.0,
-              "setup_ns": 35866092,
-              "process_ns": 57137116
+              "host_ns": 2526830,
+              "device_ns": 2253602.0,
+              "setup_ns": 31379987,
+              "process_ns": 46132679
             },
             {
-              "host_ns": 4296801,
-              "device_ns": 3814289.0,
-              "setup_ns": 35953433,
-              "process_ns": 58151625
+              "host_ns": 2471791,
+              "device_ns": 2151991.0,
+              "setup_ns": 32189071,
+              "process_ns": 47190923
             },
             {
-              "host_ns": 4151963,
-              "device_ns": 3681388.0,
-              "setup_ns": 36119805,
-              "process_ns": 57568876
+              "host_ns": 2503643,
+              "device_ns": 2140960.0,
+              "setup_ns": 32649238,
+              "process_ns": 47444733
             },
             {
-              "host_ns": 4312414,
-              "device_ns": 3815042.0,
-              "setup_ns": 35579820,
-              "process_ns": 57560563
+              "host_ns": 2329571,
+              "device_ns": 2086121.0,
+              "setup_ns": 33150767,
+              "process_ns": 47674867
             },
             {
-              "host_ns": 4063029,
-              "device_ns": 3585784.0,
-              "setup_ns": 35731750,
-              "process_ns": 57572223
+              "host_ns": 2936337,
+              "device_ns": 2571298.0,
+              "setup_ns": 32111067,
+              "process_ns": 47323064
             },
             {
-              "host_ns": 4048602,
-              "device_ns": 3581849.0,
-              "setup_ns": 35783277,
-              "process_ns": 57323155
+              "host_ns": 2507882,
+              "device_ns": 2149405.0,
+              "setup_ns": 31809723,
+              "process_ns": 47040336
             }
           ]
         },
         "x86-64 Assembly": {
-          "host_median_ns_per_step": 833135.6,
-          "device_median_ns_per_step": 734593.0,
+          "host_median_ns_per_step": 483396.6,
+          "device_median_ns_per_step": 425019.4,
           "samples": [
             {
-              "host_ns": 4225278,
-              "device_ns": 3736786.0,
-              "setup_ns": 35688695,
-              "process_ns": 56950885
+              "host_ns": 2692206,
+              "device_ns": 2369280.0,
+              "setup_ns": 33936806,
+              "process_ns": 48744176
             },
             {
-              "host_ns": 4038607,
-              "device_ns": 3594672.0,
-              "setup_ns": 33881220,
-              "process_ns": 54483417
+              "host_ns": 2605725,
+              "device_ns": 2402153.0,
+              "setup_ns": 31807369,
+              "process_ns": 46369736
             },
             {
-              "host_ns": 4305519,
-              "device_ns": 3795240.0,
-              "setup_ns": 35307350,
-              "process_ns": 57258900
+              "host_ns": 2416322,
+              "device_ns": 2114627.0,
+              "setup_ns": 33160175,
+              "process_ns": 48517889
             },
             {
-              "host_ns": 4090696,
-              "device_ns": 3601983.0,
-              "setup_ns": 35338717,
-              "process_ns": 56657223
+              "host_ns": 2416983,
+              "device_ns": 2121201.0,
+              "setup_ns": 34347806,
+              "process_ns": 49569481
             },
             {
-              "host_ns": 4112388,
-              "device_ns": 3645693.0,
-              "setup_ns": 35222412,
-              "process_ns": 55882524
+              "host_ns": 2402394,
+              "device_ns": 2125097.0,
+              "setup_ns": 31355438,
+              "process_ns": 46037951
             },
             {
-              "host_ns": 4210094,
-              "device_ns": 3710593.0,
-              "setup_ns": 35730317,
-              "process_ns": 57379432
+              "host_ns": 2250925,
+              "device_ns": 2036272.0,
+              "setup_ns": 32704708,
+              "process_ns": 46908397
             },
             {
-              "host_ns": 4165678,
-              "device_ns": 3672965.0,
-              "setup_ns": 35967756,
-              "process_ns": 57546133
+              "host_ns": 2739768,
+              "device_ns": 2423335.0,
+              "setup_ns": 31717913,
+              "process_ns": 47379254
             }
           ]
         },
         "Blood": {
-          "host_median_ns_per_step": 855588.4,
-          "device_median_ns_per_step": 760544.6,
+          "host_median_ns_per_step": 514942.8,
+          "device_median_ns_per_step": 448962.8,
           "samples": [
             {
-              "host_ns": 4176775,
-              "device_ns": 3683657.0,
-              "setup_ns": 35061990,
-              "process_ns": 56680097
+              "host_ns": 2408186,
+              "device_ns": 2161420.0,
+              "setup_ns": 32216175,
+              "process_ns": 47147430
             },
             {
-              "host_ns": 4079238,
-              "device_ns": 3621037.0,
-              "setup_ns": 35526120,
-              "process_ns": 56660968
+              "host_ns": 2593570,
+              "device_ns": 2238792.0,
+              "setup_ns": 31561004,
+              "process_ns": 46374484
             },
             {
-              "host_ns": 4199794,
-              "device_ns": 3736792.0,
-              "setup_ns": 35449344,
-              "process_ns": 57206260
+              "host_ns": 2567510,
+              "device_ns": 2255454.0,
+              "setup_ns": 33744236,
+              "process_ns": 49067061
             },
             {
-              "host_ns": 4699097,
-              "device_ns": 4196874.0,
-              "setup_ns": 35630036,
-              "process_ns": 58534802
+              "host_ns": 2425238,
+              "device_ns": 2165918.0,
+              "setup_ns": 31736309,
+              "process_ns": 46811546
             },
             {
-              "host_ns": 4277942,
-              "device_ns": 3813466.0,
-              "setup_ns": 35997551,
-              "process_ns": 57780406
+              "host_ns": 2631055,
+              "device_ns": 2346223.0,
+              "setup_ns": 31620862,
+              "process_ns": 46358584
             },
             {
-              "host_ns": 4314197,
-              "device_ns": 3802723.0,
-              "setup_ns": 35287580,
-              "process_ns": 57440012
+              "host_ns": 2586797,
+              "device_ns": 2258081.0,
+              "setup_ns": 31513541,
+              "process_ns": 46315088
             },
             {
-              "host_ns": 4330401,
-              "device_ns": 3807920.0,
-              "setup_ns": 35287340,
-              "process_ns": 57576568
+              "host_ns": 2574714,
+              "device_ns": 2244814.0,
+              "setup_ns": 32538088,
+              "process_ns": 47455244
             }
           ]
         },
         "C": {
-          "host_median_ns_per_step": 841941.0,
-          "device_median_ns_per_step": 750036.6,
+          "host_median_ns_per_step": 465497.2,
+          "device_median_ns_per_step": 410242.6,
           "samples": [
             {
-              "host_ns": 4193850,
-              "device_ns": 3720457.0,
-              "setup_ns": 35948817,
-              "process_ns": 57898223
+              "host_ns": 2468274,
+              "device_ns": 2227239.0,
+              "setup_ns": 34229923,
+              "process_ns": 48639057
             },
             {
-              "host_ns": 4158017,
-              "device_ns": 3644462.0,
-              "setup_ns": 34484921,
-              "process_ns": 55642022
+              "host_ns": 2468334,
+              "device_ns": 2129848.0,
+              "setup_ns": 32025721,
+              "process_ns": 46899009
             },
             {
-              "host_ns": 4456822,
-              "device_ns": 3953262.0,
-              "setup_ns": 36290732,
-              "process_ns": 59047916
+              "host_ns": 2359799,
+              "device_ns": 2051213.0,
+              "setup_ns": 32172068,
+              "process_ns": 46273115
             },
             {
-              "host_ns": 4255719,
-              "device_ns": 3755134.0,
-              "setup_ns": 41039159,
-              "process_ns": 63167615
+              "host_ns": 2327486,
+              "device_ns": 2042975.0,
+              "setup_ns": 34508963,
+              "process_ns": 48803452
             },
             {
-              "host_ns": 4209705,
-              "device_ns": 3750183.0,
-              "setup_ns": 35758280,
-              "process_ns": 57129073
+              "host_ns": 2275835,
+              "device_ns": 2019298.0,
+              "setup_ns": 32493701,
+              "process_ns": 46531294
             },
             {
-              "host_ns": 4669983,
-              "device_ns": 4191898.0,
-              "setup_ns": 35940223,
-              "process_ns": 58198245
+              "host_ns": 2301755,
+              "device_ns": 2060750.0,
+              "setup_ns": 33916305,
+              "process_ns": 48196776
             },
             {
-              "host_ns": 4168353,
-              "device_ns": 3705520.0,
-              "setup_ns": 35854815,
-              "process_ns": 57004046
+              "host_ns": 2287197,
+              "device_ns": 2035452.0,
+              "setup_ns": 32561986,
+              "process_ns": 46511565
             }
           ]
         }
@@ -1363,434 +1363,434 @@
       "checksum": "6bbd080ebb3bdf35",
       "languages": {
         "Uiua": {
-          "host_median_ns_per_step": 208806.8,
-          "device_median_ns_per_step": 137402.2,
+          "host_median_ns_per_step": 125337.0,
+          "device_median_ns_per_step": 76881.4,
           "samples": [
             {
-              "host_ns": 1053672,
-              "device_ns": 699717.0,
-              "setup_ns": 35700182,
-              "process_ns": 81239311
+              "host_ns": 626685,
+              "device_ns": 396290.0,
+              "setup_ns": 31256685,
+              "process_ns": 54743296
             },
             {
-              "host_ns": 1089386,
-              "device_ns": 728650.0,
-              "setup_ns": 35597467,
-              "process_ns": 80799600
+              "host_ns": 640762,
+              "device_ns": 384407.0,
+              "setup_ns": 32435466,
+              "process_ns": 55952278
             },
             {
-              "host_ns": 1021915,
-              "device_ns": 643285.0,
-              "setup_ns": 35490591,
-              "process_ns": 80417083
+              "host_ns": 595754,
+              "device_ns": 322404.0,
+              "setup_ns": 32882137,
+              "process_ns": 56692136
             },
             {
-              "host_ns": 1044034,
-              "device_ns": 687011.0,
-              "setup_ns": 36276246,
-              "process_ns": 81549419
+              "host_ns": 570114,
+              "device_ns": 352974.0,
+              "setup_ns": 32179322,
+              "process_ns": 55750721
             },
             {
-              "host_ns": 983953,
-              "device_ns": 671472.0,
-              "setup_ns": 36157341,
-              "process_ns": 82453042
+              "host_ns": 683016,
+              "device_ns": 406962.0,
+              "setup_ns": 31615861,
+              "process_ns": 55802312
             },
             {
-              "host_ns": 956011,
-              "device_ns": 654204.0,
-              "setup_ns": 35697867,
-              "process_ns": 80656558
+              "host_ns": 679889,
+              "device_ns": 403376.0,
+              "setup_ns": 31819673,
+              "process_ns": 55332758
             },
             {
-              "host_ns": 1064598,
-              "device_ns": 689663.0,
-              "setup_ns": 35587321,
-              "process_ns": 80373062
+              "host_ns": 537600,
+              "device_ns": 371993.0,
+              "setup_ns": 32907145,
+              "process_ns": 56991756
             }
           ]
         },
         "Rust": {
-          "host_median_ns_per_step": 188960.8,
-          "device_median_ns_per_step": 131373.0,
+          "host_median_ns_per_step": 111487.6,
+          "device_median_ns_per_step": 70320.6,
           "samples": [
             {
-              "host_ns": 1008034,
-              "device_ns": 664879.0,
-              "setup_ns": 34812494,
-              "process_ns": 57146671
+              "host_ns": 520726,
+              "device_ns": 313085.0,
+              "setup_ns": 30685408,
+              "process_ns": 45645719
             },
             {
-              "host_ns": 980158,
-              "device_ns": 672415.0,
-              "setup_ns": 34298079,
-              "process_ns": 55847252
+              "host_ns": 739968,
+              "device_ns": 476117.0,
+              "setup_ns": 30877847,
+              "process_ns": 46895452
             },
             {
-              "host_ns": 939456,
-              "device_ns": 656865.0,
-              "setup_ns": 33858026,
-              "process_ns": 54532741
+              "host_ns": 529493,
+              "device_ns": 351603.0,
+              "setup_ns": 33210965,
+              "process_ns": 48350148
             },
             {
-              "host_ns": 937573,
-              "device_ns": 624720.0,
-              "setup_ns": 35006757,
-              "process_ns": 56175516
+              "host_ns": 557438,
+              "device_ns": 338587.0,
+              "setup_ns": 34717583,
+              "process_ns": 49639418
             },
             {
-              "host_ns": 984153,
-              "device_ns": 673321.0,
-              "setup_ns": 34968399,
-              "process_ns": 56998176
+              "host_ns": 554142,
+              "device_ns": 341643.0,
+              "setup_ns": 37319651,
+              "process_ns": 52927438
             },
             {
-              "host_ns": 939506,
-              "device_ns": 646462.0,
-              "setup_ns": 35886171,
-              "process_ns": 59492647
+              "host_ns": 633248,
+              "device_ns": 390711.0,
+              "setup_ns": 31684437,
+              "process_ns": 47086327
             },
             {
-              "host_ns": 944804,
-              "device_ns": 646187.0,
-              "setup_ns": 35620280,
-              "process_ns": 57049606
+              "host_ns": 644059,
+              "device_ns": 464816.0,
+              "setup_ns": 33586886,
+              "process_ns": 48499813
             }
           ]
         },
         "Python": {
-          "host_median_ns_per_step": 201640.0,
-          "device_median_ns_per_step": 137423.4,
+          "host_median_ns_per_step": 120182.8,
+          "device_median_ns_per_step": 72984.0,
           "samples": [
             {
-              "host_ns": 969946,
-              "device_ns": 665509.0,
-              "setup_ns": 35563196,
-              "process_ns": 72850689
+              "host_ns": 710801,
+              "device_ns": 458251.0,
+              "setup_ns": 32036892,
+              "process_ns": 62101747
             },
             {
-              "host_ns": 971854,
-              "device_ns": 662646.0,
-              "setup_ns": 34759595,
-              "process_ns": 72548886
+              "host_ns": 583299,
+              "device_ns": 364920.0,
+              "setup_ns": 32210523,
+              "process_ns": 60999544
             },
             {
-              "host_ns": 1008200,
-              "device_ns": 694173.0,
-              "setup_ns": 34201593,
-              "process_ns": 70125661
+              "host_ns": 600914,
+              "device_ns": 356143.0,
+              "setup_ns": 31119414,
+              "process_ns": 61021828
             },
             {
-              "host_ns": 1055450,
-              "device_ns": 698620.0,
-              "setup_ns": 35497436,
-              "process_ns": 72500672
+              "host_ns": 715439,
+              "device_ns": 464885.0,
+              "setup_ns": 31027893,
+              "process_ns": 61232904
             },
             {
-              "host_ns": 1011815,
-              "device_ns": 687117.0,
-              "setup_ns": 35125365,
-              "process_ns": 71878253
+              "host_ns": 626324,
+              "device_ns": 413054.0,
+              "setup_ns": 33913860,
+              "process_ns": 63195762
             },
             {
-              "host_ns": 981949,
-              "device_ns": 661791.0,
-              "setup_ns": 35346788,
-              "process_ns": 71906523
+              "host_ns": 523472,
+              "device_ns": 309230.0,
+              "setup_ns": 30453280,
+              "process_ns": 59406244
             },
             {
-              "host_ns": 1574814,
-              "device_ns": 1266928.0,
-              "setup_ns": 35428290,
-              "process_ns": 72601931
+              "host_ns": 522008,
+              "device_ns": 358686.0,
+              "setup_ns": 32574981,
+              "process_ns": 62097478
             }
           ]
         },
         "Ruby": {
-          "host_median_ns_per_step": 201975.2,
-          "device_median_ns_per_step": 136166.6,
+          "host_median_ns_per_step": 124681.6,
+          "device_median_ns_per_step": 73318.6,
           "samples": [
             {
-              "host_ns": 1034800,
-              "device_ns": 715838.0,
-              "setup_ns": 36163310,
-              "process_ns": 96238739
+              "host_ns": 603840,
+              "device_ns": 362965.0,
+              "setup_ns": 31765447,
+              "process_ns": 81802548
             },
             {
-              "host_ns": 926505,
-              "device_ns": 604220.0,
-              "setup_ns": 35520000,
-              "process_ns": 96259149
+              "host_ns": 678227,
+              "device_ns": 390277.0,
+              "setup_ns": 34991955,
+              "process_ns": 88376092
             },
             {
-              "host_ns": 1002635,
-              "device_ns": 672107.0,
-              "setup_ns": 36247387,
-              "process_ns": 96152138
+              "host_ns": 633939,
+              "device_ns": 366593.0,
+              "setup_ns": 34304730,
+              "process_ns": 85555283
             },
             {
-              "host_ns": 1027339,
-              "device_ns": 719310.0,
-              "setup_ns": 35911260,
-              "process_ns": 95022315
+              "host_ns": 572207,
+              "device_ns": 343518.0,
+              "setup_ns": 31697081,
+              "process_ns": 85138903
             },
             {
-              "host_ns": 1017823,
-              "device_ns": 689051.0,
-              "setup_ns": 36578576,
-              "process_ns": 99632615
+              "host_ns": 604161,
+              "device_ns": 373184.0,
+              "setup_ns": 34343967,
+              "process_ns": 87913029
             },
             {
-              "host_ns": 1009876,
-              "device_ns": 680833.0,
-              "setup_ns": 36693497,
-              "process_ns": 96972675
+              "host_ns": 623408,
+              "device_ns": 356171.0,
+              "setup_ns": 34608158,
+              "process_ns": 85685790
             },
             {
-              "host_ns": 999662,
-              "device_ns": 658376.0,
-              "setup_ns": 36251682,
-              "process_ns": 96028052
+              "host_ns": 640071,
+              "device_ns": 379850.0,
+              "setup_ns": 32022493,
+              "process_ns": 85941404
             }
           ]
         },
         "Common Lisp": {
-          "host_median_ns_per_step": 193541.8,
-          "device_median_ns_per_step": 134700.4,
+          "host_median_ns_per_step": 115148.8,
+          "device_median_ns_per_step": 72669.2,
           "samples": [
             {
-              "host_ns": 967709,
-              "device_ns": 684024.0,
-              "setup_ns": 42776227,
-              "process_ns": 77802753
+              "host_ns": 615182,
+              "device_ns": 397515.0,
+              "setup_ns": 31518199,
+              "process_ns": 55812532
             },
             {
-              "host_ns": 902951,
-              "device_ns": 639540.0,
-              "setup_ns": 42457421,
-              "process_ns": 77834350
+              "host_ns": 583460,
+              "device_ns": 363346.0,
+              "setup_ns": 32165455,
+              "process_ns": 55654011
             },
             {
-              "host_ns": 1010813,
-              "device_ns": 707413.0,
-              "setup_ns": 40724625,
-              "process_ns": 76127527
+              "host_ns": 564352,
+              "device_ns": 360441.0,
+              "setup_ns": 32618638,
+              "process_ns": 55624482
             },
             {
-              "host_ns": 1023543,
-              "device_ns": 722669.0,
-              "setup_ns": 42770048,
-              "process_ns": 78223135
+              "host_ns": 497441,
+              "device_ns": 342084.0,
+              "setup_ns": 32674427,
+              "process_ns": 55655935
             },
             {
-              "host_ns": 935194,
-              "device_ns": 663272.0,
-              "setup_ns": 44322277,
-              "process_ns": 79035289
+              "host_ns": 575744,
+              "device_ns": 374399.0,
+              "setup_ns": 33601885,
+              "process_ns": 57438677
             },
             {
-              "host_ns": 922310,
-              "device_ns": 634353.0,
-              "setup_ns": 42473923,
-              "process_ns": 77775618
+              "host_ns": 788113,
+              "device_ns": 508051.0,
+              "setup_ns": 34411770,
+              "process_ns": 58528344
             },
             {
-              "host_ns": 1012486,
-              "device_ns": 673502.0,
-              "setup_ns": 40045108,
-              "process_ns": 74512371
+              "host_ns": 404177,
+              "device_ns": 284040.0,
+              "setup_ns": 32177318,
+              "process_ns": 55159074
             }
           ]
         },
         "V": {
-          "host_median_ns_per_step": 202946.8,
-          "device_median_ns_per_step": 143457.2,
+          "host_median_ns_per_step": 118936.4,
+          "device_median_ns_per_step": 75895.6,
           "samples": [
             {
-              "host_ns": 1039021,
-              "device_ns": 746731.0,
-              "setup_ns": 34875589,
-              "process_ns": 56228917
+              "host_ns": 550575,
+              "device_ns": 330150.0,
+              "setup_ns": 31421068,
+              "process_ns": 46489421
             },
             {
-              "host_ns": 1011428,
-              "device_ns": 684598.0,
-              "setup_ns": 36572026,
-              "process_ns": 59312264
+              "host_ns": 674800,
+              "device_ns": 434125.0,
+              "setup_ns": 33590433,
+              "process_ns": 49087120
             },
             {
-              "host_ns": 1012306,
-              "device_ns": 717286.0,
-              "setup_ns": 34263466,
-              "process_ns": 55175930
+              "host_ns": 640823,
+              "device_ns": 405589.0,
+              "setup_ns": 35778345,
+              "process_ns": 51252006
             },
             {
-              "host_ns": 1081730,
-              "device_ns": 744911.0,
-              "setup_ns": 35152677,
-              "process_ns": 56352432
+              "host_ns": 642556,
+              "device_ns": 404438.0,
+              "setup_ns": 33983317,
+              "process_ns": 49433723
             },
             {
-              "host_ns": 1014734,
-              "device_ns": 708611.0,
-              "setup_ns": 34810651,
-              "process_ns": 57144848
+              "host_ns": 585754,
+              "device_ns": 376121.0,
+              "setup_ns": 30639057,
+              "process_ns": 46366028
             },
             {
-              "host_ns": 994765,
-              "device_ns": 697717.0,
-              "setup_ns": 35846141,
-              "process_ns": 57933118
+              "host_ns": 594682,
+              "device_ns": 379478.0,
+              "setup_ns": 33534052,
+              "process_ns": 48876936
             },
             {
-              "host_ns": 1550751,
-              "device_ns": 1287790.0,
-              "setup_ns": 35273488,
-              "process_ns": 57281285
+              "host_ns": 559322,
+              "device_ns": 336872.0,
+              "setup_ns": 31231303,
+              "process_ns": 46765385
             }
           ]
         },
         "x86-64 Assembly": {
-          "host_median_ns_per_step": 201443.6,
-          "device_median_ns_per_step": 137109.4,
+          "host_median_ns_per_step": 119515.6,
+          "device_median_ns_per_step": 79138.2,
           "samples": [
             {
-              "host_ns": 1079722,
-              "device_ns": 770691.0,
-              "setup_ns": 35069291,
-              "process_ns": 57230447
+              "host_ns": 569482,
+              "device_ns": 403596.0,
+              "setup_ns": 30642504,
+              "process_ns": 45658203
             },
             {
-              "host_ns": 1007218,
-              "device_ns": 702576.0,
-              "setup_ns": 35579810,
-              "process_ns": 56836673
+              "host_ns": 653678,
+              "device_ns": 428093.0,
+              "setup_ns": 30876465,
+              "process_ns": 46035466
             },
             {
-              "host_ns": 1006747,
-              "device_ns": 681823.0,
-              "setup_ns": 33951697,
-              "process_ns": 54399801
+              "host_ns": 592457,
+              "device_ns": 407052.0,
+              "setup_ns": 31610982,
+              "process_ns": 46494891
             },
             {
-              "host_ns": 1012596,
-              "device_ns": 685547.0,
-              "setup_ns": 34292179,
-              "process_ns": 55569955
+              "host_ns": 631505,
+              "device_ns": 395691.0,
+              "setup_ns": 30587264,
+              "process_ns": 45998594
             },
             {
-              "host_ns": 1042992,
-              "device_ns": 726438.0,
-              "setup_ns": 36637615,
-              "process_ns": 58495694
+              "host_ns": 597578,
+              "device_ns": 371101.0,
+              "setup_ns": 32788813,
+              "process_ns": 48484302
             },
             {
-              "host_ns": 966306,
-              "device_ns": 635697.0,
-              "setup_ns": 36499896,
-              "process_ns": 57866677
+              "host_ns": 617737,
+              "device_ns": 374155.0,
+              "setup_ns": 31452370,
+              "process_ns": 46912385
             },
             {
-              "host_ns": 904778,
-              "device_ns": 633865.0,
-              "setup_ns": 34755262,
-              "process_ns": 55253670
+              "host_ns": 505416,
+              "device_ns": 299781.0,
+              "setup_ns": 31653857,
+              "process_ns": 47039866
             }
           ]
         },
         "Blood": {
-          "host_median_ns_per_step": 201617.8,
-          "device_median_ns_per_step": 142600.2,
+          "host_median_ns_per_step": 122673.6,
+          "device_median_ns_per_step": 80727.0,
           "samples": [
             {
-              "host_ns": 1030584,
-              "device_ns": 712795.0,
-              "setup_ns": 34660625,
-              "process_ns": 55865248
+              "host_ns": 655963,
+              "device_ns": 433053.0,
+              "setup_ns": 30115986,
+              "process_ns": 45042239
             },
             {
-              "host_ns": 1003087,
-              "device_ns": 713001.0,
-              "setup_ns": 34756470,
-              "process_ns": 56659125
+              "host_ns": 578741,
+              "device_ns": 363547.0,
+              "setup_ns": 31683836,
+              "process_ns": 46684956
             },
             {
-              "host_ns": 1008089,
-              "device_ns": 724091.0,
-              "setup_ns": 33502009,
-              "process_ns": 54917121
+              "host_ns": 593730,
+              "device_ns": 365471.0,
+              "setup_ns": 30789623,
+              "process_ns": 45788148
             },
             {
-              "host_ns": 1062281,
-              "device_ns": 715143.0,
-              "setup_ns": 34527133,
-              "process_ns": 55910929
+              "host_ns": 757362,
+              "device_ns": 517049.0,
+              "setup_ns": 31597175,
+              "process_ns": 46978695
             },
             {
-              "host_ns": 1008395,
-              "device_ns": 726834.0,
-              "setup_ns": 34242495,
-              "process_ns": 55642694
+              "host_ns": 725069,
+              "device_ns": 479825.0,
+              "setup_ns": 30228527,
+              "process_ns": 45806315
             },
             {
-              "host_ns": 889761,
-              "device_ns": 609913.0,
-              "setup_ns": 34672542,
-              "process_ns": 57235737
+              "host_ns": 513131,
+              "device_ns": 366551.0,
+              "setup_ns": 31228969,
+              "process_ns": 46742990
             },
             {
-              "host_ns": 976562,
-              "device_ns": 665141.0,
-              "setup_ns": 34235213,
-              "process_ns": 55478008
+              "host_ns": 613368,
+              "device_ns": 403635.0,
+              "setup_ns": 31126797,
+              "process_ns": 46653985
             }
           ]
         },
         "C": {
-          "host_median_ns_per_step": 196921.8,
-          "device_median_ns_per_step": 133805.8,
+          "host_median_ns_per_step": 107734.2,
+          "device_median_ns_per_step": 68258.6,
           "samples": [
             {
-              "host_ns": 980973,
-              "device_ns": 669029.0,
-              "setup_ns": 34758964,
-              "process_ns": 56574790
+              "host_ns": 533341,
+              "device_ns": 320089.0,
+              "setup_ns": 31750607,
+              "process_ns": 56334131
             },
             {
-              "host_ns": 984609,
-              "device_ns": 662844.0,
-              "setup_ns": 34425421,
-              "process_ns": 55758828
+              "host_ns": 538671,
+              "device_ns": 341293.0,
+              "setup_ns": 29924378,
+              "process_ns": 45031488
             },
             {
-              "host_ns": 952485,
-              "device_ns": 666209.0,
-              "setup_ns": 35332649,
-              "process_ns": 57024267
+              "host_ns": 680180,
+              "device_ns": 446128.0,
+              "setup_ns": 31453320,
+              "process_ns": 46772780
             },
             {
-              "host_ns": 1028675,
-              "device_ns": 702535.0,
-              "setup_ns": 34590119,
-              "process_ns": 55329531
+              "host_ns": 590714,
+              "device_ns": 357885.0,
+              "setup_ns": 31574831,
+              "process_ns": 46497467
             },
             {
-              "host_ns": 1046487,
-              "device_ns": 717859.0,
-              "setup_ns": 35854916,
-              "process_ns": 57437709
+              "host_ns": 522440,
+              "device_ns": 321012.0,
+              "setup_ns": 31507157,
+              "process_ns": 46652412
             },
             {
-              "host_ns": 956040,
-              "device_ns": 650242.0,
-              "setup_ns": 36733988,
-              "process_ns": 59714082
+              "host_ns": 519544,
+              "device_ns": 308558.0,
+              "setup_ns": 31245752,
+              "process_ns": 46122918
             },
             {
-              "host_ns": 1021539,
-              "device_ns": 707194.0,
-              "setup_ns": 34626083,
-              "process_ns": 55992123
+              "host_ns": 615473,
+              "device_ns": 383646.0,
+              "setup_ns": 31428763,
+              "process_ns": 46323564
             }
           ]
         }
@@ -1802,434 +1802,434 @@
       "checksum": "9f216eb7ae2028a1",
       "languages": {
         "Uiua": {
-          "host_median_ns_per_step": 227773.4,
-          "device_median_ns_per_step": 156090.2,
+          "host_median_ns_per_step": 126757.8,
+          "device_median_ns_per_step": 74246.4,
           "samples": [
             {
-              "host_ns": 1138867,
-              "device_ns": 833740.0,
-              "setup_ns": 35176121,
-              "process_ns": 80395264
+              "host_ns": 633789,
+              "device_ns": 371232.0,
+              "setup_ns": 32380999,
+              "process_ns": 55807994
             },
             {
-              "host_ns": 1008990,
-              "device_ns": 692921.0,
-              "setup_ns": 38451086,
-              "process_ns": 89853988
+              "host_ns": 597508,
+              "device_ns": 361233.0,
+              "setup_ns": 31565302,
+              "process_ns": 55212550
             },
             {
-              "host_ns": 1176458,
-              "device_ns": 797086.0,
-              "setup_ns": 71226744,
-              "process_ns": 140470951
+              "host_ns": 572147,
+              "device_ns": 354687.0,
+              "setup_ns": 33274130,
+              "process_ns": 56904054
             },
             {
-              "host_ns": 995465,
-              "device_ns": 645686.0,
-              "setup_ns": 36351372,
-              "process_ns": 82713348
+              "host_ns": 772683,
+              "device_ns": 500908.0,
+              "setup_ns": 32437090,
+              "process_ns": 56761412
             },
             {
-              "host_ns": 4045215,
-              "device_ns": 2642937.0,
-              "setup_ns": 61492392,
-              "process_ns": 134814187
+              "host_ns": 768224,
+              "device_ns": 483243.0,
+              "setup_ns": 32160394,
+              "process_ns": 56472543
             },
             {
-              "host_ns": 1059977,
-              "device_ns": 750674.0,
-              "setup_ns": 35354714,
-              "process_ns": 90205638
+              "host_ns": 593810,
+              "device_ns": 356642.0,
+              "setup_ns": 32387781,
+              "process_ns": 56335343
             },
             {
-              "host_ns": 1139356,
-              "device_ns": 780451.0,
-              "setup_ns": 36665866,
-              "process_ns": 83510759
+              "host_ns": 807642,
+              "device_ns": 527991.0,
+              "setup_ns": 31445346,
+              "process_ns": 56449978
             }
           ]
         },
         "Rust": {
-          "host_median_ns_per_step": 221011.0,
-          "device_median_ns_per_step": 160129.6,
+          "host_median_ns_per_step": 118088.6,
+          "device_median_ns_per_step": 76869.8,
           "samples": [
             {
-              "host_ns": 2440427,
-              "device_ns": 2122621.0,
-              "setup_ns": 35054447,
-              "process_ns": 58627263
+              "host_ns": 748846,
+              "device_ns": 487712.0,
+              "setup_ns": 30981131,
+              "process_ns": 46903056
             },
             {
-              "host_ns": 1105055,
-              "device_ns": 831518.0,
-              "setup_ns": 35228139,
-              "process_ns": 57343599
+              "host_ns": 552799,
+              "device_ns": 358256.0,
+              "setup_ns": 31902275,
+              "process_ns": 47917826
             },
             {
-              "host_ns": 1083853,
-              "device_ns": 765046.0,
-              "setup_ns": 35253127,
-              "process_ns": 58085799
+              "host_ns": 722484,
+              "device_ns": 506788.0,
+              "setup_ns": 31145244,
+              "process_ns": 47254218
             },
             {
-              "host_ns": 1088872,
-              "device_ns": 792500.0,
-              "setup_ns": 35195405,
-              "process_ns": 56841673
+              "host_ns": 565414,
+              "device_ns": 361213.0,
+              "setup_ns": 31931764,
+              "process_ns": 47490994
             },
             {
-              "host_ns": 1126938,
-              "device_ns": 800648.0,
-              "setup_ns": 34668301,
-              "process_ns": 56429953
+              "host_ns": 595103,
+              "device_ns": 384349.0,
+              "setup_ns": 31331590,
+              "process_ns": 47365185
             },
             {
-              "host_ns": 1153207,
-              "device_ns": 821850.0,
-              "setup_ns": 34383071,
-              "process_ns": 56517795
+              "host_ns": 563721,
+              "device_ns": 355151.0,
+              "setup_ns": 30763872,
+              "process_ns": 46034674
             },
             {
-              "host_ns": 1065575,
-              "device_ns": 751046.0,
-              "setup_ns": 34864345,
-              "process_ns": 56269511
+              "host_ns": 590443,
+              "device_ns": 393015.0,
+              "setup_ns": 30698192,
+              "process_ns": 46752218
             }
           ]
         },
         "Python": {
-          "host_median_ns_per_step": 219469.8,
-          "device_median_ns_per_step": 157738.0,
+          "host_median_ns_per_step": 148642.8,
+          "device_median_ns_per_step": 101775.0,
           "samples": [
             {
-              "host_ns": 995205,
-              "device_ns": 683154.0,
-              "setup_ns": 36048736,
-              "process_ns": 74031726
+              "host_ns": 748966,
+              "device_ns": 527249.0,
+              "setup_ns": 31907646,
+              "process_ns": 62908746
             },
             {
-              "host_ns": 1097349,
-              "device_ns": 788690.0,
-              "setup_ns": 36727399,
-              "process_ns": 74948478
+              "host_ns": 743214,
+              "device_ns": 498562.0,
+              "setup_ns": 31527668,
+              "process_ns": 61501744
             },
             {
-              "host_ns": 1132181,
-              "device_ns": 843079.0,
-              "setup_ns": 37022628,
-              "process_ns": 74004955
+              "host_ns": 809826,
+              "device_ns": 597006.0,
+              "setup_ns": 32183731,
+              "process_ns": 62991890
             },
             {
-              "host_ns": 1191216,
-              "device_ns": 858872.0,
-              "setup_ns": 36148582,
-              "process_ns": 73852546
+              "host_ns": 729348,
+              "device_ns": 497329.0,
+              "setup_ns": 31514300,
+              "process_ns": 62508237
             },
             {
-              "host_ns": 1081550,
-              "device_ns": 739280.0,
-              "setup_ns": 34733768,
-              "process_ns": 71084465
+              "host_ns": 713366,
+              "device_ns": 510485.0,
+              "setup_ns": 30835954,
+              "process_ns": 60894076
             },
             {
-              "host_ns": 996868,
-              "device_ns": 669262.0,
-              "setup_ns": 35580715,
-              "process_ns": 72527279
+              "host_ns": 746110,
+              "device_ns": 508875.0,
+              "setup_ns": 31981793,
+              "process_ns": 61818479
             },
             {
-              "host_ns": 1152030,
-              "device_ns": 810920.0,
-              "setup_ns": 35783712,
-              "process_ns": 73009956
+              "host_ns": 733395,
+              "device_ns": 502921.0,
+              "setup_ns": 30847637,
+              "process_ns": 60025524
             }
           ]
         },
         "Ruby": {
-          "host_median_ns_per_step": 231210.4,
-          "device_median_ns_per_step": 161836.4,
+          "host_median_ns_per_step": 143701.2,
+          "device_median_ns_per_step": 100580.4,
           "samples": [
             {
-              "host_ns": 1269693,
-              "device_ns": 899128.0,
-              "setup_ns": 36981181,
-              "process_ns": 98079734
+              "host_ns": 658838,
+              "device_ns": 413676.0,
+              "setup_ns": 35110418,
+              "process_ns": 86290742
             },
             {
-              "host_ns": 1120083,
-              "device_ns": 809182.0,
-              "setup_ns": 36212383,
-              "process_ns": 95792046
+              "host_ns": 749076,
+              "device_ns": 520536.0,
+              "setup_ns": 33553970,
+              "process_ns": 89161158
             },
             {
-              "host_ns": 1070413,
-              "device_ns": 748443.0,
-              "setup_ns": 35585538,
-              "process_ns": 96210487
+              "host_ns": 853672,
+              "device_ns": 626384.0,
+              "setup_ns": 33145966,
+              "process_ns": 84685779
             },
             {
-              "host_ns": 1615249,
-              "device_ns": 1254182.0,
-              "setup_ns": 36576347,
-              "process_ns": 97824078
+              "host_ns": 718506,
+              "device_ns": 502902.0,
+              "setup_ns": 33022032,
+              "process_ns": 87364237
             },
             {
-              "host_ns": 1156052,
-              "device_ns": 831685.0,
-              "setup_ns": 37343462,
-              "process_ns": 98222018
+              "host_ns": 804956,
+              "device_ns": 575734.0,
+              "setup_ns": 32966542,
+              "process_ns": 87118874
             },
             {
-              "host_ns": 1032706,
-              "device_ns": 724040.0,
-              "setup_ns": 35504972,
-              "process_ns": 95326444
+              "host_ns": 501188,
+              "device_ns": 348839.0,
+              "setup_ns": 33264991,
+              "process_ns": 85670749
             },
             {
-              "host_ns": 1158996,
-              "device_ns": 807123.0,
-              "setup_ns": 36458408,
-              "process_ns": 96718622
+              "host_ns": 545595,
+              "device_ns": 365100.0,
+              "setup_ns": 35160767,
+              "process_ns": 87166497
             }
           ]
         },
         "Common Lisp": {
-          "host_median_ns_per_step": 213383.6,
-          "device_median_ns_per_step": 150603.0,
+          "host_median_ns_per_step": 130320.8,
+          "device_median_ns_per_step": 96518.0,
           "samples": [
             {
-              "host_ns": 996997,
-              "device_ns": 697870.0,
-              "setup_ns": 40911984,
-              "process_ns": 77574374
+              "host_ns": 482742,
+              "device_ns": 355529.0,
+              "setup_ns": 32408273,
+              "process_ns": 55691985
             },
             {
-              "host_ns": 1125826,
-              "device_ns": 770767.0,
-              "setup_ns": 45469507,
-              "process_ns": 81645809
+              "host_ns": 651604,
+              "device_ns": 455205.0,
+              "setup_ns": 31255651,
+              "process_ns": 55591937
             },
             {
-              "host_ns": 1140709,
-              "device_ns": 832735.0,
-              "setup_ns": 42796354,
-              "process_ns": 79412504
+              "host_ns": 741952,
+              "device_ns": 543884.0,
+              "setup_ns": 32950301,
+              "process_ns": 56967569
             },
             {
-              "host_ns": 1051875,
-              "device_ns": 740398.0,
-              "setup_ns": 43931801,
-              "process_ns": 78923427
+              "host_ns": 571837,
+              "device_ns": 430808.0,
+              "setup_ns": 32086540,
+              "process_ns": 55451591
             },
             {
-              "host_ns": 1111810,
-              "device_ns": 750990.0,
-              "setup_ns": 44504071,
-              "process_ns": 81325357
+              "host_ns": 685732,
+              "device_ns": 494342.0,
+              "setup_ns": 32001791,
+              "process_ns": 55988209
             },
             {
-              "host_ns": 1029171,
-              "device_ns": 753015.0,
-              "setup_ns": 40176410,
-              "process_ns": 75704937
+              "host_ns": 704919,
+              "device_ns": 494113.0,
+              "setup_ns": 32991553,
+              "process_ns": 56567360
             },
             {
-              "host_ns": 1066918,
-              "device_ns": 757742.0,
-              "setup_ns": 40768643,
-              "process_ns": 75543884
+              "host_ns": 613288,
+              "device_ns": 482590.0,
+              "setup_ns": 34870314,
+              "process_ns": 58177212
             }
           ]
         },
         "V": {
-          "host_median_ns_per_step": 220310.0,
-          "device_median_ns_per_step": 162543.4,
+          "host_median_ns_per_step": 127673.6,
+          "device_median_ns_per_step": 95668.6,
           "samples": [
             {
-              "host_ns": 1096212,
-              "device_ns": 795784.0,
-              "setup_ns": 35767292,
-              "process_ns": 58568927
+              "host_ns": 638368,
+              "device_ns": 507831.0,
+              "setup_ns": 32026541,
+              "process_ns": 47805925
             },
             {
-              "host_ns": 1074229,
-              "device_ns": 788011.0,
-              "setup_ns": 35986182,
-              "process_ns": 58102682
+              "host_ns": 712284,
+              "device_ns": 481759.0,
+              "setup_ns": 30934258,
+              "process_ns": 46892895
             },
             {
-              "host_ns": 1177885,
-              "device_ns": 828052.0,
-              "setup_ns": 36293484,
-              "process_ns": 60484963
+              "host_ns": 624140,
+              "device_ns": 443713.0,
+              "setup_ns": 31228709,
+              "process_ns": 46742961
             },
             {
-              "host_ns": 1077908,
-              "device_ns": 760418.0,
-              "setup_ns": 35117002,
-              "process_ns": 57005981
+              "host_ns": 687335,
+              "device_ns": 478343.0,
+              "setup_ns": 30926272,
+              "process_ns": 46956031
             },
             {
-              "host_ns": 1101550,
-              "device_ns": 817443.0,
-              "setup_ns": 34896354,
-              "process_ns": 56656424
+              "host_ns": 521628,
+              "device_ns": 378936.0,
+              "setup_ns": 32459764,
+              "process_ns": 48318434
             },
             {
-              "host_ns": 1188185,
-              "device_ns": 860964.0,
-              "setup_ns": 35767957,
-              "process_ns": 57884484
+              "host_ns": 766500,
+              "device_ns": 541217.0,
+              "setup_ns": 31443983,
+              "process_ns": 48336641
             },
             {
-              "host_ns": 1170620,
-              "device_ns": 812717.0,
-              "setup_ns": 34858007,
-              "process_ns": 56631436
+              "host_ns": 505015,
+              "device_ns": 373827.0,
+              "setup_ns": 32806798,
+              "process_ns": 48291302
             }
           ]
         },
         "x86-64 Assembly": {
-          "host_median_ns_per_step": 221082.2,
-          "device_median_ns_per_step": 161305.6,
+          "host_median_ns_per_step": 141392.6,
+          "device_median_ns_per_step": 91799.0,
           "samples": [
             {
-              "host_ns": 1054729,
-              "device_ns": 734747.0,
-              "setup_ns": 36361838,
-              "process_ns": 58343465
+              "host_ns": 557098,
+              "device_ns": 357486.0,
+              "setup_ns": 31214450,
+              "process_ns": 47129462
             },
             {
-              "host_ns": 1105411,
-              "device_ns": 809788.0,
-              "setup_ns": 35217674,
-              "process_ns": 57127093
+              "host_ns": 722544,
+              "device_ns": 517618.0,
+              "setup_ns": 31170813,
+              "process_ns": 46796034
             },
             {
-              "host_ns": 1493025,
-              "device_ns": 1170927.0,
-              "setup_ns": 35155240,
-              "process_ns": 57723041
+              "host_ns": 708056,
+              "device_ns": 501556.0,
+              "setup_ns": 31024696,
+              "process_ns": 46696769
             },
             {
-              "host_ns": 1070703,
-              "device_ns": 763649.0,
-              "setup_ns": 35892065,
-              "process_ns": 57852746
+              "host_ns": 808453,
+              "device_ns": 583069.0,
+              "setup_ns": 32128652,
+              "process_ns": 48268035
             },
             {
-              "host_ns": 1094795,
-              "device_ns": 759543.0,
-              "setup_ns": 35515206,
-              "process_ns": 57047904
+              "host_ns": 610152,
+              "device_ns": 393166.0,
+              "setup_ns": 31194570,
+              "process_ns": 46379384
             },
             {
-              "host_ns": 1166859,
-              "device_ns": 892400.0,
-              "setup_ns": 35620967,
-              "process_ns": 57227083
+              "host_ns": 706963,
+              "device_ns": 458995.0,
+              "setup_ns": 31511385,
+              "process_ns": 46791907
             },
             {
-              "host_ns": 1113499,
-              "device_ns": 806528.0,
-              "setup_ns": 35795680,
-              "process_ns": 57592954
+              "host_ns": 650622,
+              "device_ns": 442722.0,
+              "setup_ns": 31156247,
+              "process_ns": 46604027
             }
           ]
         },
         "Blood": {
-          "host_median_ns_per_step": 219454.8,
-          "device_median_ns_per_step": 155935.8,
+          "host_median_ns_per_step": 148518.8,
+          "device_median_ns_per_step": 103872.6,
           "samples": [
             {
-              "host_ns": 1097274,
-              "device_ns": 779679.0,
-              "setup_ns": 33377551,
-              "process_ns": 55011896
+              "host_ns": 718776,
+              "device_ns": 519363.0,
+              "setup_ns": 30818089,
+              "process_ns": 46807638
             },
             {
-              "host_ns": 1178656,
-              "device_ns": 818918.0,
-              "setup_ns": 34457769,
-              "process_ns": 56351354
+              "host_ns": 742594,
+              "device_ns": 537599.0,
+              "setup_ns": 30667452,
+              "process_ns": 45995237
             },
             {
-              "host_ns": 1554182,
-              "device_ns": 1080365.0,
-              "setup_ns": 34091477,
-              "process_ns": 56989831
+              "host_ns": 757563,
+              "device_ns": 513513.0,
+              "setup_ns": 32224391,
+              "process_ns": 47856645
             },
             {
-              "host_ns": 1063247,
-              "device_ns": 755849.0,
-              "setup_ns": 34256540,
-              "process_ns": 56247908
+              "host_ns": 747263,
+              "device_ns": 530936.0,
+              "setup_ns": 30346439,
+              "process_ns": 45328854
             },
             {
-              "host_ns": 1044414,
-              "device_ns": 767646.0,
-              "setup_ns": 34713133,
-              "process_ns": 56319476
+              "host_ns": 783003,
+              "device_ns": 570804.0,
+              "setup_ns": 31161025,
+              "process_ns": 46313564
             },
             {
-              "host_ns": 1100278,
-              "device_ns": 812592.0,
-              "setup_ns": 35567105,
-              "process_ns": 57902291
+              "host_ns": 616685,
+              "device_ns": 469767.0,
+              "setup_ns": 31175424,
+              "process_ns": 46422388
             },
             {
-              "host_ns": 970386,
-              "device_ns": 673344.0,
-              "setup_ns": 35415708,
-              "process_ns": 57265242
+              "host_ns": 647776,
+              "device_ns": 468052.0,
+              "setup_ns": 31147799,
+              "process_ns": 46650828
             }
           ]
         },
         "C": {
-          "host_median_ns_per_step": 223889.4,
-          "device_median_ns_per_step": 156099.2,
+          "host_median_ns_per_step": 135439.0,
+          "device_median_ns_per_step": 94728.6,
           "samples": [
             {
-              "host_ns": 1063482,
-              "device_ns": 750676.0,
-              "setup_ns": 33975131,
-              "process_ns": 55658541
+              "host_ns": 845797,
+              "device_ns": 593170.0,
+              "setup_ns": 31363053,
+              "process_ns": 47668544
             },
             {
-              "host_ns": 1119447,
-              "device_ns": 780496.0,
-              "setup_ns": 35946452,
-              "process_ns": 58221412
+              "host_ns": 722453,
+              "device_ns": 504485.0,
+              "setup_ns": 30883378,
+              "process_ns": 46793751
             },
             {
-              "host_ns": 1126011,
-              "device_ns": 767549.0,
-              "setup_ns": 34923581,
-              "process_ns": 56595121
+              "host_ns": 612637,
+              "device_ns": 414147.0,
+              "setup_ns": 31009797,
+              "process_ns": 46222164
             },
             {
-              "host_ns": 1068630,
-              "device_ns": 784026.0,
-              "setup_ns": 35828549,
-              "process_ns": 56694261
+              "host_ns": 677195,
+              "device_ns": 473643.0,
+              "setup_ns": 29502507,
+              "process_ns": 44692379
             },
             {
-              "host_ns": 4455333,
-              "device_ns": 3488522.0,
-              "setup_ns": 34564915,
-              "process_ns": 59223021
+              "host_ns": 690381,
+              "device_ns": 501218.0,
+              "setup_ns": 31029666,
+              "process_ns": 47025236
             },
             {
-              "host_ns": 2018477,
-              "device_ns": 1501507.0,
-              "setup_ns": 35405301,
-              "process_ns": 59061027
+              "host_ns": 525886,
+              "device_ns": 395169.0,
+              "setup_ns": 31462139,
+              "process_ns": 47472908
             },
             {
-              "host_ns": 1053477,
-              "device_ns": 736568.0,
-              "setup_ns": 34911268,
-              "process_ns": 56110442
+              "host_ns": 557398,
+              "device_ns": 360389.0,
+              "setup_ns": 31405397,
+              "process_ns": 47026238
             }
           ]
         }
@@ -2241,434 +2241,434 @@
       "checksum": "25e8230885c561e9",
       "languages": {
         "Uiua": {
-          "host_median_ns_per_step": 427503.2,
-          "device_median_ns_per_step": 347947.4,
+          "host_median_ns_per_step": 380459.6,
+          "device_median_ns_per_step": 339627.2,
           "samples": [
             {
-              "host_ns": 2165222,
-              "device_ns": 1795656.0,
-              "setup_ns": 35967259,
-              "process_ns": 87812512
+              "host_ns": 1727504,
+              "device_ns": 1387674.0,
+              "setup_ns": 32392933,
+              "process_ns": 63092077
             },
             {
-              "host_ns": 2128077,
-              "device_ns": 1739737.0,
-              "setup_ns": 35997213,
-              "process_ns": 88607429
+              "host_ns": 2232429,
+              "device_ns": 2026473.0,
+              "setup_ns": 31615460,
+              "process_ns": 62449039
             },
             {
-              "host_ns": 2137516,
-              "device_ns": 1717167.0,
-              "setup_ns": 36786898,
-              "process_ns": 89322006
+              "host_ns": 1445389,
+              "device_ns": 1234171.0,
+              "setup_ns": 32203509,
+              "process_ns": 61334063
             },
             {
-              "host_ns": 2255464,
-              "device_ns": 1841180.0,
-              "setup_ns": 37426681,
-              "process_ns": 91039923
+              "host_ns": 1404377,
+              "device_ns": 1205986.0,
+              "setup_ns": 32875633,
+              "process_ns": 63705385
             },
             {
-              "host_ns": 2039398,
-              "device_ns": 1648969.0,
-              "setup_ns": 36180433,
-              "process_ns": 89316887
+              "host_ns": 1902298,
+              "device_ns": 1698136.0,
+              "setup_ns": 32561033,
+              "process_ns": 63520691
             },
             {
-              "host_ns": 2227006,
-              "device_ns": 1799540.0,
-              "setup_ns": 37866132,
-              "process_ns": 91474799
+              "host_ns": 2105530,
+              "device_ns": 1882019.0,
+              "setup_ns": 31464633,
+              "process_ns": 62368871
             },
             {
-              "host_ns": 2133930,
-              "device_ns": 1739159.0,
-              "setup_ns": 36876992,
-              "process_ns": 91306976
+              "host_ns": 2393096,
+              "device_ns": 2154546.0,
+              "setup_ns": 32092149,
+              "process_ns": 63920519
             }
           ]
         },
         "Rust": {
-          "host_median_ns_per_step": 411073.6,
-          "device_median_ns_per_step": 345995.0,
+          "host_median_ns_per_step": 330116.4,
+          "device_median_ns_per_step": 272491.0,
           "samples": [
             {
-              "host_ns": 2089198,
-              "device_ns": 1755291.0,
-              "setup_ns": 34671316,
-              "process_ns": 63380025
+              "host_ns": 1745249,
+              "device_ns": 1457172.0,
+              "setup_ns": 30161375,
+              "process_ns": 52505626
             },
             {
-              "host_ns": 2061196,
-              "device_ns": 1759629.0,
-              "setup_ns": 36723137,
-              "process_ns": 66322830
+              "host_ns": 1546598,
+              "device_ns": 1285703.0,
+              "setup_ns": 30188708,
+              "process_ns": 52081940
             },
             {
-              "host_ns": 2012122,
-              "device_ns": 1682563.0,
-              "setup_ns": 35206231,
-              "process_ns": 63706227
+              "host_ns": 1609852,
+              "device_ns": 1317899.0,
+              "setup_ns": 30273024,
+              "process_ns": 52500074
             },
             {
-              "host_ns": 2055368,
-              "device_ns": 1729975.0,
-              "setup_ns": 36332713,
-              "process_ns": 65170369
+              "host_ns": 2393506,
+              "device_ns": 2159306.0,
+              "setup_ns": 35016964,
+              "process_ns": 58282329
             },
             {
-              "host_ns": 2141142,
-              "device_ns": 1806349.0,
-              "setup_ns": 36222576,
-              "process_ns": 65880059
+              "host_ns": 1650582,
+              "device_ns": 1362455.0,
+              "setup_ns": 30979276,
+              "process_ns": 53050859
             },
             {
-              "host_ns": 2046594,
-              "device_ns": 1665915.0,
-              "setup_ns": 36489199,
-              "process_ns": 66397048
+              "host_ns": 2046623,
+              "device_ns": 1836166.0,
+              "setup_ns": 31851966,
+              "process_ns": 54492910
             },
             {
-              "host_ns": 1976218,
-              "device_ns": 1631060.0,
-              "setup_ns": 33788218,
-              "process_ns": 61601281
+              "host_ns": 1622327,
+              "device_ns": 1355933.0,
+              "setup_ns": 31815404,
+              "process_ns": 53919712
             }
           ]
         },
         "Python": {
-          "host_median_ns_per_step": 409781.2,
-          "device_median_ns_per_step": 339521.2,
+          "host_median_ns_per_step": 455776.2,
+          "device_median_ns_per_step": 406767.2,
           "samples": [
             {
-              "host_ns": 2034846,
-              "device_ns": 1663244.0,
-              "setup_ns": 36087089,
-              "process_ns": 92866237
+              "host_ns": 1572909,
+              "device_ns": 1281915.0,
+              "setup_ns": 31020968,
+              "process_ns": 67355779
             },
             {
-              "host_ns": 2051361,
-              "device_ns": 1708576.0,
-              "setup_ns": 34763844,
-              "process_ns": 79192353
+              "host_ns": 2405801,
+              "device_ns": 2189946.0,
+              "setup_ns": 31604107,
+              "process_ns": 69017543
             },
             {
-              "host_ns": 2026133,
-              "device_ns": 1681094.0,
-              "setup_ns": 35772164,
-              "process_ns": 80209876
+              "host_ns": 1429377,
+              "device_ns": 1237267.0,
+              "setup_ns": 31454001,
+              "process_ns": 67206905
             },
             {
-              "host_ns": 2048906,
-              "device_ns": 1697606.0,
-              "setup_ns": 35663524,
-              "process_ns": 79137207
+              "host_ns": 2355962,
+              "device_ns": 2096281.0,
+              "setup_ns": 31994347,
+              "process_ns": 69661242
             },
             {
-              "host_ns": 2133724,
-              "device_ns": 1730656.0,
-              "setup_ns": 35840081,
-              "process_ns": 79628127
+              "host_ns": 2278881,
+              "device_ns": 2077774.0,
+              "setup_ns": 31776697,
+              "process_ns": 69088934
             },
             {
-              "host_ns": 2122088,
-              "device_ns": 1750889.0,
-              "setup_ns": 36087333,
-              "process_ns": 81491054
+              "host_ns": 2329280,
+              "device_ns": 2033836.0,
+              "setup_ns": 31289838,
+              "process_ns": 68200042
             },
             {
-              "host_ns": 2027636,
-              "device_ns": 1688447.0,
-              "setup_ns": 35205363,
-              "process_ns": 78172523
+              "host_ns": 1535586,
+              "device_ns": 1239463.0,
+              "setup_ns": 31473661,
+              "process_ns": 67765847
             }
           ]
         },
         "Ruby": {
-          "host_median_ns_per_step": 423001.4,
-          "device_median_ns_per_step": 349792.6,
+          "host_median_ns_per_step": 296901.0,
+          "device_median_ns_per_step": 252892.4,
           "samples": [
             {
-              "host_ns": 2015568,
-              "device_ns": 1668885.0,
-              "setup_ns": 35730261,
-              "process_ns": 103284726
+              "host_ns": 1383316,
+              "device_ns": 1194945.0,
+              "setup_ns": 32849702,
+              "process_ns": 94426913
             },
             {
-              "host_ns": 2141427,
-              "device_ns": 1803034.0,
-              "setup_ns": 36176804,
-              "process_ns": 103748695
+              "host_ns": 1610513,
+              "device_ns": 1278760.0,
+              "setup_ns": 31983466,
+              "process_ns": 90434466
             },
             {
-              "host_ns": 2039694,
-              "device_ns": 1677238.0,
-              "setup_ns": 36230194,
-              "process_ns": 104275970
+              "host_ns": 1421893,
+              "device_ns": 1220346.0,
+              "setup_ns": 32724115,
+              "process_ns": 90052454
             },
             {
-              "host_ns": 2138197,
-              "device_ns": 1762033.0,
-              "setup_ns": 35724205,
-              "process_ns": 102446333
+              "host_ns": 1484505,
+              "device_ns": 1264462.0,
+              "setup_ns": 32416489,
+              "process_ns": 90158342
             },
             {
-              "host_ns": 2097922,
-              "device_ns": 1751670.0,
-              "setup_ns": 36230038,
-              "process_ns": 101454588
+              "host_ns": 2232559,
+              "device_ns": 1919061.0,
+              "setup_ns": 32737371,
+              "process_ns": 94211158
             },
             {
-              "host_ns": 2115007,
-              "device_ns": 1743123.0,
-              "setup_ns": 36896452,
-              "process_ns": 105340153
+              "host_ns": 1460679,
+              "device_ns": 1250363.0,
+              "setup_ns": 32905401,
+              "process_ns": 92572039
             },
             {
-              "host_ns": 2132798,
-              "device_ns": 1748963.0,
-              "setup_ns": 36670611,
-              "process_ns": 105381756
+              "host_ns": 1745219,
+              "device_ns": 1406583.0,
+              "setup_ns": 32471217,
+              "process_ns": 92793845
             }
           ]
         },
         "Common Lisp": {
-          "host_median_ns_per_step": 417431.0,
-          "device_median_ns_per_step": 350559.0,
+          "host_median_ns_per_step": 333751.6,
+          "device_median_ns_per_step": 283396.4,
           "samples": [
             {
-              "host_ns": 2110825,
-              "device_ns": 1776842.0,
-              "setup_ns": 42940155,
-              "process_ns": 85839699
+              "host_ns": 1916968,
+              "device_ns": 1648047.0,
+              "setup_ns": 33062771,
+              "process_ns": 64393290
             },
             {
-              "host_ns": 2128076,
-              "device_ns": 1780462.0,
-              "setup_ns": 42357538,
-              "process_ns": 85784165
+              "host_ns": 2129226,
+              "device_ns": 1839626.0,
+              "setup_ns": 34823320,
+              "process_ns": 66014185
             },
             {
-              "host_ns": 2121948,
-              "device_ns": 1802978.0,
-              "setup_ns": 45379953,
-              "process_ns": 87666055
+              "host_ns": 1593651,
+              "device_ns": 1320954.0,
+              "setup_ns": 30711428,
+              "process_ns": 60786774
             },
             {
-              "host_ns": 2073660,
-              "device_ns": 1735182.0,
-              "setup_ns": 39659189,
-              "process_ns": 81625457
+              "host_ns": 2118214,
+              "device_ns": 1852271.0,
+              "setup_ns": 32304118,
+              "process_ns": 62881863
             },
             {
-              "host_ns": 2058988,
-              "device_ns": 1752795.0,
-              "setup_ns": 39582701,
-              "process_ns": 80874194
+              "host_ns": 1657005,
+              "device_ns": 1366271.0,
+              "setup_ns": 32088733,
+              "process_ns": 63177174
             },
             {
-              "host_ns": 2087155,
-              "device_ns": 1741087.0,
-              "setup_ns": 40072148,
-              "process_ns": 81831337
+              "host_ns": 1388355,
+              "device_ns": 1197409.0,
+              "setup_ns": 31541334,
+              "process_ns": 61187473
             },
             {
-              "host_ns": 2085468,
-              "device_ns": 1744112.0,
-              "setup_ns": 41783567,
-              "process_ns": 84002719
+              "host_ns": 1668758,
+              "device_ns": 1416982.0,
+              "setup_ns": 32322794,
+              "process_ns": 63121493
             }
           ]
         },
         "V": {
-          "host_median_ns_per_step": 420067.0,
-          "device_median_ns_per_step": 346323.2,
+          "host_median_ns_per_step": 322195.0,
+          "device_median_ns_per_step": 270819.6,
           "samples": [
             {
-              "host_ns": 2187221,
-              "device_ns": 1807676.0,
-              "setup_ns": 37142069,
-              "process_ns": 68066878
+              "host_ns": 1529534,
+              "device_ns": 1277939.0,
+              "setup_ns": 29939788,
+              "process_ns": 52275201
             },
             {
-              "host_ns": 2052808,
-              "device_ns": 1720383.0,
-              "setup_ns": 34785226,
-              "process_ns": 63543342
+              "host_ns": 1610975,
+              "device_ns": 1354098.0,
+              "setup_ns": 30998585,
+              "process_ns": 53569782
             },
             {
-              "host_ns": 2100335,
-              "device_ns": 1731616.0,
-              "setup_ns": 36070637,
-              "process_ns": 64857889
+              "host_ns": 1541799,
+              "device_ns": 1263931.0,
+              "setup_ns": 31352772,
+              "process_ns": 53743885
             },
             {
-              "host_ns": 2048177,
-              "device_ns": 1707326.0,
-              "setup_ns": 35160626,
-              "process_ns": 64459448
+              "host_ns": 1694499,
+              "device_ns": 1406118.0,
+              "setup_ns": 31182256,
+              "process_ns": 54053015
             },
             {
-              "host_ns": 2262320,
-              "device_ns": 1885308.0,
-              "setup_ns": 35168067,
-              "process_ns": 64102620
+              "host_ns": 1538452,
+              "device_ns": 1258801.0,
+              "setup_ns": 30887976,
+              "process_ns": 53556235
             },
             {
-              "host_ns": 2150595,
-              "device_ns": 1772441.0,
-              "setup_ns": 35681781,
-              "process_ns": 65347536
+              "host_ns": 2002316,
+              "device_ns": 1834355.0,
+              "setup_ns": 32728102,
+              "process_ns": 56299491
             },
             {
-              "host_ns": 1971747,
-              "device_ns": 1643773.0,
-              "setup_ns": 34080559,
-              "process_ns": 62404281
+              "host_ns": 1836760,
+              "device_ns": 1655864.0,
+              "setup_ns": 31802649,
+              "process_ns": 54223330
             }
           ]
         },
         "x86-64 Assembly": {
-          "host_median_ns_per_step": 411561.2,
-          "device_median_ns_per_step": 343449.2,
+          "host_median_ns_per_step": 402286.6,
+          "device_median_ns_per_step": 364863.0,
           "samples": [
             {
-              "host_ns": 2033379,
-              "device_ns": 1684734.0,
-              "setup_ns": 36675636,
-              "process_ns": 65598117
+              "host_ns": 2500007,
+              "device_ns": 2216688.0,
+              "setup_ns": 31618566,
+              "process_ns": 54878552
             },
             {
-              "host_ns": 2046474,
-              "device_ns": 1687550.0,
-              "setup_ns": 36803869,
-              "process_ns": 65488884
+              "host_ns": 1334129,
+              "device_ns": 1156860.0,
+              "setup_ns": 33929951,
+              "process_ns": 55339230
             },
             {
-              "host_ns": 2047610,
-              "device_ns": 1686301.0,
-              "setup_ns": 34751687,
-              "process_ns": 63721961
+              "host_ns": 2011433,
+              "device_ns": 1824315.0,
+              "setup_ns": 31278827,
+              "process_ns": 54228119
             },
             {
-              "host_ns": 2064411,
-              "device_ns": 1724228.0,
-              "setup_ns": 37209504,
-              "process_ns": 66302766
+              "host_ns": 2381063,
+              "device_ns": 2121931.0,
+              "setup_ns": 32768091,
+              "process_ns": 55565565
             },
             {
-              "host_ns": 2100835,
-              "device_ns": 1774287.0,
-              "setup_ns": 36855180,
-              "process_ns": 65356099
+              "host_ns": 1411531,
+              "device_ns": 1209583.0,
+              "setup_ns": 31584830,
+              "process_ns": 53217849
             },
             {
-              "host_ns": 2057806,
-              "device_ns": 1717246.0,
-              "setup_ns": 36441145,
-              "process_ns": 65369279
+              "host_ns": 2417143,
+              "device_ns": 2188091.0,
+              "setup_ns": 33159403,
+              "process_ns": 56983620
             },
             {
-              "host_ns": 2115228,
-              "device_ns": 1753292.0,
-              "setup_ns": 35432976,
-              "process_ns": 63138587
+              "host_ns": 1403014,
+              "device_ns": 1238040.0,
+              "setup_ns": 31675027,
+              "process_ns": 52995721
             }
           ]
         },
         "Blood": {
-          "host_median_ns_per_step": 417735.6,
-          "device_median_ns_per_step": 347016.2,
+          "host_median_ns_per_step": 454463.6,
+          "device_median_ns_per_step": 390642.0,
           "samples": [
             {
-              "host_ns": 2102898,
-              "device_ns": 1735081.0,
-              "setup_ns": 35576971,
-              "process_ns": 64235494
+              "host_ns": 2420300,
+              "device_ns": 2231007.0,
+              "setup_ns": 31974479,
+              "process_ns": 55266437
             },
             {
-              "host_ns": 2088678,
-              "device_ns": 1764874.0,
-              "setup_ns": 35749892,
-              "process_ns": 64198529
+              "host_ns": 1473283,
+              "device_ns": 1291386.0,
+              "setup_ns": 32327363,
+              "process_ns": 54447152
             },
             {
-              "host_ns": 2250402,
-              "device_ns": 1924460.0,
-              "setup_ns": 34429140,
-              "process_ns": 62810507
+              "host_ns": 2415510,
+              "device_ns": 2204084.0,
+              "setup_ns": 30706198,
+              "process_ns": 54269671
             },
             {
-              "host_ns": 2073459,
-              "device_ns": 1705656.0,
-              "setup_ns": 36376779,
-              "process_ns": 66376557
+              "host_ns": 2547460,
+              "device_ns": 2261667.0,
+              "setup_ns": 31059253,
+              "process_ns": 54661454
             },
             {
-              "host_ns": 2029958,
-              "device_ns": 1719258.0,
-              "setup_ns": 36064388,
-              "process_ns": 64793712
+              "host_ns": 2272318,
+              "device_ns": 1953210.0,
+              "setup_ns": 29745084,
+              "process_ns": 53034177
             },
             {
-              "host_ns": 2883365,
-              "device_ns": 2557898.0,
-              "setup_ns": 35099583,
-              "process_ns": 65352343
+              "host_ns": 2102092,
+              "device_ns": 1863642.0,
+              "setup_ns": 30504431,
+              "process_ns": 52649309
             },
             {
-              "host_ns": 2012162,
-              "device_ns": 1675737.0,
-              "setup_ns": 35225014,
-              "process_ns": 64128489
+              "host_ns": 1440098,
+              "device_ns": 1259463.0,
+              "setup_ns": 34936024,
+              "process_ns": 56708176
             }
           ]
         },
         "C": {
-          "host_median_ns_per_step": 425088.6,
-          "device_median_ns_per_step": 349695.0,
+          "host_median_ns_per_step": 340274.6,
+          "device_median_ns_per_step": 297694.4,
           "samples": [
             {
-              "host_ns": 2125443,
-              "device_ns": 1748475.0,
-              "setup_ns": 35343770,
-              "process_ns": 63869253
+              "host_ns": 1660682,
+              "device_ns": 1488472.0,
+              "setup_ns": 31954509,
+              "process_ns": 54171758
             },
             {
-              "host_ns": 2039328,
-              "device_ns": 1694061.0,
-              "setup_ns": 35979406,
-              "process_ns": 65484126
+              "host_ns": 2097072,
+              "device_ns": 1851570.0,
+              "setup_ns": 33331772,
+              "process_ns": 56118064
             },
             {
-              "host_ns": 2160360,
-              "device_ns": 1798234.0,
-              "setup_ns": 35724723,
-              "process_ns": 64176486
+              "host_ns": 1701373,
+              "device_ns": 1399420.0,
+              "setup_ns": 32510193,
+              "process_ns": 54767622
             },
             {
-              "host_ns": 2136495,
-              "device_ns": 1807281.0,
-              "setup_ns": 38120566,
-              "process_ns": 67281921
+              "host_ns": 2057024,
+              "device_ns": 1809366.0,
+              "setup_ns": 31495474,
+              "process_ns": 53874043
             },
             {
-              "host_ns": 2084106,
-              "device_ns": 1739316.0,
-              "setup_ns": 34809417,
-              "process_ns": 62986428
+              "host_ns": 1642987,
+              "device_ns": 1369539.0,
+              "setup_ns": 30589669,
+              "process_ns": 52181076
             },
             {
-              "host_ns": 2130841,
-              "device_ns": 1750901.0,
-              "setup_ns": 35978348,
-              "process_ns": 65461078
+              "host_ns": 1474596,
+              "device_ns": 1224383.0,
+              "setup_ns": 31583237,
+              "process_ns": 53599721
             },
             {
-              "host_ns": 2050500,
-              "device_ns": 1689263.0,
-              "setup_ns": 35414409,
-              "process_ns": 63373301
+              "host_ns": 2040170,
+              "device_ns": 1742042.0,
+              "setup_ns": 31647062,
+              "process_ns": 53765598
             }
           ]
         }

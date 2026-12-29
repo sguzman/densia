@@ -32,20 +32,7 @@
               fi
               export VK_DRIVER_FILES="''${icds[0]}"
               unset VK_ICD_FILENAMES VK_ADD_DRIVER_FILES
-            '' else ''
-              # Prefer the host's installed graphics driver manifests on NixOS
-              # and other Linux distributions. Explicit user selection takes priority.
-              if [[ -z "''${VK_DRIVER_FILES:-}" && -z "''${VK_ICD_FILENAMES:-}" ]]; then
-                for dir in /run/opengl-driver/share/vulkan/icd.d /usr/share/vulkan/icd.d; do
-                  icds=("$dir"/*.json)
-                  if [[ -f "''${icds[0]}" ]]; then
-                    VK_DRIVER_FILES="$(IFS=:; echo "''${icds[*]}")"
-                    export VK_DRIVER_FILES
-                    break
-                  fi
-                done
-              fi
-            ''}
+            '' else ""}
             exec python3 "$root/tools/vulkan_lab.py" "$@" --root "$root" --mode ${mode}
           '';
         };

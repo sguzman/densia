@@ -1,6 +1,8 @@
+#define _GNU_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include "vkbench.h"
 #include <vulkan/vulkan.h>
+#include <dlfcn.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -315,6 +317,10 @@ static uint64_t verify(void) {
     }
     return h;
 }
+static const char *loader_path(void) {
+    Dl_info info;
+    return dladdr((void *)vkCreateInstance, &info) && info.dli_fname ? info.dli_fname : "unknown";
+}
 static void json_string(const char *s) {
     putchar('"');
     for (; *s; ++s) {
@@ -349,6 +355,7 @@ int vkbench_finish(void) {
         ",\"host_ns\":%" PRIu64 ",\"device_ns\":", raster ? "raster" : "box", n, iterations, setup_ns, elapsed);
     if (queries) printf("%.3f", (double)device_ticks * props.limits.timestampPeriod); else printf("null");
     printf(",\"checksum\":\"%016" PRIx64 "\",\"device\":", checksum); json_string(props.deviceName);
+    printf(",\"loader\":"); json_string(loader_path());
     printf(",\"driver\":"); json_string(driver.driverName);
     printf(",\"driver_info\":"); json_string(driver.driverInfo);
     printf(",\"device_type\":%u,\"vendor_id\":%u,\"device_id\":%u,\"api_version\":%u,\"driver_version\":%u,\"timestamp_bits\":%u}\n",

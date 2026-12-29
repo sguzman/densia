@@ -80,7 +80,7 @@ def build(root, build_dir, env):
     flags = (["-I"+include] if include else []) + (["-L"+loader, "-Wl,-rpath,"+loader] if loader else [])
     lib = b / "libdensia_vk.so"
     compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
-         src/"vkbench.c", *flags, "-o", lib, "-l:libvulkan.so.1"], env=env)
+         src/"vkbench.c", *flags, "-o", lib, "-l:libvulkan.so.1", "-ldl"], env=env)
     host = src / "hosts"
     link = ["-L"+str(b), "-ldensia_vk", "-Wl,-rpath,"+str(b)]
     compile_step(["gcc", "-O3", host/"c.c", *link, "-o", b/"c"], env=env)
@@ -127,7 +127,7 @@ def source_state(root):
         except (OSError, RuntimeError):
             return None
     digest = hashlib.sha256()
-    paths = sorted((root/"vulkan").rglob("*")) + [root/"tools/vulkan_lab.py"]
+    paths = sorted((root/"vulkan").rglob("*")) + [root/"tools/vulkan_lab.py", root/"tools/vulkan_drivers.py"]
     for p in paths:
         if p.is_file():
             digest.update(str(p.relative_to(root)).encode()+b"\0")
@@ -214,6 +214,10 @@ def main():
         hosts = build(root, Path(temp), env)
         if tuple(hosts) != HOSTS:
             raise RuntimeError("host list mismatch")
+        loader_strategy = "pinned loader"
+        if a.mode == "hardware":
+            from vulkan_drivers import select_loader
+            env, loader_strategy = select_loader(hosts["C"][0], env, Path(temp), progress)
         rng = random.Random(68032)
         for workload in ("box", "raster"):
             for size in sizes:
@@ -237,7 +241,7 @@ def main():
                             raise RuntimeError(f"{lang}: incorrect result: {result}")
                         if (a.mode == "software" and result["device_type"] != 4) or (a.mode == "hardware" and result["device_type"] not in (1, 2, 3)):
                             raise RuntimeError(f"{lang}: wrong device type")
-                        info = {k:result[k] for k in ("device","driver","driver_info","device_type","vendor_id","device_id","api_version","driver_version","timestamp_bits")}
+                        info = {k:result[k] for k in ("device","driver","driver_info","loader","device_type","vendor_id","device_id","api_version","driver_version","timestamp_bits")}
                         if device is None:
                             device = info
                         if info != device:
@@ -258,7 +262,7 @@ def main():
                 print(f"Verified {workload} {size}: all {len(HOSTS)} hosts", file=sys.stderr, flush=True)
     report = {"schema":1, "mode":a.mode, "source":source_state(root), "platform":platform.platform(),
               "machine":platform.machine(), "cpu":cpu_name(), "recorded_utc":datetime.now(timezone.utc).isoformat(),
-              "versions":versions, "device":device,
+              "versions":versions, "device":device, "loader_strategy":loader_strategy,
               "software_threads":a.threads if a.mode == "software" else None,
               "samples":a.samples, "iterations":a.iterations, "warmup":2,
               "method":"Shared C Vulkan backend and SPIR-V; each host calls init/count/begin/step/finish. "

@@ -25,6 +25,17 @@ jobs:
         run: nix run .#vulkan-cpu -- --out "$RUNNER_TEMP/vulkan-cpu.json"
       - name: Check the hardware command entry point
         run: nix run .#vulkan-gpu -- --help
+      - name: Verify GPU preflight reports missing drivers
+        run: |
+          set -eu
+          if DENSIA_VK_LOADER_MODE=nix VK_DRIVER_FILES=/nonexistent/densia-icd.json \
+            nix run .#vulkan-gpu -- --samples 1 --iterations 1 --sizes 8 --out "$RUNNER_TEMP/should-not-exist.json" \
+            > "$RUNNER_TEMP/gpu-failure.log" 2>&1; then
+            echo "Unexpected GPU success with an invalid ICD" >&2
+            exit 1
+          fi
+          grep -q 'Vulkan loader diagnostics' "$RUNNER_TEMP/gpu-failure.log"
+          test ! -e "$RUNNER_TEMP/should-not-exist.json"
       - name: Emit report for retention
         run: python3 tools/emit_report_chunks.py "$RUNNER_TEMP/vulkan-cpu.json" VULKAN
       - uses: actions/upload-artifact@v4

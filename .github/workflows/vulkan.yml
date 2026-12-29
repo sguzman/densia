@@ -5,6 +5,8 @@ on:
       - 'vulkan/**'
       - 'tools/vulkan_lab.py'
       - 'tools/vulkan_drivers.py'
+      - 'tools/vulkan_chart.py'
+      - 'results/vulkan-gpu.*'
       - 'tests/test_vulkan*.py'
       - 'tools/run-vulkan-rom'
       - 'flake.nix'

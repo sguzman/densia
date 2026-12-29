@@ -1,4 +1,4 @@
-# State — 2026-12-27
+# State — 2026-12-29
 
 C04 is complete. C05.01 polynomial algebra, C05.02 software renderer, C05.03 fluid simulator and C05.04 expression compiler passed all six pinned toolchains. The [compiler calibration](https://github.com/sguzman/densia/actions/runs/51803910349) passed 174 implementations across 29 projects. Compiler reports retain nine fixture groups and seven samples per benchmark case in results/.
 
@@ -24,4 +24,4 @@ The sanitizer run covered 218 shared fixtures and 180 seeded cases against indep
 
 The [full Nix and Lavapipe run](https://github.com/sguzman/densia/actions/runs/52403855853) passed all nine hosts for compute box filtering and offscreen rasterization at three sizes. The [results](results/c10-vulkan.md), [raw samples](results/vulkan-cpu.json) and [offline charts](results/vulkan-cpu.html) are retained. The report identifies the clean source revision and driver.
 
-The GPU entry point passed its Nix help check. Hardware mode also rejected a CPU Vulkan device in a native negative test. Physical GPU execution remains unverified until a local hardware run. Use `nix run .#vulkan-gpu` to produce a separate report.
+The local RTX 3090 hardware run passed all 378 process samples across nine hosts and six cases. The [hardware analysis](results/c10-vulkan-gpu.md), [raw samples](results/vulkan-gpu.json) and [offline charts](results/vulkan-gpu.html) are retained. Hardware host timings include synchronous worker IPC, and all hosts share the same shaders. These results measure workload latency and orchestration, with limits on language rankings and sustained throughput.

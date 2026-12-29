@@ -11,7 +11,7 @@
           lib = pkgs.lib;
           tools = with pkgs; [
             gcc rustc python3 ruby sbcl vlang nasm uiua (bloodFor pkgs)
-            glslang spirv-tools git
+            glslang spirv-tools binutils git
           ];
         in pkgs.writeShellApplication {
           name = "densia-vulkan-${mode}";

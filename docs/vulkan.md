@@ -18,7 +18,7 @@ This requires a working local Vulkan 1.2 graphics driver. The runner rejects CPU
 
 ## GPU driver discovery
 
-The GPU command probes the Vulkan device before collecting samples. It first tries the linked loader, then resolved host ICD manifests and the system Vulkan loader when available. The selected loader and driver are recorded in the report. A failed probe prints Vulkan loader diagnostics into the ROM log. The benchmark requires a working Vulkan 1.2 GPU driver on the host.
+The GPU command probes the Vulkan device before collecting samples. It first tries the linked loader, resolved host ICD manifests and the system Vulkan loader when available. If driver libraries are missing from the Nix search path, it stages the host driver dependencies in a temporary directory and retries. It leaves the host's C runtime and system files untouched. The selected loader and driver are recorded in the report. A failed probe prints Vulkan loader diagnostics into the ROM log. The benchmark requires a working Vulkan 1.2 GPU driver on the host.
 
 The default loader policy is `DENSIA_VK_LOADER_MODE=auto`. For diagnosis, `nix` restricts the probe to the linked loader and `system` to the host loader. Explicit `VK_DRIVER_FILES` or `VK_ICD_FILENAMES` selections are respected. Driver manifests are copied to a temporary directory when their library paths need resolving. System files are never modified.
 

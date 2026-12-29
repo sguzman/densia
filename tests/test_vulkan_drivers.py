@@ -53,6 +53,7 @@ class DriverTests(unittest.TestCase):
         messages = []
         with patch.object(vd, "system_loader", return_value=None), \
              patch.object(vd, "normalize_manifests", return_value=None), \
+             patch.object(vd, "driver_library_directory", return_value=None), \
              patch.object(vd.subprocess, "run", return_value=failed) as run:
             with self.assertRaisesRegex(RuntimeError, "No usable Vulkan GPU"):
                 vd.select_loader("/probe", {}, self.root, messages.append)
@@ -63,9 +64,41 @@ class DriverTests(unittest.TestCase):
         cpu = subprocess.CompletedProcess([], 0, '{"device_type":4}', "")
         with patch.object(vd, "system_loader", return_value=None), \
              patch.object(vd, "normalize_manifests", return_value=None), \
+             patch.object(vd, "driver_library_directory", return_value=None), \
              patch.object(vd.subprocess, "run", return_value=cpu):
             with self.assertRaisesRegex(RuntimeError, "invalid probe output"):
                 vd.select_loader("/probe", {}, self.root, lambda _: None)
+
+    def test_stages_driver_dependencies_without_replacing_c_runtime(self):
+        libdir = self.root/"system"
+        libdir.mkdir()
+        for name in ("libGLX_nvidia.so.1", "libnvidia-glsi.so.1", "libc.so.6"):
+            (libdir/name).touch()
+        manifest = self.root/"nvidia.json"
+        manifest.write_text(json.dumps({"ICD":{"library_path":"libGLX_nvidia.so.1"}}))
+        def readelf(args, **kwargs):
+            return subprocess.CompletedProcess(args, 0,
+                " 0x1 (NEEDED) Shared library: [libnvidia-glsi.so.1]\n"
+                " 0x2 (NEEDED) Shared library: [libc.so.6]\n", "")
+        with patch.object(vd, "LIB_DIRS", (str(libdir),)), \
+             patch.object(vd.shutil, "which", return_value="/usr/bin/readelf"), \
+             patch.object(vd.subprocess, "run", side_effect=readelf):
+            staged = vd.driver_library_directory({"VK_DRIVER_FILES":str(manifest)}, self.root)
+        self.assertTrue((staged/"libnvidia-glsi.so.1").is_symlink())
+        self.assertTrue((staged/"libGLX_nvidia.so.1").is_symlink())
+        self.assertFalse((staged/"libc.so.6").exists())
+
+    def test_retries_with_staged_driver_libraries(self):
+        failed = subprocess.CompletedProcess([], 2, "", "missing libnvidia-glsi")
+        passed = subprocess.CompletedProcess([], 0, json.dumps(
+            {"device_type":2, "device":"RTX", "driver_info":"NVIDIA"}), "")
+        with patch.object(vd, "system_loader", return_value=None), \
+             patch.object(vd, "normalize_manifests", return_value=None), \
+             patch.object(vd, "driver_library_directory", return_value=self.root/"driver-libs"), \
+             patch.object(vd.subprocess, "run", side_effect=[failed, passed]):
+            env, label = vd.select_loader("/probe", {"LD_LIBRARY_PATH":"/existing"}, self.root, lambda _: None)
+        self.assertEqual(env["LD_LIBRARY_PATH"], str(self.root/"driver-libs")+":/existing")
+        self.assertIn("host driver libraries", label)
 
     def test_invalid_policy(self):
         with self.assertRaisesRegex(RuntimeError, "DENSIA_VK_LOADER_MODE"):

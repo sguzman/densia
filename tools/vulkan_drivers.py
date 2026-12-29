@@ -1,7 +1,9 @@
-"""Discover Linux Vulkan loaders and adapt host ICD manifests for Nix processes."""
+"""Discover Linux Vulkan loaders and adapt host ICDs for Nix processes."""
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import subprocess
 
 LIB_DIRS = ("/run/opengl-driver/lib", "/usr/lib", "/usr/lib64",
@@ -42,6 +44,17 @@ def manifest_paths(env):
                 paths.append(absolute)
     return paths
 
+def resolve_library(manifest, lib):
+    if not isinstance(lib, str):
+        return None
+    path = Path(lib)
+    if path.is_absolute():
+        return path if path.is_file() else None
+    if "/" in lib:
+        path = manifest.parent/path
+        return path if path.is_file() else None
+    return next((Path(d)/lib for d in LIB_DIRS if (Path(d)/lib).is_file()), None)
+
 def normalize_manifests(env, directory):
     """Copy manifests with resolvable library paths to a private temporary directory."""
     out = directory/"icds"
@@ -50,17 +63,8 @@ def normalize_manifests(env, directory):
     for i, manifest in enumerate(manifest_paths(env)):
         try:
             doc = json.loads(manifest.read_text())
-            lib = doc["ICD"]["library_path"]
-            if not isinstance(lib, str):
-                continue
-            path = Path(lib)
-            if path.is_absolute():
-                resolved = path
-            elif "/" in lib:
-                resolved = manifest.parent/path
-            else:
-                resolved = next((Path(d)/lib for d in LIB_DIRS if (Path(d)/lib).is_file()), None)
-            if resolved is None or not resolved.is_file():
+            resolved = resolve_library(manifest, doc["ICD"]["library_path"])
+            if resolved is None:
                 continue
             doc["ICD"]["library_path"] = str(resolved.resolve())
             target = out/f"{i}-{manifest.name}"
@@ -75,6 +79,68 @@ def normalize_manifests(env, directory):
     result.pop("VK_ADD_DRIVER_FILES", None)
     return result
 
+# A blanket /usr/lib search path can replace glibc in Nix executables.
+# Stage driver dependencies only, retaining the toolchain's C runtime.
+CORE_LIBRARIES = ("libc.so", "ld-linux", "libm.so", "libmvec.so", "libdl.so",
+                  "libpthread.so", "librt.so", "libresolv.so", "libutil.so",
+                  "libanl.so", "libnss_", "libthread_db", "libBrokenLocale",
+                  "libgcc_s.so", "libvulkan.so")
+
+def driver_library_directory(env, directory):
+    """Stage driver dependencies in a temporary directory using ELF DT_NEEDED."""
+    readelf = shutil.which("readelf")
+    if not readelf:
+        return None
+    roots = []
+    for manifest in manifest_paths(env):
+        try:
+            doc = json.loads(manifest.read_text())
+            lib = resolve_library(manifest, doc["ICD"]["library_path"])
+            if lib:
+                roots.append(lib)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    if not roots:
+        return None
+    # NVIDIA loads some companion libraries by name at runtime.
+    for libdir in LIB_DIRS:
+        base = Path(libdir)
+        if base.is_dir():
+            for pattern in ("libnvidia-gl*.so*", "libnvidia-egl*.so*",
+                            "libnvidia-gpucomp*.so*", "libnvidia-allocator*.so*",
+                            "libnvidia-tls*.so*"):
+                roots.extend(base.glob(pattern))
+    dest = directory/"driver-libs"
+    dest.mkdir(exist_ok=True)
+    pending = list(roots)
+    seen = set()
+    while pending:
+        path = pending.pop()
+        try:
+            real = path.resolve()
+            if not real.is_file():
+                continue
+            if not path.name.startswith(CORE_LIBRARIES):
+                link = dest/path.name
+                if not link.exists():
+                    link.symlink_to(real)
+            if real in seen:
+                continue
+            seen.add(real)
+            result = subprocess.run([readelf, "-d", str(real)], text=True,
+                                    capture_output=True, check=False)
+            if result.returncode:
+                continue
+            for name in re.findall(r"Shared library: \[([^\]]+)\]", result.stdout):
+                if "/" in name or name.startswith(CORE_LIBRARIES):
+                    continue
+                found = next((Path(d)/name for d in LIB_DIRS if (Path(d)/name).is_file()), None)
+                if found:
+                    pending.append(found)
+        except OSError:
+            continue
+    return dest if any(dest.iterdir()) else None
+
 def candidates(env, directory):
     policy = env.get("DENSIA_VK_LOADER_MODE", "auto")
     if policy not in ("auto", "nix", "system"):
@@ -86,14 +152,26 @@ def candidates(env, directory):
     bases = [("original manifests", dict(env))]
     if normalized:
         bases.append(("resolved host manifests", normalized))
-    if policy != "system":
+
+    def loader_choices(choices, suffix=""):
+        if policy != "system":
+            for name, base in choices:
+                yield f"linked loader, {name}{suffix}", base
+        if loader:
+            for name, base in choices:
+                previous = base.get("LD_PRELOAD", "")
+                base = dict(base, LD_PRELOAD=loader + (":" + previous if previous else ""))
+                yield f"system loader {loader}, {name}{suffix}", base
+
+    yield from loader_choices(bases)
+    libs = driver_library_directory(env, directory)
+    if libs:
+        choices = []
         for name, base in bases:
-            yield f"linked loader, {name}", base
-    if loader:
-        for name, base in bases:
-            previous = base.get("LD_PRELOAD", "")
-            base = dict(base, LD_PRELOAD=loader + (":" + previous if previous else ""))
-            yield f"system loader {loader}, {name}", base
+            previous = base.get("LD_LIBRARY_PATH", "")
+            base = dict(base, LD_LIBRARY_PATH=str(libs) + (":" + previous if previous else ""))
+            choices.append((name, base))
+        yield from loader_choices(choices, ", host driver libraries")
 
 def select_loader(executable, env, directory, progress):
     """Probe the actual host executable before starting the timed suite."""

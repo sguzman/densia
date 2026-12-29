@@ -4,7 +4,8 @@ on:
     paths:
       - 'vulkan/**'
       - 'tools/vulkan_lab.py'
-      - 'tests/test_vulkan_lab.py'
+      - 'tests/test_vulkan*.py'
+      - 'tools/run-vulkan-rom'
       - 'flake.nix'
       - 'flake.lock'
       - '.github/workflows/vulkan.yml'
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
       - name: Check independent references
-        run: python3 -m unittest discover -s tests -p 'test_vulkan_lab.py' -v
+        run: python3 -m unittest discover -s tests -p 'test_vulkan*.py' -v
       - name: Run all nine hosts through Nix and Lavapipe
         run: nix run .#vulkan-cpu -- --out "$RUNNER_TEMP/vulkan-cpu.json"
       - name: Check the hardware command entry point

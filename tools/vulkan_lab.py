@@ -11,6 +11,7 @@ from pathlib import Path
 import platform
 import random
 import shutil
+import shlex
 import statistics
 import subprocess
 import sys
@@ -19,6 +20,10 @@ import time
 
 HOSTS = ("Uiua", "Rust", "Python", "Ruby", "Common Lisp", "V", "x86-64 Assembly", "Blood", "C")
 MASK = (1 << 64) - 1
+
+def progress(message):
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    print(f"[{stamp}] {message}", file=sys.stderr, flush=True)
 
 def run(args, *, cwd=None, env=None):
     p = subprocess.run([str(a) for a in args], cwd=cwd, env=env, text=True,
@@ -56,33 +61,39 @@ def expected_hash(workload, n):
     raise ValueError(workload)
 
 def build(root, build_dir, env):
+    def compile_step(args, *, cwd=None, env=None):
+        progress("build " + shlex.join(str(arg) for arg in args))
+        result = subprocess.run([str(arg) for arg in args], cwd=cwd, env=env,
+                                stdout=sys.stderr, stderr=sys.stderr)
+        if result.returncode:
+            raise RuntimeError(f"{args[0]} exited {result.returncode}")
     src = root / "vulkan"
     b = build_dir
     shader_dir = b / "shaders"
     shader_dir.mkdir()
     for name in ("box.comp", "fullscreen.vert", "solid.frag"):
         out = shader_dir / (name + ".spv")
-        run(["glslangValidator", "-V", "--target-env", "vulkan1.2", src/"shaders"/name, "-o", out], env=env)
-        run(["spirv-val", "--target-env", "vulkan1.2", out], env=env)
+        compile_step(["glslangValidator", "-V", "--target-env", "vulkan1.2", src/"shaders"/name, "-o", out], env=env)
+        compile_step(["spirv-val", "--target-env", "vulkan1.2", out], env=env)
     include = os.environ.get("DENSIA_VK_INCLUDE")
     loader = os.environ.get("DENSIA_VK_LOADER")
     flags = (["-I"+include] if include else []) + (["-L"+loader, "-Wl,-rpath,"+loader] if loader else [])
     lib = b / "libdensia_vk.so"
-    run(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
+    compile_step(["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
          src/"vkbench.c", *flags, "-o", lib, "-l:libvulkan.so.1"], env=env)
     host = src / "hosts"
     link = ["-L"+str(b), "-ldensia_vk", "-Wl,-rpath,"+str(b)]
-    run(["gcc", "-O3", host/"c.c", *link, "-o", b/"c"], env=env)
-    run(["rustc", "-O", host/"rust.rs", "-L", "native="+str(b),
+    compile_step(["gcc", "-O3", host/"c.c", *link, "-o", b/"c"], env=env)
+    compile_step(["rustc", "-O", host/"rust.rs", "-L", "native="+str(b),
          "-C", "link-arg=-Wl,-rpath,"+str(b), "-o", b/"rust"], env=env)
-    run(["nasm", "-f", "elf64", host/"x86_64.asm", "-o", b/"assembly.o"], env=env)
-    run(["gcc", b/"assembly.o", *link, "-o", b/"assembly"], env=env)
+    compile_step(["nasm", "-f", "elf64", host/"x86_64.asm", "-o", b/"assembly.o"], env=env)
+    compile_step(["gcc", b/"assembly.o", *link, "-o", b/"assembly"], env=env)
     # V's linker flags must follow the generated object files.
     vsrc = b/"vhost.v"
     vsrc.write_text("#flag -L"+str(b)+"\n#flag -Wl,-rpath,"+str(b)+
                     "\n#flag -ldensia_vk\n"+(host/"v.v").read_text())
-    run(["v", "-prod", "-cc", "gcc", "-o", b/"vhost", vsrc], env=env)
-    run(["blood", "build", "bench.main", "--opt", "3", "-o", b/"blood"],
+    compile_step(["v", "-prod", "-cc", "gcc", "-o", b/"vhost", vsrc], env=env)
+    compile_step(["blood", "build", "bench.main", "--opt", "3", "-o", b/"blood"],
         cwd=host/"blood", env=env)
     env["DENSIA_VK_LIB"] = str(lib)
     env["DENSIA_VK_SHADER_DIR"] = str(shader_dir)
@@ -195,6 +206,9 @@ def main():
     for executable in ("uiua","rustc","ruby","sbcl","v","nasm","blood","gcc","glslangValidator","spirv-val"):
         if not shutil.which(executable, path=env.get("PATH")):
             p.error(f"{executable} missing; use nix run .#vulkan-cpu or .#vulkan-gpu")
+    progress(f"mode={a.mode} samples={a.samples} iterations={a.iterations} sizes={sizes}")
+    for name, value in versions.items():
+        progress(f"tool {name}: {value}")
     cases, device = [], None
     with tempfile.TemporaryDirectory(prefix="densia-vulkan-") as temp:
         hosts = build(root, Path(temp), env)
@@ -203,6 +217,7 @@ def main():
         rng = random.Random(68032)
         for workload in ("box", "raster"):
             for size in sizes:
+                progress(f"reference workload={workload} size={size}")
                 expected = expected_hash(workload, size)
                 samples = {lang: [] for lang in HOSTS}
                 env.update(DENSIA_VK_WORKLOAD=workload, DENSIA_VK_SIZE=str(size))
@@ -210,6 +225,7 @@ def main():
                     order = list(HOSTS)
                     rng.shuffle(order)
                     for lang in order:
+                        progress(f"running workload={workload} size={size} host={lang} sample={sample+1}/{a.samples}")
                         t = time.monotonic_ns()
                         raw = run(hosts[lang], env=env)
                         wall = time.monotonic_ns()-t
@@ -226,6 +242,10 @@ def main():
                             device = info
                         if info != device:
                             raise RuntimeError("Vulkan device changed during run")
+                        progress(f"passed workload={workload} size={size} host={lang} sample={sample+1}/{a.samples} "
+                                 f"host_ms={result['host_ns']/a.iterations/1e6:.3f} "
+                                 f"device_ms={'unavailable' if result['device_ns'] is None else format(result['device_ns']/a.iterations/1e6, '.3f')} "
+                                 f"checksum={result['checksum']}")
                         samples[lang].append({"host_ns":result["host_ns"], "device_ns":result["device_ns"],
                                               "setup_ns":result["setup_ns"], "process_ns":wall})
                 languages = {}

@@ -16,6 +16,27 @@ nix run .#vulkan-gpu
 
 This requires a working local Vulkan 1.2 graphics driver. The runner rejects CPU devices in hardware mode. On NixOS it searches the system driver manifests, and on other Linux distributions it checks `/usr/share/vulkan/icd.d`. If needed, supply a driver manifest with `VK_DRIVER_FILES=/path/to/driver.json`. The Nix Vulkan loader must be able to load that driver's libraries. Use `--device` to select a device by name. A GPU run writes `results/vulkan-gpu.json` and `results/vulkan-gpu.html`. Hardware results remain separate from software results.
 
+## ROM and persistent logs
+
+For a combined Nix build and benchmark log, run from the checkout
+
+```sh
+./tools/run-vulkan-rom gpu
+./tools/run-vulkan-rom cpu
+```
+
+The launcher runs `rom run` and saves both output streams in a timestamped file under `results/logs/`. It preserves the command's failure status and leaves the log available on failure. ROM's display may use a simpler format when output is piped to the log. Benchmark progress includes build commands, the current workload and host, and verified sample timings.
+
+Additional benchmark arguments follow the mode, for example `./tools/run-vulkan-rom gpu --samples 3`. Local logs are ignored by Git. The JSON and HTML reports are still written to `results/` on success.
+
+If ROM is not installed, the 26.11 package can launch the script with
+
+```sh
+nix shell github:NixOS/nixpkgs/nixos-26.11#rom -c ./tools/run-vulkan-rom gpu
+```
+
+This selects 26.11 for ROM only. Densia's toolchains remain pinned to the revision in `flake.lock`.
+
 ## Options
 
 ```sh

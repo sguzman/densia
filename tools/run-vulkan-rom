@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run from any directory. Retain both Nix/ROM output and benchmark progress.
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+mode="${1:-gpu}"
+if [[ "$mode" != cpu && "$mode" != gpu ]]; then
+  echo "Usage: $0 [cpu|gpu] [benchmark arguments...]" >&2
+  exit 2
+fi
+if (( $# )); then shift; fi
+if ! command -v rom >/dev/null 2>&1; then
+  echo "rom is required. Enter a shell with: nix shell github:NixOS/nixpkgs/nixos-26.11#rom" >&2
+  exit 127
+fi
+cd "$root"
+mkdir -p results/logs
+stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+log="$(mktemp --suffix=.log "results/logs/vulkan-${mode}-${stamp}-XXXXXX")"
+{
+  printf 'Densia Vulkan %s | log %s\n' "$mode" "$log"
+  rom run ".#vulkan-${mode}" -- "$@"
+} 2>&1 | tee "$log"
